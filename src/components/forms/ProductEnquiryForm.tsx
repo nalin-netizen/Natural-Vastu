@@ -1,0 +1,202 @@
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { productEnquiryCreateSchema } from "@/lib/validation/schemas";
+import type { z } from "zod";
+
+type FormInput = z.input<typeof productEnquiryCreateSchema>;
+type FormValues = z.output<typeof productEnquiryCreateSchema>;
+
+export function ProductEnquiryForm({
+  productId,
+  productName,
+}: {
+  productId: string;
+  productName: string;
+}) {
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [referenceCode, setReferenceCode] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<FormInput, unknown, FormValues>({
+    resolver: zodResolver(productEnquiryCreateSchema),
+    defaultValues: {
+      product_id: productId,
+      product_name: productName,
+      quantity: 1,
+      website_hp: "",
+    },
+  });
+
+  const onSubmit = async (values: FormValues) => {
+    setServerError(null);
+    try {
+      const res = await fetch("/api/product-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        reference_code?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setServerError(data.error || "Unable to submit enquiry.");
+        return;
+      }
+      setReferenceCode(data.reference_code || "Submitted");
+      reset({ product_id: productId, product_name: productName, quantity: 1 });
+    } catch {
+      setServerError("Network error. Please try again.");
+    }
+  };
+
+  if (referenceCode) {
+    return (
+      <div className="rounded-[4px] border border-[#005B5D] bg-[#F8F8F6] p-6">
+        <CheckCircle2 className="h-6 w-6 text-[#005B5D]" aria-hidden="true" />
+        <h3 className="mt-3 text-[19px] font-semibold text-[#080808]">
+          Product Enquiry Received
+        </h3>
+        <p className="mt-2 text-[14.5px] text-[#555B5B]">
+          Reference: <strong className="text-[#005B5D]">{referenceCode}</strong>. Our
+          team will contact you with product guidance and availability details.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="space-y-4 rounded-[4px] border border-[#DFE3E1] bg-[#F6F5F1] p-6"
+    >
+      <input type="hidden" {...register("product_id")} />
+      <input type="hidden" {...register("product_name")} />
+      <input type="text" tabIndex={-1} className="hidden" {...register("website_hp")} />
+
+      <h3 className="nv-h4 text-[#080808]">Enquire About This Product</h3>
+      <p className="text-[14px] text-[#555B5B]">
+        Products are recommended on an enquiry-first basis suited to your space.
+      </p>
+
+      {serverError && (
+        <div role="alert" className="rounded-[4px] border border-red-300 bg-red-50 px-3 py-2 text-[13.5px] text-red-800">
+          {serverError}
+        </div>
+      )}
+
+      <div>
+        <label htmlFor="pe_name" className="block text-[13.5px] font-semibold text-[#080808]">
+          Full Name *
+        </label>
+        <input
+          id="pe_name"
+          type="text"
+          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          {...register("full_name")}
+        />
+        {errors.full_name && <p className="mt-1 text-[12.5px] text-red-700">{errors.full_name.message}</p>}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="pe_phone" className="block text-[13.5px] font-semibold text-[#080808]">
+            Mobile Number *
+          </label>
+          <input
+            id="pe_phone"
+            type="tel"
+            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            {...register("mobile_number")}
+          />
+          {errors.mobile_number && <p className="mt-1 text-[12.5px] text-red-700">{errors.mobile_number.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="pe_city" className="block text-[13.5px] font-semibold text-[#080808]">
+            City *
+          </label>
+          <input
+            id="pe_city"
+            type="text"
+            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            {...register("city")}
+          />
+          {errors.city && <p className="mt-1 text-[12.5px] text-red-700">{errors.city.message}</p>}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="pe_email" className="block text-[13.5px] font-semibold text-[#080808]">
+            Email (Optional)
+          </label>
+          <input
+            id="pe_email"
+            type="email"
+            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            {...register("email")}
+          />
+        </div>
+        <div>
+          <label htmlFor="pe_qty" className="block text-[13.5px] font-semibold text-[#080808]">
+            Quantity
+          </label>
+          <input
+            id="pe_qty"
+            type="number"
+            min={1}
+            max={100}
+            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            {...register("quantity")}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="pe_msg" className="block text-[13.5px] font-semibold text-[#080808]">
+          Notes / Property Context (Optional)
+        </label>
+        <textarea
+          id="pe_msg"
+          rows={3}
+          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          {...register("message")}
+        />
+      </div>
+
+      <label className="flex items-start gap-2.5 text-[13px] text-[#555B5B]">
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#005B5D]" {...register("privacy_consent")} />
+        <span>
+          I accept the{" "}
+          <Link href="/privacy-policy" className="font-semibold text-[#005B5D] underline">
+            Privacy Policy
+          </Link>{" "}
+          for this enquiry.
+        </span>
+      </label>
+      {errors.privacy_consent && (
+        <p className="text-[12.5px] text-red-700">{errors.privacy_consent.message}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C] disabled:opacity-60"
+      >
+        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
+        <span>{isSubmitting ? "Sending..." : "Send Product Enquiry"}</span>
+      </button>
+    </form>
+  );
+}

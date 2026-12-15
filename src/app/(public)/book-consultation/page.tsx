@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { ConsultationBookingForm } from "@/components/forms/ConsultationBookingForm";
+import { InternalHero } from "@/components/shared/InternalHero";
+import { getWebsiteSettings, listServices } from "@/lib/db/repository";
+import { formatPhoneHref } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Book a Vastu Consultation | Natural Vastu Kanpur",
+  description:
+    "Submit a consultation enquiry for residential, commercial, industrial, or plot Vastu assessment with Ajay Gaurh at Natural Vastu.",
+  alternates: { canonical: "/book-consultation" },
+};
+
+export default async function BookConsultationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string; propertyType?: string }>;
+}) {
+  const sp = await searchParams;
+  const [settings, services] = await Promise.all([
+    getWebsiteSettings(),
+    listServices(false),
+  ]);
+
+  const validPropertyTypes = [
+    "Residential",
+    "Commercial",
+    "Industrial",
+    "Plot & Property",
+    "Other",
+  ] as const;
+  const defaultPropertyType = validPropertyTypes.includes(
+    sp.propertyType as (typeof validPropertyTypes)[number]
+  )
+    ? (sp.propertyType as (typeof validPropertyTypes)[number])
+    : "Residential";
+
+  return (
+    <>
+      <InternalHero
+        eyebrow="Consultation enquiry"
+        title="Book a personalized Vastu consultation."
+        description="Share your property details and requirements below. Our consultancy team reviews every enquiry and coordinates scheduling directly."
+        breadcrumbs={[{ label: "Book Consultation" }]}
+        asideSlot={
+          <div className="rounded-[4px] border border-[#DDE2DF] bg-white p-6">
+            <p className="nv-eyebrow text-[#125D60]">Consultancy desk</p>
+            <p className="mt-2 text-[15px] font-medium text-[#202422]">
+              {settings.founder_name} · {settings.city}, {settings.state}
+            </p>
+            <p className="mt-1.5 text-[14px] text-[#606762]">
+              Direct enquiries: {settings.phone_primary} · {settings.email_official}
+            </p>
+          </div>
+        }
+      />
+
+      <section className="bg-white py-16 lg:py-24">
+        <div className="nv-container">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <ConsultationBookingForm
+                services={services.map((s) => s.title)}
+                defaultService={sp.service}
+                defaultPropertyType={defaultPropertyType}
+              />
+            </div>
+
+            <aside className="space-y-6 lg:col-span-4">
+              <div className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-7">
+                <p className="nv-eyebrow text-[#125D60]">What happens next</p>
+                <ol className="mt-4 space-y-4 text-[14.5px] leading-relaxed text-[#606762]">
+                  <li>
+                    <strong className="text-[#202422]">1. Enquiry logged:</strong> You
+                    receive a unique reference number immediately upon submission.
+                  </li>
+                  <li>
+                    <strong className="text-[#202422]">2. Review &amp; contact:</strong>{" "}
+                    Our team reviews your property details and contacts you by phone or
+                    email.
+                  </li>
+                  <li>
+                    <strong className="text-[#202422]">3. Confirmed scheduling:</strong>{" "}
+                    Consultation date and mode are finalized only after mutual
+                    coordination.
+                  </li>
+                </ol>
+              </div>
+
+              <div className="rounded-[4px] border border-[#DDE2DF] bg-white p-7">
+                <p className="nv-eyebrow text-[#125D60]">Direct contact</p>
+                <ul className="mt-4 space-y-3.5 text-[14.5px] text-[#202422]">
+                  <li className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#125D60]" />
+                    <span>
+                      {settings.address_line}, {settings.city}, {settings.state} –{" "}
+                      {settings.postal_code}, {settings.country}
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 shrink-0 text-[#125D60]" />
+                    <a href={formatPhoneHref(settings.phone_primary)} className="hover:text-[#125D60]">
+                      {settings.phone_primary}
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 shrink-0 text-[#125D60]" />
+                    <a href={formatPhoneHref(settings.phone_secondary)} className="hover:text-[#125D60]">
+                      {settings.phone_secondary}
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-[#125D60]" />
+                    <a href={`mailto:${settings.email_official}`} className="hover:text-[#125D60]">
+                      {settings.email_official}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

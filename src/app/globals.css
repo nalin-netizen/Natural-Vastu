@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --nv-teal-primary: #125D60;
+  --nv-teal-deep: #123B3C;
+  --nv-text-primary: #202422;
+  --nv-text-secondary: #606762;
+  --nv-warm-white: #F5F4F0;
+  --nv-white: #FFFFFF;
+  --nv-border: #DDE2DF;
+
+  --nv-container-max: 1380px;
+  --nv-transition: 200ms ease;
+  --nv-transition-img: 320ms ease;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--nv-text-primary);
+    background-color: var(--nv-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--nv-text-primary);
+    background-color: var(--nv-white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--nv-teal-primary);
+    color: var(--nv-white);
+  }
+}
+
+.nv-container {
+  width: 100%;
+  max-width: var(--nv-container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .nv-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nv-container {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+.nv-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--nv-teal-primary);
+}
+
+/* Unified Manrope typographic scale (Section 9) */
+.nv-hero-heading {
+  font-size: clamp(2.25rem, 1.85rem + 1.9vw, 4.375rem); /* 36px -> 70px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.nv-h1 {
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 3.625rem); /* 32px -> 58px */
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+}
+
+.nv-h2 {
+  font-size: clamp(1.75rem, 1.45rem + 1vw, 2.75rem); /* 28px -> 44px */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.nv-h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem); /* 22px -> 28px */
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.nv-h4 {
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem); /* 18px -> 22px */
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.nv-prose {
+  max-width: 64ch;
+  color: var(--nv-text-secondary);
+  font-size: clamp(0.9375rem, 0.92rem + 0.12vw, 1.0625rem); /* 15px -> 17px */
+  line-height: 1.68;
+}
+
+.nv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--nv-teal-primary);
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: color var(--nv-transition), border-color var(--nv-transition);
+}
+
+.nv-link:hover {
+  color: var(--nv-teal-deep);
+}
