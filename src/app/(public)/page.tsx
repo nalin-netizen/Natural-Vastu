@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Clock, Compass, ShieldCheck } from "lucide-react";
+import { ConsultationProcess } from "@/components/home/ConsultationProcess";
+import { DirectionExplorer } from "@/components/home/DirectionExplorer";
+import { SpacesShowcase } from "@/components/home/SpacesShowcase";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { FounderVisual } from "@/components/shared/FounderVisual";
+import { LinkButton } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import {
   getWebsiteSettings,
   listArticles,
@@ -93,20 +98,6 @@ export default async function HomePage() {
     },
   ];
 
-  const spaceShortCopy: Record<string, string> = {
-    residential: "Apartments, homes and villas.",
-    commercial: "Offices, clinics and retail spaces.",
-    industrial: "Factories, warehouses and industrial units.",
-    "plot-property": "Site orientation and pre-construction planning.",
-  };
-
-  const journeySteps = [
-    { num: "01", title: "Share your requirements" },
-    { num: "02", title: "Property assessment" },
-    { num: "03", title: "Personalized recommendations" },
-    { num: "04", title: "Implementation guidance" },
-  ];
-
   const fallbackCategories = [
     { name: "Yantras", summary: "Traditional geometric Vastu plates." },
     { name: "Pyramids", summary: "Aligned energy correction forms." },
@@ -122,47 +113,43 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Signature Split Editorial Hero */}
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-10 lg:py-16">
-        <div className="nv-container">
-          <div className="grid grid-cols-1 items-center gap-8 border border-[#D9DEDA] bg-white lg:min-h-[560px] lg:grid-cols-12 lg:gap-0">
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-[#D9DEDA] lg:p-12 xl:p-14">
-              <p className="nv-eyebrow">Vastu &amp; Astrology Consultancy</p>
+      {/* 1. Full-Viewport Editorial Split Hero */}
+      <section className="w-full border-b border-[#D9DEDA] bg-[#F7F6F2]">
+        <div className="grid min-h-[calc(100svh-120px)] w-full grid-cols-1 lg:min-h-[min(calc(100svh-152px),680px)] lg:grid-cols-12">
+          <div className="flex flex-col justify-center bg-white px-5 py-10 md:px-8 lg:col-span-5 lg:border-r lg:border-[#D9DEDA] lg:py-12 lg:pl-8 lg:pr-10 xl:pl-[max(56px,calc((100vw-1360px)/2+56px))] xl:pr-14">
+            <p className="nv-eyebrow">Vastu &amp; Astrology Consultancy</p>
 
-              <h1 className="nv-hero-heading mt-4 text-[#1D211F]">
-                Spaces designed for harmony.
-              </h1>
+            <h1 className="nv-hero-heading mt-4 text-[#1D211F]">
+              Spaces designed for harmony.
+            </h1>
 
-              <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#626A65] sm:text-[16.5px]">
-                Personalized Vastu guidance for homes, businesses and industrial spaces.
-              </p>
+            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#626A65] sm:text-[17px]">
+              Personalized Vastu guidance for homes, businesses and industrial spaces.
+            </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link href="/book-consultation" className="nv-btn-primary">
-                  Book a consultation
-                </Link>
-                <Link href="/services" className="nv-btn-secondary">
-                  Explore our expertise
-                </Link>
-              </div>
-
-              <p className="mt-8 border-t border-[#D9DEDA] pt-4 text-[13px] text-[#626A65]">
-                Journey into Vastu and Astrology since {settings.journey_start_year}.
-              </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <LinkButton href="/book-consultation" variant="primary" arrow="up-right">
+                Book a consultation
+              </LinkButton>
+              <LinkButton href="/services" variant="secondary">
+                Explore our expertise
+              </LinkButton>
             </div>
 
-            <div className="lg:col-span-7 lg:h-full">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9] lg:aspect-auto lg:h-full lg:min-h-[560px]">
-                <Image
-                  src={settings.hero_image_url || "/images/hero-indian-home.jpg"}
-                  alt="Contemporary Indian residence with warm sandstone, timber, and natural courtyard greenery"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  priority
-                />
-              </div>
-            </div>
+            <p className="mt-8 border-t border-[#D9DEDA] pt-4 text-[13px] text-[#626A65]">
+              Journey into Astrology and Vastu since {settings.journey_start_year}.
+            </p>
+          </div>
+
+          <div className="relative min-h-[340px] w-full overflow-hidden bg-[#EDEEE9] sm:min-h-[420px] lg:col-span-7 lg:min-h-full">
+            <Image
+              src={settings.hero_image_url || "/images/hero-indian-home.jpg"}
+              alt="Contemporary Indian residence with warm sandstone, timber, and natural courtyard greenery"
+              fill
+              className="nv-hero-reveal object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -171,45 +158,57 @@ export default async function HomePage() {
       <section className="border-b border-[#D9DEDA] bg-white">
         <div className="nv-container">
           <div className="grid grid-cols-2 md:grid-cols-4">
-            <div className="border-r border-b border-[#D9DEDA] py-5 pr-4 md:border-b-0 md:pr-6">
-              <p className="text-[15px] font-semibold text-[#1D211F]">
-                {settings.experience_years_label} years
-              </p>
-              <p className="mt-0.5 text-[13.5px] text-[#626A65]">
-                Study, research and experience
-              </p>
+            <div className="flex items-start gap-3 border-r border-b border-[#D9DEDA] py-5 pr-4 md:border-b-0 md:pr-6">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#125D60]" aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-semibold text-[#1D211F]">
+                  {settings.experience_years_label} years
+                </p>
+                <p className="mt-0.5 text-[13.5px] text-[#626A65]">
+                  Study, research and practical experience
+                </p>
+              </div>
             </div>
-            <div className="border-b border-[#D9DEDA] py-5 pl-4 md:border-r md:border-b-0 md:px-6">
-              <p className="text-[15px] font-semibold text-[#1D211F]">
-                Since {settings.journey_start_year}
-              </p>
-              <p className="mt-0.5 text-[13.5px] text-[#626A65]">
-                Journey into Astrology and Vastu
-              </p>
+            <div className="flex items-start gap-3 border-b border-[#D9DEDA] py-5 pl-4 md:border-r md:border-b-0 md:px-6">
+              <Compass className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#125D60]" aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-semibold text-[#1D211F]">
+                  Since {settings.journey_start_year}
+                </p>
+                <p className="mt-0.5 text-[13.5px] text-[#626A65]">
+                  Journey into Astrology and Vastu
+                </p>
+              </div>
             </div>
-            <div className="border-r border-[#D9DEDA] py-5 pr-4 md:px-6">
-              <p className="text-[15px] font-semibold text-[#1D211F]">
-                Residential to industrial
-              </p>
-              <p className="mt-0.5 text-[13.5px] text-[#626A65]">
-                Property-specific consultancy
-              </p>
+            <div className="flex items-start gap-3 border-r border-[#D9DEDA] py-5 pr-4 md:px-6">
+              <Building2 className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#125D60]" aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-semibold text-[#1D211F]">
+                  Residential to industrial
+                </p>
+                <p className="mt-0.5 text-[13.5px] text-[#626A65]">
+                  Commercial and property expertise
+                </p>
+              </div>
             </div>
-            <div className="py-5 pl-4 md:pl-6">
-              <p className="text-[15px] font-semibold text-[#1D211F]">
-                Practical remedies
-              </p>
-              <p className="mt-0.5 text-[13.5px] text-[#626A65]">
-                Personalized guidance
-              </p>
+            <div className="flex items-start gap-3 py-5 pl-4 md:pl-6">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#125D60]" aria-hidden="true" />
+              <div>
+                <p className="text-[15px] font-semibold text-[#1D211F]">
+                  Personalized remedies
+                </p>
+                <p className="mt-0.5 text-[13.5px] text-[#626A65]">
+                  Practical non-demolition options
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. About Editorial — Image-First */}
-      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-24">
-        <div className="nv-container">
+      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
+        <Reveal className="nv-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="grid grid-cols-12 gap-4 lg:col-span-7">
               <div className="relative col-span-9 aspect-[4/3] overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
@@ -238,30 +237,35 @@ export default async function HomePage() {
               </h2>
 
               <p className="nv-prose mt-5">
-                Natural Vastu brings traditional Vastu knowledge and practical,
-                property-specific guidance to residential, commercial and industrial
-                environments.
+                Traditional Vastu knowledge and practical guidance tailored to
+                individual properties.
               </p>
 
               <div className="mt-7">
-                <Link href="/about" className="nv-link">
+                <Link href="/about" className="group nv-link">
                   <span>About Natural Vastu</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 4. Services — Connected Architectural Index */}
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-24">
-        <div className="nv-container">
+      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-22">
+        <Reveal className="nv-container">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
             <h2 className="nv-h2 text-[#1D211F]">Our expertise.</h2>
-            <Link href="/services" className="nv-link">
+            <Link href="/services" className="group nv-link">
               <span>View all services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
@@ -270,14 +274,14 @@ export default async function HomePage() {
               <Link
                 key={svc.title}
                 href={svc.href}
-                className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors duration-200 hover:bg-[#F7F6F2]/60 sm:p-6"
+                className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors duration-200 hover:bg-[#F7F6F2]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:p-6"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
                   <Image
                     src={svc.imageUrl}
                     alt={svc.title}
                     fill
-                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
                   />
                 </div>
@@ -298,59 +302,50 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* 5. Spaces We Serve — Immersive Architectural Showcase */}
-      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-24">
-        <div className="nv-container">
+      {/* 5. Spaces We Serve — Interactive Showcase */}
+      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
+        <Reveal className="nv-container">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
             <h2 className="nv-h2 text-[#1D211F]">Every space is different.</h2>
-            <Link href="/spaces/residential" className="nv-link">
+            <Link href="/spaces/residential" className="group nv-link">
               <span>Explore by space</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {segments.map((seg) => (
-              <Link
-                key={seg.id}
-                href={`/spaces/${seg.slug}`}
-                className="group block border border-[#D9DEDA] bg-[#F7F6F2] transition-colors duration-200 hover:border-[#125D60]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDEEE9]">
-                  <Image
-                    src={seg.image_url}
-                    alt={seg.title}
-                    fill
-                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                    sizes="(max-width: 768px) 100vw, 48vw"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 border-t border-[#D9DEDA] bg-white px-5 py-4 sm:px-6">
-                  <div>
-                    <h3 className="text-[18px] font-medium text-[#1D211F] transition-colors group-hover:text-[#125D60]">
-                      {seg.title.replace(" Vastu", "")}
-                    </h3>
-                    <p className="mt-0.5 text-[14px] text-[#626A65]">
-                      {spaceShortCopy[seg.slug] || seg.summary}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#125D60] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+          <SpacesShowcase segments={segments} />
+        </Reveal>
       </section>
 
-      {/* 6. Founder — Compact Editorial Feature */}
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-24">
-        <div className="nv-container">
+      {/* 6. Signature Visual Interaction — Architectural Direction Explorer */}
+      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-22">
+        <Reveal className="nv-container">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
+            <div>
+              <h2 className="nv-h2 text-[#1D211F]">Direction &amp; spatial orientation.</h2>
+            </div>
+            <Link href="/services/vastu-visit" className="group nv-link">
+              <span>How assessments work</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <DirectionExplorer />
+        </Reveal>
+      </section>
+
+      {/* 7. Founder — Complete Typography-Led Feature */}
+      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
+        <Reveal className="nv-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <FounderVisual
@@ -361,7 +356,6 @@ export default async function HomePage() {
                 experienceYearsLabel={settings.experience_years_label}
                 photoUrl={settings.founder_photo_url}
                 photoApproved={settings.founder_photo_approved}
-                compact
               />
             </div>
 
@@ -369,7 +363,8 @@ export default async function HomePage() {
               <h2 className="nv-h2 text-[#1D211F]">Knowledge built over years.</h2>
 
               <p className="mt-4 text-[14.5px] font-medium text-[#125D60]">
-                {settings.founder_name} · {settings.founder_qualification}
+                {settings.founder_name} · {settings.founder_qualification} ·{" "}
+                {settings.founder_profession}
               </p>
 
               <p className="nv-prose mt-4">
@@ -379,54 +374,49 @@ export default async function HomePage() {
               </p>
 
               <div className="mt-7">
-                <Link href="/about/ajay-gaurh" className="nv-link">
+                <Link href="/about/ajay-gaurh" className="group nv-link">
                   <span>Meet our founder</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* 7. Consultation Journey — 4-Step Hairline Sequence */}
-      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-20">
-        <div className="nv-container">
+      {/* 8. Consultation Journey — Expandable 4-Step Process */}
+      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-20">
+        <Reveal className="nv-container">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
             <h2 className="nv-h2 text-[#1D211F]">Your consultation journey.</h2>
-            <Link href="/book-consultation" className="nv-link">
+            <Link href="/book-consultation" className="group nv-link">
               <span>Book a consultation</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 border-t border-l border-[#D9DEDA] sm:grid-cols-2 lg:grid-cols-4">
-            {journeySteps.map((step) => (
-              <div
-                key={step.num}
-                className="border-r border-b border-[#D9DEDA] p-6 sm:p-7"
-              >
-                <span className="text-[12.5px] font-medium text-[#125D60]">
-                  {step.num}
-                </span>
-                <h3 className="mt-3 text-[17.5px] font-medium text-[#1D211F]">
-                  {step.title}
-                </h3>
-              </div>
-            ))}
-          </div>
-        </div>
+          <ConsultationProcess />
+        </Reveal>
       </section>
 
-      {/* 8. Vastu Products — Structured Gallery */}
+      {/* 9. Vastu Products — Structured Gallery */}
       {settings.show_products_on_home && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-24">
-          <div className="nv-container">
+        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
+          <Reveal className="nv-container">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
               <h2 className="nv-h2 text-[#1D211F]">Vastu products.</h2>
-              <Link href="/products" className="nv-link">
+              <Link href="/products" className="group nv-link">
                 <span>View catalogue</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
 
@@ -436,14 +426,14 @@ export default async function HomePage() {
                   <Link
                     key={product.id}
                     href={`/products/${product.slug}`}
-                    className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors hover:bg-[#F7F6F2]/60 sm:p-6"
+                    className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors hover:bg-[#F7F6F2]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:p-6"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
                       <Image
                         src={product.image_url}
                         alt={product.name}
                         fill
-                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                         sizes="(max-width: 768px) 100vw, 31vw"
                       />
                     </div>
@@ -489,17 +479,17 @@ export default async function HomePage() {
                 ))}
               </div>
             )}
-          </div>
+          </Reveal>
         </section>
       )}
 
-      {/* 9. Learning & Education — Image-Led Feature */}
+      {/* 10. Learning & Education — Image-Led Feature */}
       {settings.show_courses_on_home && (
-        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-24">
-          <div className="nv-container">
+        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-22">
+          <Reveal className="nv-container">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-white">
                   <Image
                     src={courses[0]?.image_url || "/images/course-vastu-study.jpg"}
                     alt="Vastu and architectural study desk with wooden courtyard model and brass compass"
@@ -517,24 +507,27 @@ export default async function HomePage() {
                   teaching and mentoring.
                 </p>
                 <div className="mt-7">
-                  <Link href="/courses" className="nv-link">
+                  <Link href="/courses" className="group nv-link">
                     <span>Explore learning</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* Optional Case Studies & Testimonials (only if client-approved records exist) */}
       {hasApprovedCaseStudies && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-20">
-          <div className="nv-container">
+        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-20">
+          <Reveal className="nv-container">
             <div className="mb-8 flex items-end justify-between">
               <h2 className="nv-h2 text-[#1D211F]">Documented spaces.</h2>
-              <Link href="/case-studies" className="nv-link">
+              <Link href="/case-studies" className="group nv-link">
                 <span>View case studies</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -551,7 +544,7 @@ export default async function HomePage() {
                       src={cs.cover_image_url || "/images/space-residential.jpg"}
                       alt={cs.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       sizes="(max-width: 768px) 100vw, 31vw"
                     />
                   </div>
@@ -564,15 +557,15 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {hasApprovedTestimonials && (
-        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-20">
-          <div className="nv-container">
+        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-20">
+          <Reveal className="nv-container">
             <h2 className="nv-h2 text-[#1D211F]">Client experiences.</h2>
-            <div className="mt-8 grid grid-cols-1 border-t border-l border-[#D9DEDA] md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-3">
               {testimonials.slice(0, 3).map((t) => (
                 <blockquote
                   key={t.id}
@@ -587,19 +580,22 @@ export default async function HomePage() {
                 </blockquote>
               ))}
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
-      {/* 10. Insights — Compact 3-Article Editorial Grid */}
+      {/* 11. Insights — Compact 3-Article Editorial Grid */}
       {articles.length > 0 && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-14 lg:py-24">
-          <div className="nv-container">
+        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
+          <Reveal className="nv-container">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
               <h2 className="nv-h2 text-[#1D211F]">Perspectives &amp; insights.</h2>
-              <Link href="/insights" className="nv-link">
+              <Link href="/insights" className="group nv-link">
                 <span>All insights</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
 
@@ -608,14 +604,14 @@ export default async function HomePage() {
                 <Link
                   key={article.id}
                   href={`/insights/${article.slug}`}
-                  className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors hover:bg-[#F7F6F2]/60 sm:p-6"
+                  className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors hover:bg-[#F7F6F2]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:p-6"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDEEE9]">
                     <Image
                       src={article.cover_image_url}
                       alt={article.title}
                       fill
-                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                       sizes="(max-width: 768px) 100vw, 31vw"
                     />
                   </div>
@@ -627,26 +623,32 @@ export default async function HomePage() {
                   </h3>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#626A65] group-hover:text-[#125D60]">
                     <span>Read article</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </Link>
               ))}
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
-      {/* 11. FAQ — Compact Accordion (4-5 items) */}
+      {/* 12. FAQ — Compact Accordion (4-5 items) */}
       {displayedFaqs.length > 0 && (
-        <section className="bg-white py-14 lg:py-24">
-          <div className="nv-container">
+        <section className="bg-[#F7F6F2] py-14 lg:py-22">
+          <Reveal className="nv-container">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <h2 className="nv-h2 text-[#1D211F]">Questions.</h2>
                 <div className="mt-6">
-                  <Link href="/faq" className="nv-link">
+                  <Link href="/faq" className="group nv-link">
                     <span>All questions</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </div>
@@ -655,11 +657,11 @@ export default async function HomePage() {
                 <FaqAccordion faqs={displayedFaqs} />
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
-      {/* 12. Final Compact CTA */}
+      {/* 13. Final Compact CTA */}
       <ConsultationCtaBanner />
     </>
   );

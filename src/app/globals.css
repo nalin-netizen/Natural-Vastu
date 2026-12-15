@@ -152,7 +152,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: 4px;
   background-color: var(--nv-teal-primary);
   padding: 0 1.5rem;
   font-size: 0.875rem;
@@ -172,7 +172,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: 4px;
   border: 1px solid var(--nv-text-primary);
   background-color: transparent;
   padding: 0 1.5rem;
@@ -186,4 +186,19 @@
 .nv-btn-secondary:hover {
   border-color: var(--nv-teal-primary);
   color: var(--nv-teal-primary);
+}
+
+@keyframes nvHeroReveal {
+  from {
+    opacity: 0.92;
+    transform: scale(1.014);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.nv-hero-reveal {
+  animation: nvHeroReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

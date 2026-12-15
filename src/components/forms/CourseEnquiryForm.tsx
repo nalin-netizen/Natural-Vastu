@@ -60,13 +60,13 @@ export function CourseEnquiryForm({
 
   if (referenceCode) {
     return (
-      <div className="rounded-[2px] border border-[#005B5D] bg-[#F8F8F6] p-6">
-        <CheckCircle2 className="h-6 w-6 text-[#005B5D]" aria-hidden="true" />
-        <h3 className="mt-3 text-[19px] font-semibold text-[#080808]">
+      <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-6">
+        <CheckCircle2 className="h-6 w-6 text-[#125D60]" aria-hidden="true" />
+        <h3 className="mt-3 text-[19px] font-semibold text-[#1D211F]">
           Course Enquiry Received
         </h3>
-        <p className="mt-2 text-[14.5px] text-[#555B5B]">
-          Reference: <strong className="text-[#005B5D]">{referenceCode}</strong>. We will
+        <p className="mt-2 text-[14.5px] text-[#626A65]">
+          Reference: <strong className="text-[#125D60]">{referenceCode}</strong>. We will
           share confirmed batch schedules and details with you directly.
         </p>
       </div>
@@ -77,14 +77,14 @@ export function CourseEnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-4 rounded-[2px] border border-[#DFE3E1] bg-[#F6F5F1] p-6"
+      className="space-y-4 rounded-[2px] border border-[#D9DEDA] bg-[#F6F5F1] p-6"
     >
       <input type="hidden" {...register("course_id")} />
       <input type="hidden" {...register("course_title")} />
       <input type="text" tabIndex={-1} className="hidden" {...register("website_hp")} />
 
-      <h3 className="nv-h4 text-[#080808]">Course Enquiry</h3>
-      <p className="text-[14px] text-[#555B5B]">
+      <h3 className="nv-h4 text-[#1D211F]">Course Enquiry</h3>
+      <p className="text-[14px] text-[#626A65]">
         Enquire to receive confirmed mentorship schedules, syllabus details, and
         enrollment guidance.
       </p>
@@ -96,13 +96,13 @@ export function CourseEnquiryForm({
       )}
 
       <div>
-        <label htmlFor="ce_name" className="block text-[13.5px] font-semibold text-[#080808]">
+        <label htmlFor="ce_name" className="block text-[13.5px] font-semibold text-[#1D211F]">
           Full Name *
         </label>
         <input
           id="ce_name"
           type="text"
-          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("full_name")}
         />
         {errors.full_name && <p className="mt-1 text-[12.5px] text-red-700">{errors.full_name.message}</p>}
@@ -110,25 +110,25 @@ export function CourseEnquiryForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="ce_phone" className="block text-[13.5px] font-semibold text-[#080808]">
+          <label htmlFor="ce_phone" className="block text-[13.5px] font-semibold text-[#1D211F]">
             Mobile Number *
           </label>
           <input
             id="ce_phone"
             type="tel"
-            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("mobile_number")}
           />
           {errors.mobile_number && <p className="mt-1 text-[12.5px] text-red-700">{errors.mobile_number.message}</p>}
         </div>
         <div>
-          <label htmlFor="ce_city" className="block text-[13.5px] font-semibold text-[#080808]">
+          <label htmlFor="ce_city" className="block text-[13.5px] font-semibold text-[#1D211F]">
             City *
           </label>
           <input
             id="ce_city"
             type="text"
-            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("city")}
           />
           {errors.city && <p className="mt-1 text-[12.5px] text-red-700">{errors.city.message}</p>}
@@ -136,34 +136,34 @@ export function CourseEnquiryForm({
       </div>
 
       <div>
-        <label htmlFor="ce_email" className="block text-[13.5px] font-semibold text-[#080808]">
+        <label htmlFor="ce_email" className="block text-[13.5px] font-semibold text-[#1D211F]">
           Email (Optional)
         </label>
         <input
           id="ce_email"
           type="email"
-          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("email")}
         />
       </div>
 
       <div>
-        <label htmlFor="ce_notes" className="block text-[13.5px] font-semibold text-[#080808]">
+        <label htmlFor="ce_notes" className="block text-[13.5px] font-semibold text-[#1D211F]">
           Learning Background / Questions (Optional)
         </label>
         <textarea
           id="ce_notes"
           rows={3}
-          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("background_notes")}
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-[13px] text-[#555B5B]">
-        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#005B5D]" {...register("privacy_consent")} />
+      <label className="flex items-start gap-2.5 text-[13px] text-[#626A65]">
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#125D60]" {...register("privacy_consent")} />
         <span>
           I accept the{" "}
-          <Link href="/privacy-policy" className="font-semibold text-[#005B5D] underline">
+          <Link href="/privacy-policy" className="font-semibold text-[#125D60] underline">
             Privacy Policy
           </Link>{" "}
           to submit this enquiry.

@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RouteProgress } from "@/components/ui/RouteProgress";
 import { getWebsiteSettings, listServices } from "@/lib/db/repository";
 
 export const dynamic = "force-dynamic";
@@ -47,6 +49,9 @@ export default async function PublicLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <Suspense fallback={null}>
+        <RouteProgress />
+      </Suspense>
       <JsonLd data={orgSchema} />
       <SiteHeader settings={settings} services={services} />
       <main id="main-content" className="flex-1">

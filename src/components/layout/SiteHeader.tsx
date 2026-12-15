@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { LogoLockup } from "@/components/brand/LogoLockup";
 import { cn } from "@/lib/utils";
 import type { ServiceRecord, WebsiteSettings } from "@/types/database";
@@ -34,8 +34,8 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#D9DEDA] bg-white">
-      <div className="nv-container flex h-[68px] items-center justify-between gap-4 lg:h-[78px]">
-        <div className="min-w-0 flex-1 lg:flex-none">
+      <div className="nv-container flex items-center justify-between gap-4 py-2 lg:gap-6 lg:py-2.5">
+        <div className="shrink-0">
           <LogoLockup
             companyName={settings.company_name}
             tagline={settings.company_tagline}
@@ -45,12 +45,13 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
               "/images/natural-vastu-logo.png"
             }
             variant="light"
+            showText={false}
           />
         </div>
 
         {/* Center Desktop Navigation */}
         <nav
-          className="hidden items-center gap-6 lg:flex xl:gap-8"
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
           aria-label="Primary Navigation"
         >
           {navItems.map((item) => {
@@ -62,6 +63,9 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                   className="relative"
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setServicesOpen(false);
+                  }}
                 >
                   <button
                     type="button"
@@ -154,14 +158,18 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <Link
             href="/book-consultation"
-            className="hidden h-[46px] items-center justify-center rounded-[2px] bg-[#125D60] px-5 text-[14px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] sm:inline-flex"
+            className="group hidden h-[46px] items-center justify-center gap-1.5 rounded-[4px] bg-[#125D60] px-5 text-[14px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
           >
-            Book a consultation
+            <span>Book a consultation</span>
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#D9DEDA] text-[#1D211F] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#D9DEDA] text-[#1D211F] transition-colors hover:border-[#125D60] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -221,7 +229,8 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 onClick={() => setMobileOpen(false)}
                 className="nv-btn-primary w-full"
               >
-                Book a consultation
+                <span>Book a consultation</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </nav>

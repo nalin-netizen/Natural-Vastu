@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import type { FaqRecord } from "@/types/database";
+import { cn } from "@/lib/utils";
 
 export function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -19,7 +20,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenId(isOpen ? null : faq.id)}
-              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#125D60]"
+              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#125D60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]"
             >
               <span className="text-[16px] font-medium text-[#1D211F] sm:text-[17px]">
                 {faq.question}
@@ -32,11 +33,16 @@ export function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
                 )}
               </span>
             </button>
-            {isOpen && (
-              <div className="pb-5 pr-8 text-[15px] leading-relaxed text-[#626A65]">
+            <div
+              className={cn(
+                "overflow-hidden transition-[max-height,opacity] duration-200 ease-out",
+                isOpen ? "max-h-72 opacity-100" : "max-h-0 opacity-0"
+              )}
+            >
+              <p className="pb-5 pr-8 text-[15px] leading-relaxed text-[#626A65]">
                 {faq.answer}
-              </div>
-            )}
+              </p>
+            </div>
           </div>
         );
       })}
