@@ -13,8 +13,8 @@ out/
 .env.*.local
 
 # Local SQLite database & uploads
-data/
-storage/
+/data/
+/storage/
 
 # Testing & logs
 coverage/
