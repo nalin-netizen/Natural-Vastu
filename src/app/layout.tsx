@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
-import { getWebsiteSettings } from "@/lib/db/repository";
+import { getWebsiteSettings } from "@/data/static-site";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -17,8 +17,8 @@ const cormorantGaramond = Cormorant_Garamond({
   display: "swap",
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getWebsiteSettings();
+export function generateMetadata(): Metadata {
+  const settings = getWebsiteSettings();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   return {

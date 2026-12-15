@@ -3,8 +3,15 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { WEBSITE_SETTINGS } from "@/data/static-site";
+import {
+  buildEnquiryMailto,
+  dispatchStaticEnquiry,
+  generateStaticReferenceCode,
+} from "@/lib/static-enquiry";
+import { formatPhoneHref } from "@/lib/utils";
 import { contactFormSchema } from "@/lib/validation/schemas";
 import type { z } from "zod";
 
@@ -14,6 +21,7 @@ type FormValues = z.output<typeof contactFormSchema>;
 export function ContactEnquiryForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
   const {
     register,
@@ -30,37 +38,72 @@ export function ContactEnquiryForm() {
 
   const onSubmit = async (values: FormValues) => {
     setServerError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        reference_code?: string;
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setServerError(data.error || "Unable to send message.");
-        return;
-      }
-      setReferenceCode(data.reference_code || "Submitted");
-      reset({ subject: "General Enquiry" });
-    } catch {
-      setServerError("Network error. Please try again.");
+    if (values.website_hp) {
+      setReferenceCode("NVC-SUBMITTED");
+      return;
     }
+
+    const ref = generateStaticReferenceCode("NVC");
+    const result = await dispatchStaticEnquiry({
+      type: "contact",
+      reference_code: ref,
+      full_name: values.full_name,
+      mobile_number: values.mobile_number,
+      email: values.email || "",
+      city: values.city || "",
+      subject: values.subject,
+      message: values.message,
+    });
+
+    if (!result.ok) {
+      setServerError(result.error || "Unable to send message.");
+      return;
+    }
+
+    setMailtoHref(
+      buildEnquiryMailto(`${values.subject} (${ref}) — ${values.full_name}`, [
+        `Reference Code: ${ref}`,
+        `Full Name: ${values.full_name}`,
+        `Mobile: ${values.mobile_number}`,
+        values.email ? `Email: ${values.email}` : "",
+        values.city ? `City: ${values.city}` : "",
+        "",
+        "Message:",
+        values.message,
+      ])
+    );
+    setReferenceCode(ref);
+    reset({ subject: "General Enquiry" });
   };
 
   if (referenceCode) {
     return (
       <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-8">
         <CheckCircle2 className="h-7 w-7 text-[#125D60]" aria-hidden="true" />
-        <h3 className="nv-h3 mt-3 text-[#1D211F]">Message Received</h3>
+        <h3 className="nv-h3 mt-3 text-[#1D211F]">Enquiry Summary Ready</h3>
         <p className="mt-2 text-[15.5px] text-[#626A65]">
-          Thank you for writing to Natural Vastu. Reference:{" "}
-          <strong className="text-[#125D60]">{referenceCode}</strong>.
+          Reference:{" "}
+          <strong className="text-[#125D60]">{referenceCode}</strong>. Send this message
+          directly via your email client or reach us by phone.
         </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {mailtoHref && (
+            <a
+              href={mailtoHref}
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-4 py-2 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Send via Email App
+            </a>
+          )}
+          <a
+            href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-4 py-2 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            Call {WEBSITE_SETTINGS.phone_primary}
+          </a>
+        </div>
       </div>
     );
   }

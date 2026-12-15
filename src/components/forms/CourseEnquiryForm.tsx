@@ -3,8 +3,15 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { WEBSITE_SETTINGS } from "@/data/static-site";
+import {
+  buildEnquiryMailto,
+  dispatchStaticEnquiry,
+  generateStaticReferenceCode,
+} from "@/lib/static-enquiry";
+import { formatPhoneHref } from "@/lib/utils";
 import { courseEnquiryCreateSchema } from "@/lib/validation/schemas";
 import type { z } from "zod";
 
@@ -19,6 +26,7 @@ export function CourseEnquiryForm({
 }) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
   const {
     register,
@@ -36,26 +44,42 @@ export function CourseEnquiryForm({
 
   const onSubmit = async (values: FormValues) => {
     setServerError(null);
-    try {
-      const res = await fetch("/api/course-enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        reference_code?: string;
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setServerError(data.error || "Unable to submit course enquiry.");
-        return;
-      }
-      setReferenceCode(data.reference_code || "Submitted");
-      reset({ course_id: courseId, course_title: courseTitle });
-    } catch {
-      setServerError("Network error. Please try again.");
+    if (values.website_hp) {
+      setReferenceCode("NVL-SUBMITTED");
+      return;
     }
+
+    const ref = generateStaticReferenceCode("NVL");
+    const result = await dispatchStaticEnquiry({
+      type: "course",
+      reference_code: ref,
+      course_id: courseId,
+      course_title: courseTitle,
+      full_name: values.full_name,
+      mobile_number: values.mobile_number,
+      email: values.email || "",
+      city: values.city || "",
+      background_notes: values.background_notes || "",
+    });
+
+    if (!result.ok) {
+      setServerError(result.error || "Unable to submit course enquiry.");
+      return;
+    }
+
+    setMailtoHref(
+      buildEnquiryMailto(`Course Enquiry (${ref}) — ${courseTitle}`, [
+        `Reference Code: ${ref}`,
+        `Course: ${courseTitle}`,
+        `Full Name: ${values.full_name}`,
+        `Mobile: ${values.mobile_number}`,
+        values.email ? `Email: ${values.email}` : "",
+        values.city ? `City: ${values.city}` : "",
+        values.background_notes ? `\nBackground / Questions:\n${values.background_notes}` : "",
+      ])
+    );
+    setReferenceCode(ref);
+    reset({ course_id: courseId, course_title: courseTitle });
   };
 
   if (referenceCode) {
@@ -63,12 +87,30 @@ export function CourseEnquiryForm({
       <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-6">
         <CheckCircle2 className="h-6 w-6 text-[#125D60]" aria-hidden="true" />
         <h3 className="mt-3 text-[19px] font-semibold text-[#1D211F]">
-          Course Enquiry Received
+          Course Enquiry Ready
         </h3>
         <p className="mt-2 text-[14.5px] text-[#626A65]">
-          Reference: <strong className="text-[#125D60]">{referenceCode}</strong>. We will
-          share confirmed batch schedules and details with you directly.
+          Reference: <strong className="text-[#125D60]">{referenceCode}</strong>. Send via
+          your email app or call us for upcoming mentorship schedules.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {mailtoHref && (
+            <a
+              href={mailtoHref}
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#125D60] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[#173C3B]"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              Email Enquiry
+            </a>
+          )}
+          <a
+            href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#1D211F] px-3.5 py-2 text-[13px] font-medium text-[#1D211F]"
+          >
+            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            Call Desk
+          </a>
+        </div>
       </div>
     );
   }

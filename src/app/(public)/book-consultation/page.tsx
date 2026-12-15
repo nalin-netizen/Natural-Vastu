@@ -1,11 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ConsultationBookingForm } from "@/components/forms/ConsultationBookingForm";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings, listServices } from "@/lib/db/repository";
+import { getWebsiteSettings, listServices } from "@/data/static-site";
 import { formatPhoneHref } from "@/lib/utils";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Book a Vastu Consultation | Natural Vastu Kanpur",
@@ -14,29 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/book-consultation" },
 };
 
-export default async function BookConsultationPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; propertyType?: string }>;
-}) {
-  const sp = await searchParams;
-  const [settings, services] = await Promise.all([
-    getWebsiteSettings(),
-    listServices(false),
-  ]);
-
-  const validPropertyTypes = [
-    "Residential",
-    "Commercial",
-    "Industrial",
-    "Plot & Property",
-    "Other",
-  ] as const;
-  const defaultPropertyType = validPropertyTypes.includes(
-    sp.propertyType as (typeof validPropertyTypes)[number]
-  )
-    ? (sp.propertyType as (typeof validPropertyTypes)[number])
-    : "Residential";
+export default function BookConsultationPage() {
+  const settings = getWebsiteSettings();
+  const services = listServices();
 
   return (
     <>
@@ -62,11 +41,11 @@ export default async function BookConsultationPage({
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <ConsultationBookingForm
-                services={services.map((s) => s.title)}
-                defaultService={sp.service}
-                defaultPropertyType={defaultPropertyType}
-              />
+              <Suspense fallback={null}>
+                <ConsultationBookingForm
+                  services={services.map((s) => s.title)}
+                />
+              </Suspense>
             </div>
 
             <aside className="space-y-6 lg:col-span-4">

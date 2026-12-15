@@ -6,12 +6,12 @@ import {
   listProducts,
   listPropertySegments,
   listServices,
-} from "@/lib/db/repository";
+} from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://natural-vastu.work-ccb.workers.dev";
 
   const staticRoutes = [
     "",
@@ -30,28 +30,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/disclaimer",
   ];
 
-  const [services, segments, products, courses, articles, caseStudies] =
-    await Promise.all([
-      listServices(false),
-      listPropertySegments(false),
-      listProducts({ includeDrafts: false }),
-      listCourses(false),
-      listArticles({ includeDrafts: false }),
-      listCaseStudies(false),
-    ]);
-
   const dynamicPaths = [
-    ...services.map((s) => `/services/${s.slug}`),
-    ...segments.map((s) => `/spaces/${s.slug}`),
-    ...products.map((p) => `/products/${p.slug}`),
-    ...courses.map((c) => `/courses/${c.slug}`),
-    ...articles.map((a) => `/insights/${a.slug}`),
-    ...caseStudies.map((c) => `/case-studies/${c.slug}`),
+    ...listServices().map((s) => `/services/${s.slug}`),
+    ...listPropertySegments().map((s) => `/spaces/${s.slug}`),
+    ...listProducts().map((p) => `/products/${p.slug}`),
+    ...listCourses().map((c) => `/courses/${c.slug}`),
+    ...listArticles().map((a) => `/insights/${a.slug}`),
+    ...listCaseStudies().map((c) => `/case-studies/${c.slug}`),
   ];
 
-  const now = new Date();
+  const now = new Date("2026-12-15T00:00:00.000Z");
   return [...staticRoutes, ...dynamicPaths].map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: `${siteUrl}${route || "/"}`,
     lastModified: now,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1.0 : 0.8,

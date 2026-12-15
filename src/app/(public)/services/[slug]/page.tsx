@@ -10,9 +10,11 @@ import {
   getWebsiteSettings,
   listFaqs,
   listServices,
-} from "@/lib/db/repository";
+} from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return listServices().map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -20,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getServiceBySlug(slug, false);
+  const service = getServiceBySlug(slug);
   if (!service) return { title: "Service Not Found" };
   return {
     title: `${service.title} | Natural Vastu Services`,
@@ -35,12 +37,10 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [service, allServices, faqs, settings] = await Promise.all([
-    getServiceBySlug(slug, false),
-    listServices(false),
-    listFaqs(false),
-    getWebsiteSettings(),
-  ]);
+  const service = getServiceBySlug(slug);
+  const allServices = listServices();
+  const faqs = listFaqs();
+  const settings = getWebsiteSettings();
 
   if (!service) {
     notFound();

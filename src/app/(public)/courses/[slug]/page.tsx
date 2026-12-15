@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { CourseEnquiryForm } from "@/components/forms/CourseEnquiryForm";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getCourseBySlug } from "@/lib/db/repository";
+import { getCourseBySlug, listCourses } from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return listCourses().map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -13,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const course = await getCourseBySlug(slug, false);
+  const course = getCourseBySlug(slug);
   if (!course) return { title: "Course Not Found" };
   return {
     title: `${course.title} | Natural Vastu Learning`,
@@ -28,7 +30,7 @@ export default async function CourseDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const course = await getCourseBySlug(slug, false);
+  const course = getCourseBySlug(slug);
   if (!course) {
     notFound();
   }

@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { listCaseStudies, listPropertySegments } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { listCaseStudies, listPropertySegments } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Case Studies | Natural Vastu",
@@ -13,11 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/case-studies" },
 };
 
-export default async function CaseStudiesPage() {
-  const [caseStudies, segments] = await Promise.all([
-    listCaseStudies(false),
-    listPropertySegments(false),
-  ]);
+export default function CaseStudiesPage() {
+  const caseStudies = listCaseStudies();
+  const segments = listPropertySegments();
 
   return (
     <>

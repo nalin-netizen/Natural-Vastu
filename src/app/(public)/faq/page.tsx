@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { listFaqs } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { listFaqs } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Natural Vastu",
@@ -13,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-export default async function FaqPage() {
-  const faqs = await listFaqs(false);
+export default function FaqPage() {
+  const faqs = listFaqs();
 
   return (
     <>

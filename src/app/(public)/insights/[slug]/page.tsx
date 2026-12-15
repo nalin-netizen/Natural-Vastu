@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
-import { getArticleBySlug, listArticles } from "@/lib/db/repository";
+import { getArticleBySlug, listArticles } from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return listArticles().map((a) => ({ slug: a.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -15,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug, false);
+  const article = getArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
   return {
     title: `${article.title} | Natural Vastu Insights`,
@@ -36,10 +38,8 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [article, all] = await Promise.all([
-    getArticleBySlug(slug, false),
-    listArticles({ includeDrafts: false, limit: 4 }),
-  ]);
+  const article = getArticleBySlug(slug);
+  const all = listArticles({ limit: 4 });
 
   if (!article) {
     notFound();

@@ -4,9 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FounderVisual } from "@/components/shared/FounderVisual";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings, listCourses } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings, listCourses } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Ajay Gaurh | Astrologer & Vastu Consultant in Kanpur",
@@ -26,11 +24,9 @@ const expertiseAreas = [
   "Industrial Vastu",
 ];
 
-export default async function FounderProfilePage() {
-  const [settings, courses] = await Promise.all([
-    getWebsiteSettings(),
-    listCourses(false),
-  ]);
+export default function FounderProfilePage() {
+  const settings = getWebsiteSettings();
+  const courses = listCourses();
 
   const personSchema = {
     "@context": "https://schema.org",

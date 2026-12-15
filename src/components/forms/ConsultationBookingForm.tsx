@@ -1,10 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, CheckCircle2, FileUp, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, FileUp, LoaderCircle, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { WEBSITE_SETTINGS } from "@/data/static-site";
+import {
+  buildEnquiryMailto,
+  dispatchStaticEnquiry,
+  generateStaticReferenceCode,
+} from "@/lib/static-enquiry";
+import { formatPhoneHref } from "@/lib/utils";
 import {
   consultationCreateSchema,
   MAX_ATTACHMENT_SIZE_BYTES,
@@ -25,11 +33,28 @@ export function ConsultationBookingForm({
   defaultService = "",
   defaultPropertyType = "Residential",
 }: ConsultationBookingFormProps) {
+  const searchParams = useSearchParams();
+  const validPropertyTypes = [
+    "Residential",
+    "Commercial",
+    "Industrial",
+    "Plot & Property",
+    "Other",
+  ] as const;
+  const qpProperty = searchParams.get("propertyType");
+  const initialPropertyType = validPropertyTypes.includes(
+    qpProperty as (typeof validPropertyTypes)[number]
+  )
+    ? (qpProperty as (typeof validPropertyTypes)[number])
+    : defaultPropertyType;
+  const initialService = searchParams.get("service") || defaultService;
+
   const [floorPlanFile, setFloorPlanFile] = useState<File | null>(null);
   const [propertyPhotoFiles, setPropertyPhotoFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
   const {
     register,
@@ -41,8 +66,8 @@ export function ConsultationBookingForm({
   } = useForm<ConsultationFormValues>({
     resolver: zodResolver(consultationCreateSchema),
     defaultValues: {
-      property_type: defaultPropertyType,
-      required_service: defaultService || services[0] || "Vastu Visit",
+      property_type: initialPropertyType,
+      required_service: initialService || services[0] || "Vastu Visit",
       preferred_mode: "",
       website_hp: "",
       source_page: "/book-consultation",
@@ -79,53 +104,68 @@ export function ConsultationBookingForm({
     setServerError(null);
     setFileError(null);
 
-    try {
-      const formData = new FormData();
-      formData.append("full_name", values.full_name);
-      formData.append("mobile_number", values.mobile_number);
-      formData.append("email", values.email || "");
-      formData.append("city", values.city);
-      formData.append("property_type", values.property_type);
-      formData.append("required_service", values.required_service);
-      formData.append("description", values.description);
-      formData.append("preferred_date", values.preferred_date || "");
-      formData.append("preferred_mode", values.preferred_mode || "");
-      formData.append("privacy_consent", String(values.privacy_consent));
-      formData.append("website_hp", values.website_hp || "");
-      formData.append("source_page", values.source_page || "/book-consultation");
-
-      if (floorPlanFile) {
-        formData.append("floor_plan", floorPlanFile);
-      }
-      for (const photo of propertyPhotoFiles) {
-        formData.append("property_photos", photo);
-      }
-
-      const res = await fetch("/api/consultations", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = (await res.json()) as {
-        ok?: boolean;
-        reference_code?: string;
-        error?: string;
-      };
-
-      if (!res.ok || !data.ok) {
-        setServerError(
-          data.error || "Unable to submit your enquiry right now. Please try again."
-        );
-        return;
-      }
-
-      setReferenceCode(data.reference_code || "Submitted");
-      reset();
-      setFloorPlanFile(null);
-      setPropertyPhotoFiles([]);
-    } catch {
-      setServerError("Network error while submitting your enquiry. Please try again.");
+    if (values.website_hp) {
+      setReferenceCode("NV-SUBMITTED");
+      return;
     }
+
+    const ref = generateStaticReferenceCode("NV");
+    const attachmentNames = [
+      floorPlanFile ? `Floor Plan: ${floorPlanFile.name}` : "",
+      propertyPhotoFiles.length
+        ? `Property Photos: ${propertyPhotoFiles.map((f) => f.name).join(", ")}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" | ");
+
+    const result = await dispatchStaticEnquiry({
+      type: "consultation",
+      reference_code: ref,
+      full_name: values.full_name,
+      mobile_number: values.mobile_number,
+      email: values.email || "",
+      city: values.city,
+      property_type: values.property_type,
+      required_service: values.required_service,
+      description: values.description,
+      preferred_date: values.preferred_date || "",
+      preferred_mode: values.preferred_mode || "",
+      attachments: attachmentNames,
+      source_page: values.source_page || "/book-consultation",
+    });
+
+    if (!result.ok) {
+      setServerError(
+        result.error || "Unable to submit your enquiry right now. Please try again."
+      );
+      return;
+    }
+
+    const mailto = buildEnquiryMailto(
+      `Consultation Enquiry (${ref}) — ${values.property_type}`,
+      [
+        `Reference Code: ${ref}`,
+        `Full Name: ${values.full_name}`,
+        `Mobile: ${values.mobile_number}`,
+        values.email ? `Email: ${values.email}` : "",
+        `City: ${values.city}`,
+        `Property Type: ${values.property_type}`,
+        `Service Required: ${values.required_service}`,
+        values.preferred_date ? `Preferred Date: ${values.preferred_date}` : "",
+        values.preferred_mode ? `Preferred Mode: ${values.preferred_mode}` : "",
+        "",
+        "Property Details / Requirements:",
+        values.description,
+        attachmentNames ? `\nSelected Files (please attach manually to this email if helpful): ${attachmentNames}` : "",
+      ]
+    );
+
+    setMailtoHref(mailto);
+    setReferenceCode(ref);
+    reset();
+    setFloorPlanFile(null);
+    setPropertyPhotoFiles([]);
   };
 
   if (referenceCode) {
@@ -134,13 +174,14 @@ export function ConsultationBookingForm({
         <div className="flex items-start gap-4">
           <CheckCircle2 className="mt-1 h-7 w-7 shrink-0 text-[#125D60]" aria-hidden="true" />
           <div>
-            <p className="nv-eyebrow text-[#125D60]">Enquiry Received</p>
+            <p className="nv-eyebrow text-[#125D60]">Enquiry Prepared</p>
             <h2 className="nv-h3 mt-2 text-[#1D211F]">
               Thank you for contacting Natural Vastu.
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-[#626A65]">
-              Your consultation enquiry has been saved. Our team will review your
-              property details and reach out directly to coordinate scheduling.
+              Your consultation summary has been generated with a unique reference number.
+              To send your details or floor plans immediately to our consultancy desk, click
+              &ldquo;Send via Email App&rdquo; or call us directly.
             </p>
             <div className="mt-6 inline-block rounded-[2px] border border-[#D9DEDA] bg-white px-5 py-3">
               <p className="text-[12px] font-semibold tracking-wider text-[#626A65] uppercase">
@@ -150,17 +191,34 @@ export function ConsultationBookingForm({
                 {referenceCode}
               </p>
             </div>
-            <p className="mt-4 text-[13.5px] text-[#626A65]">
-              Please keep this reference number for follow-up communication. Appointment
-              dates are confirmed only after direct coordination.
-            </p>
-            <button
-              type="button"
-              onClick={() => setReferenceCode(null)}
-              className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
-            >
-              Submit Another Enquiry
-            </button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {mailtoHref && (
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  Send via Email App
+                </a>
+              )}
+              <a
+                href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Call {WEBSITE_SETTINGS.phone_primary}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setReferenceCode(null);
+                  setMailtoHref(null);
+                }}
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[#D9DEDA] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:border-[#125D60]"
+              >
+                Submit Another Enquiry
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -397,7 +455,7 @@ export function ConsultationBookingForm({
             <span>Property Floor Plan (Optional)</span>
           </label>
           <p className="mt-1 text-[12.5px] text-[#626A65]">
-            PDF, JPG, PNG, or WEBP (max 10 MB). Stored privately.
+            PDF, JPG, PNG, or WEBP (listed in your email enquiry summary).
           </p>
           <input
             id="floor_plan"

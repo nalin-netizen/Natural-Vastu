@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Natural Vastu",
@@ -11,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms-and-conditions" },
 };
 
-export default async function TermsPage() {
-  const settings = await getWebsiteSettings();
+export default function TermsPage() {
+  const settings = getWebsiteSettings();
 
   return (
     <>

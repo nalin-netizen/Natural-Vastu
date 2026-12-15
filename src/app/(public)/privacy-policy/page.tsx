@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Natural Vastu",
@@ -11,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
 };
 
-export default async function PrivacyPolicyPage() {
-  const settings = await getWebsiteSettings();
+export default function PrivacyPolicyPage() {
+  const settings = getWebsiteSettings();
 
   return (
     <>

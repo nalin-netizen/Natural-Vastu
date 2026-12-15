@@ -4,9 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FounderVisual } from "@/components/shared/FounderVisual";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings, listServices } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings, listServices } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "About Natural Vastu | Practical Vastu Consultancy in Kanpur",
@@ -15,11 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default async function AboutPage() {
-  const [settings, services] = await Promise.all([
-    getWebsiteSettings(),
-    listServices(false),
-  ]);
+export default function AboutPage() {
+  const settings = getWebsiteSettings();
+  const services = listServices();
 
   return (
     <>

@@ -3,19 +3,15 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RouteProgress } from "@/components/ui/RouteProgress";
-import { getWebsiteSettings, listServices } from "@/lib/db/repository";
+import { getWebsiteSettings, listServices } from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
-
-export default async function PublicLayout({
+export default function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, services] = await Promise.all([
-    getWebsiteSettings(),
-    listServices(false),
-  ]);
+  const settings = getWebsiteSettings();
+  const services = listServices();
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 

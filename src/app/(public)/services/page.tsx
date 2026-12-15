@@ -4,9 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { listPropertySegments, listServices } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { listPropertySegments, listServices } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Vastu Services | Visit, Dosh Nivaran, Energy & Colour Vastu",
@@ -15,11 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default async function ServicesIndexPage() {
-  const [services, segments] = await Promise.all([
-    listServices(false),
-    listPropertySegments(false),
-  ]);
+export default function ServicesIndexPage() {
+  const services = listServices();
+  const segments = listPropertySegments();
 
   return (
     <>

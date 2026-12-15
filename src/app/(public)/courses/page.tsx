@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings, listCourses } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings, listCourses } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Vastu & Astrology Learning | Courses by Ajay Gaurh",
@@ -14,11 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/courses" },
 };
 
-export default async function CoursesPage() {
-  const [settings, courses] = await Promise.all([
-    getWebsiteSettings(),
-    listCourses(false),
-  ]);
+export default function CoursesPage() {
+  const settings = getWebsiteSettings();
+  const courses = listCourses();
 
   return (
     <>

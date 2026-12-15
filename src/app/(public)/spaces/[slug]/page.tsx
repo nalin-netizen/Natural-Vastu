@@ -8,9 +8,11 @@ import {
   getPropertySegmentBySlug,
   listPropertySegments,
   listServices,
-} from "@/lib/db/repository";
+} from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return listPropertySegments().map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -18,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const segment = await getPropertySegmentBySlug(slug, false);
+  const segment = getPropertySegmentBySlug(slug);
   if (!segment) return { title: "Space Not Found" };
   return {
     title: `${segment.title} | Natural Vastu`,
@@ -33,11 +35,9 @@ export default async function PropertySegmentPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [segment, allSegments, services] = await Promise.all([
-    getPropertySegmentBySlug(slug, false),
-    listPropertySegments(false),
-    listServices(false),
-  ]);
+  const segment = getPropertySegmentBySlug(slug);
+  const allSegments = listPropertySegments();
+  const services = listServices();
 
   if (!segment) {
     notFound();

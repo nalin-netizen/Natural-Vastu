@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings } from "@/lib/db/repository";
-
-export const dynamic = "force-dynamic";
+import { getWebsiteSettings } from "@/data/static-site";
 
 export const metadata: Metadata = {
   title: "Consultancy Disclaimer | Natural Vastu",
@@ -11,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/disclaimer" },
 };
 
-export default async function DisclaimerPage() {
-  const settings = await getWebsiteSettings();
+export default function DisclaimerPage() {
+  const settings = getWebsiteSettings();
 
   return (
     <>

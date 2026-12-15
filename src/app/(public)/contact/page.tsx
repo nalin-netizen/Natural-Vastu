@@ -3,10 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { ContactEnquiryForm } from "@/components/forms/ContactEnquiryForm";
 import { InternalHero } from "@/components/shared/InternalHero";
-import { getWebsiteSettings } from "@/lib/db/repository";
+import { getWebsiteSettings } from "@/data/static-site";
 import { formatPhoneHref } from "@/lib/utils";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact Natural Vastu | Ashok Nagar, Kanpur",
@@ -15,8 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage() {
-  const settings = await getWebsiteSettings();
+export default function ContactPage() {
+  const settings = getWebsiteSettings();
   const fullAddress = `${settings.address_line}, ${settings.city}, ${settings.state} ${settings.postal_code}, ${settings.country}`;
   const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
 

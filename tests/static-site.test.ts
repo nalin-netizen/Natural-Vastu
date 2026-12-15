@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import {
+  getArticleBySlug,
+  getCourseBySlug,
+  getProductBySlug,
+  getPropertySegmentBySlug,
+  getServiceBySlug,
+  getWebsiteSettings,
+  listArticleCategories,
+  listArticles,
+  listCaseStudies,
+  listCourses,
+  listFaqs,
+  listProductCategories,
+  listProducts,
+  listPropertySegments,
+  listServices,
+  listTestimonials,
+} from "@/data/static-site";
+import { buildEnquiryMailto, generateStaticReferenceCode } from "@/lib/static-enquiry";
+
+describe("Static Site Content Integrity", () => {
+  it("provides centralized verified Natural Vastu settings", () => {
+    const settings = getWebsiteSettings();
+    expect(settings.company_name).toBe("Natural Vastu");
+    expect(settings.founder_name).toBe("Ajay Gaurh");
+    expect(settings.journey_start_year).toBe(2005);
+    expect(settings.email_official).toBe("naturalvastu@gmail.com");
+  });
+
+  it("exposes all published services, property segments, products, courses, insights, and FAQs", () => {
+    const services = listServices();
+    expect(services).toHaveLength(5);
+    for (const s of services) {
+      expect(getServiceBySlug(s.slug)?.id).toBe(s.id);
+    }
+
+    const segments = listPropertySegments();
+    expect(segments).toHaveLength(4);
+    for (const seg of segments) {
+      expect(getPropertySegmentBySlug(seg.slug)?.id).toBe(seg.id);
+    }
+
+    expect(listProductCategories()).toHaveLength(6);
+    const products = listProducts();
+    expect(products).toHaveLength(3);
+    for (const p of products) {
+      expect(getProductBySlug(p.slug)?.id).toBe(p.id);
+    }
+
+    const courses = listCourses();
+    expect(courses).toHaveLength(2);
+    for (const c of courses) {
+      expect(getCourseBySlug(c.slug)?.id).toBe(c.id);
+    }
+
+    expect(listArticleCategories()).toHaveLength(3);
+    const articles = listArticles();
+    expect(articles).toHaveLength(3);
+    for (const a of articles) {
+      expect(getArticleBySlug(a.slug)?.id).toBe(a.id);
+    }
+
+    expect(listFaqs()).toHaveLength(10);
+    expect(listCaseStudies()).toEqual([]);
+    expect(listTestimonials()).toEqual([]);
+  });
+
+  it("filters static products cleanly by category and search term", () => {
+    expect(listProducts({ categorySlug: "vastu-yantra" })).toHaveLength(1);
+    expect(listProducts({ search: "pyramid" })).toHaveLength(1);
+    expect(listProducts({ search: "non-existent-item-xyz" })).toHaveLength(0);
+  });
+
+  it("generates static reference codes and mailto links", () => {
+    const ref = generateStaticReferenceCode("NV");
+    expect(ref).toMatch(/^NV-\d{8}-[A-Z0-9]{4}$/);
+
+    const mailto = buildEnquiryMailto("Consultation Test", ["Line 1", "", "Line 2"]);
+    expect(mailto).toContain("mailto:naturalvastu@gmail.com");
+    expect(mailto).toContain(encodeURIComponent("Consultation Test"));
+  });
+});

@@ -21,12 +21,10 @@ import {
   listPropertySegments,
   listServices,
   listTestimonials,
-} from "@/lib/db/repository";
+} from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getWebsiteSettings();
+export function generateMetadata(): Metadata {
+  const settings = getWebsiteSettings();
   return {
     title: settings.default_seo_title,
     description: settings.default_seo_description,
@@ -34,30 +32,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function HomePage() {
-  const [
-    settings,
-    services,
-    segments,
-    productCategories,
-    products,
-    courses,
-    caseStudies,
-    testimonials,
-    articles,
-    faqs,
-  ] = await Promise.all([
-    getWebsiteSettings(),
-    listServices(false),
-    listPropertySegments(false),
-    listProductCategories(false),
-    listProducts({ includeDrafts: false }),
-    listCourses(false),
-    listCaseStudies(false),
-    listTestimonials(false),
-    listArticles({ includeDrafts: false, limit: 3 }),
-    listFaqs(false),
-  ]);
+export default function HomePage() {
+  const settings = getWebsiteSettings();
+  const services = listServices();
+  const segments = listPropertySegments();
+  const productCategories = listProductCategories();
+  const products = listProducts();
+  const courses = listCourses();
+  const caseStudies = listCaseStudies();
+  const testimonials = listTestimonials();
+  const articles = listArticles({ limit: 3 });
+  const faqs = listFaqs();
 
   const serviceCards = [
     {

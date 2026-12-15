@@ -7,9 +7,11 @@ import { ProductEnquiryForm } from "@/components/forms/ProductEnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
-import { getProductBySlug, listProducts } from "@/lib/db/repository";
+import { getProductBySlug, listProducts } from "@/data/static-site";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return listProducts().map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -17,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug, false);
+  const product = getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
   return {
     title: `${product.name} | Natural Vastu Products`,
@@ -32,10 +34,8 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [product, allProducts] = await Promise.all([
-    getProductBySlug(slug, false),
-    listProducts({ includeDrafts: false }),
-  ]);
+  const product = getProductBySlug(slug);
+  const allProducts = listProducts();
 
   if (!product) {
     notFound();
