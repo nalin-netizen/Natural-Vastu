@@ -34,8 +34,8 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#D9DEDA] bg-white">
-      <div className="nv-container flex items-center justify-between gap-4 py-2 lg:gap-6 lg:py-2.5">
-        <div className="shrink-0">
+      <div className="nv-container flex h-[64px] items-center justify-between gap-4 lg:h-[76px] lg:gap-6">
+        <div className="flex shrink-0 items-center">
           <LogoLockup
             companyName={settings.company_name}
             tagline={settings.company_tagline}
@@ -158,7 +158,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <Link
             href="/book-consultation"
-            className="group hidden h-[46px] items-center justify-center gap-1.5 rounded-[4px] bg-[#125D60] px-5 text-[14px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
+            className="group hidden h-[42px] items-center justify-center gap-1.5 rounded-[4px] bg-[#125D60] px-4.5 text-[13.5px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
           >
             <span>Book a consultation</span>
             <ArrowUpRight

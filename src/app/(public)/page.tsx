@@ -115,7 +115,7 @@ export default async function HomePage() {
     <>
       {/* 1. Full-Viewport Editorial Split Hero */}
       <section className="w-full border-b border-[#D9DEDA] bg-[#F7F6F2]">
-        <div className="grid min-h-[calc(100svh-120px)] w-full grid-cols-1 lg:min-h-[min(calc(100svh-152px),680px)] lg:grid-cols-12">
+        <div className="grid min-h-[calc(100svh-64px)] w-full grid-cols-1 lg:min-h-[calc(100svh-76px)] lg:grid-cols-12">
           <div className="flex flex-col justify-center bg-white px-5 py-10 md:px-8 lg:col-span-5 lg:border-r lg:border-[#D9DEDA] lg:py-12 lg:pl-8 lg:pr-10 xl:pl-[max(56px,calc((100vw-1360px)/2+56px))] xl:pr-14">
             <p className="nv-eyebrow">Vastu &amp; Astrology Consultancy</p>
 
