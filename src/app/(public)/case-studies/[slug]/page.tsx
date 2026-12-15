@@ -49,20 +49,20 @@ export default async function CaseStudyDetailPage({
       <section className="bg-white py-16 lg:py-24">
         <div className="nv-container max-w-4xl space-y-10">
           <div>
-            <h2 className="nv-h3 text-[#202422]">Property context &amp; observations</h2>
-            <p className="mt-3 text-[16.5px] leading-relaxed text-[#606762]">
+            <h2 className="nv-h3 text-[#1D211F]">Property context &amp; observations</h2>
+            <p className="mt-3 text-[16.5px] leading-relaxed text-[#626A65]">
               {cs.challenge}
             </p>
           </div>
-          <div className="border-t border-[#DDE2DF] pt-8">
-            <h2 className="nv-h3 text-[#202422]">Consultation approach</h2>
-            <p className="mt-3 text-[16.5px] leading-relaxed text-[#606762]">
+          <div className="border-t border-[#D9DEDA] pt-8">
+            <h2 className="nv-h3 text-[#1D211F]">Consultation approach</h2>
+            <p className="mt-3 text-[16.5px] leading-relaxed text-[#626A65]">
               {cs.consultation_approach}
             </p>
           </div>
-          <div className="border-t border-[#DDE2DF] pt-8">
-            <h2 className="nv-h3 text-[#202422]">Recommended guidance &amp; remedies</h2>
-            <p className="mt-3 text-[16.5px] leading-relaxed text-[#606762]">
+          <div className="border-t border-[#D9DEDA] pt-8">
+            <h2 className="nv-h3 text-[#1D211F]">Recommended guidance &amp; remedies</h2>
+            <p className="mt-3 text-[16.5px] leading-relaxed text-[#626A65]">
               {cs.remedies_applied}
             </p>
           </div>

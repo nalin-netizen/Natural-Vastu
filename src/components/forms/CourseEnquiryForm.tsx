@@ -60,7 +60,7 @@ export function CourseEnquiryForm({
 
   if (referenceCode) {
     return (
-      <div className="rounded-[4px] border border-[#005B5D] bg-[#F8F8F6] p-6">
+      <div className="rounded-[2px] border border-[#005B5D] bg-[#F8F8F6] p-6">
         <CheckCircle2 className="h-6 w-6 text-[#005B5D]" aria-hidden="true" />
         <h3 className="mt-3 text-[19px] font-semibold text-[#080808]">
           Course Enquiry Received
@@ -77,7 +77,7 @@ export function CourseEnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-4 rounded-[4px] border border-[#DFE3E1] bg-[#F6F5F1] p-6"
+      className="space-y-4 rounded-[2px] border border-[#DFE3E1] bg-[#F6F5F1] p-6"
     >
       <input type="hidden" {...register("course_id")} />
       <input type="hidden" {...register("course_title")} />
@@ -90,7 +90,7 @@ export function CourseEnquiryForm({
       </p>
 
       {serverError && (
-        <div role="alert" className="rounded-[4px] border border-red-300 bg-red-50 px-3 py-2 text-[13.5px] text-red-800">
+        <div role="alert" className="rounded-[2px] border border-red-300 bg-red-50 px-3 py-2 text-[13.5px] text-red-800">
           {serverError}
         </div>
       )}
@@ -102,7 +102,7 @@ export function CourseEnquiryForm({
         <input
           id="ce_name"
           type="text"
-          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("full_name")}
         />
         {errors.full_name && <p className="mt-1 text-[12.5px] text-red-700">{errors.full_name.message}</p>}
@@ -116,7 +116,7 @@ export function CourseEnquiryForm({
           <input
             id="ce_phone"
             type="tel"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("mobile_number")}
           />
           {errors.mobile_number && <p className="mt-1 text-[12.5px] text-red-700">{errors.mobile_number.message}</p>}
@@ -128,7 +128,7 @@ export function CourseEnquiryForm({
           <input
             id="ce_city"
             type="text"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("city")}
           />
           {errors.city && <p className="mt-1 text-[12.5px] text-red-700">{errors.city.message}</p>}
@@ -142,7 +142,7 @@ export function CourseEnquiryForm({
         <input
           id="ce_email"
           type="email"
-          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("email")}
         />
       </div>
@@ -154,7 +154,7 @@ export function CourseEnquiryForm({
         <textarea
           id="ce_notes"
           rows={3}
-          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("background_notes")}
         />
       </div>
@@ -176,7 +176,7 @@ export function CourseEnquiryForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
       >
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
         <span>{isSubmitting ? "Submitting..." : "Submit Course Enquiry"}</span>

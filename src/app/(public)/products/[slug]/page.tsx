@@ -69,7 +69,7 @@ export default async function ProductDetailPage({
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2]">
                 <Image
                   src={product.image_url}
                   alt={product.name}
@@ -82,20 +82,20 @@ export default async function ProductDetailPage({
 
               <div className="mt-8 space-y-6">
                 <div>
-                  <h2 className="nv-h4 text-[#202422]">Product overview</h2>
+                  <h2 className="nv-h4 text-[#1D211F]">Product overview</h2>
                   <p className="nv-prose mt-2.5">{product.full_description}</p>
                 </div>
 
                 {product.usage_guidance && (
-                  <div className="border-t border-[#DDE2DF] pt-5">
-                    <h2 className="nv-h4 text-[#202422]">Usage guidance</h2>
+                  <div className="border-t border-[#D9DEDA] pt-5">
+                    <h2 className="nv-h4 text-[#1D211F]">Usage guidance</h2>
                     <p className="nv-prose mt-2">{product.usage_guidance}</p>
                   </div>
                 )}
 
                 {product.material_details && (
-                  <div className="border-t border-[#DDE2DF] pt-5">
-                    <h2 className="nv-h4 text-[#202422]">Material details</h2>
+                  <div className="border-t border-[#D9DEDA] pt-5">
+                    <h2 className="nv-h4 text-[#1D211F]">Material details</h2>
                     <p className="nv-prose mt-2">{product.material_details}</p>
                   </div>
                 )}
@@ -109,7 +109,7 @@ export default async function ProductDetailPage({
                     {product.category_name}
                   </p>
                 )}
-                <h1 className="nv-h2 mt-1.5 text-[#202422]">{product.name}</h1>
+                <h1 className="nv-h2 mt-1.5 text-[#1D211F]">{product.name}</h1>
                 <p className="nv-prose mt-3">{product.short_description}</p>
                 {product.show_price && product.optional_price !== null && (
                   <p className="mt-4 text-[20px] font-medium text-[#125D60]">
@@ -123,19 +123,19 @@ export default async function ProductDetailPage({
           </div>
 
           {related.length > 0 && (
-            <div className="mt-14 border-t border-[#DDE2DF] pt-10">
-              <h2 className="nv-h3 text-[#202422]">Related Vastu products</h2>
+            <div className="mt-14 border-t border-[#D9DEDA] pt-10">
+              <h2 className="nv-h3 text-[#1D211F]">Related Vastu products</h2>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
                 {related.map((item) => (
                   <Link
                     key={item.id}
                     href={`/products/${item.slug}`}
-                    className="group rounded-[4px] border border-[#DDE2DF] p-5 hover:border-[#125D60]"
+                    className="group rounded-[2px] border border-[#D9DEDA] p-5 hover:border-[#125D60]"
                   >
-                    <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">
+                    <h3 className="nv-h4 text-[#1D211F] group-hover:text-[#125D60]">
                       {item.name}
                     </h3>
-                    <p className="mt-2 text-[14.5px] text-[#606762]">
+                    <p className="mt-2 text-[14.5px] text-[#626A65]">
                       {item.short_description}
                     </p>
                     <span className="nv-link mt-4 text-[13.5px]">
@@ -150,9 +150,7 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

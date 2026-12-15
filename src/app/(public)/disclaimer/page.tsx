@@ -24,9 +24,9 @@ export default async function DisclaimerPage() {
       />
 
       <section className="bg-white py-16 lg:py-24">
-        <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#606762]">
+        <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#626A65]">
           <div>
-            <h2 className="nv-h4 text-[#202422]">1. Traditional Knowledge &amp; Guidance</h2>
+            <h2 className="nv-h4 text-[#1D211F]">1. Traditional Knowledge &amp; Guidance</h2>
             <p className="mt-2">
               Vastu Shastra and Vedic Astrology consultations offered by{" "}
               {settings.company_name} and {settings.founder_name} are rooted in
@@ -36,7 +36,7 @@ export default async function DisclaimerPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#202422]">2. No Guaranteed Outcomes</h2>
+            <h2 className="nv-h4 text-[#1D211F]">2. No Guaranteed Outcomes</h2>
             <p className="mt-2">
               {settings.company_name} does not make guarantees or promises regarding
               health, financial returns, career progression, relationships, or business
@@ -45,7 +45,7 @@ export default async function DisclaimerPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#202422]">3. Architectural &amp; Structural Safety</h2>
+            <h2 className="nv-h4 text-[#1D211F]">3. Architectural &amp; Structural Safety</h2>
             <p className="mt-2">
               Consultations do not replace licensed structural engineers, civil
               architects, municipal building regulations, or legal due diligence. Clients

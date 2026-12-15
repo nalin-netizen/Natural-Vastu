@@ -127,7 +127,7 @@ export function ConsultationBookingForm({
 
   if (referenceCode) {
     return (
-      <div className="rounded-[4px] border border-[#005B5D] bg-[#F8F8F6] p-8 lg:p-10">
+      <div className="rounded-[2px] border border-[#005B5D] bg-[#F8F8F6] p-8 lg:p-10">
         <div className="flex items-start gap-4">
           <CheckCircle2 className="mt-1 h-7 w-7 shrink-0 text-[#005B5D]" aria-hidden="true" />
           <div>
@@ -139,7 +139,7 @@ export function ConsultationBookingForm({
               Your consultation enquiry has been saved. Our team will review your
               property details and reach out directly to coordinate scheduling.
             </p>
-            <div className="mt-6 inline-block rounded-[4px] border border-[#DFE3E1] bg-white px-5 py-3">
+            <div className="mt-6 inline-block rounded-[2px] border border-[#DFE3E1] bg-white px-5 py-3">
               <p className="text-[12px] font-semibold tracking-wider text-[#555B5B] uppercase">
                 Enquiry Reference Number
               </p>
@@ -154,7 +154,7 @@ export function ConsultationBookingForm({
             <button
               type="button"
               onClick={() => setReferenceCode(null)}
-              className="mt-6 inline-flex items-center gap-2 rounded-[4px] border border-[#202422] px-5 py-2.5 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
             >
               Submit Another Enquiry
             </button>
@@ -168,7 +168,7 @@ export function ConsultationBookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-6 rounded-[4px] border border-[#DFE3E1] bg-white p-6 sm:p-8 lg:p-10"
+      className="space-y-6 rounded-[2px] border border-[#DFE3E1] bg-white p-6 sm:p-8 lg:p-10"
     >
       {/* Honeypot */}
       <input
@@ -183,7 +183,7 @@ export function ConsultationBookingForm({
       {serverError && (
         <div
           role="alert"
-          className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
+          className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
         >
           {serverError}
         </div>
@@ -192,7 +192,7 @@ export function ConsultationBookingForm({
       {fileError && (
         <div
           role="alert"
-          className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
+          className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
         >
           {fileError}
         </div>
@@ -207,7 +207,7 @@ export function ConsultationBookingForm({
             id="full_name"
             type="text"
             autoComplete="name"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             placeholder="Your full name"
             {...register("full_name")}
           />
@@ -224,7 +224,7 @@ export function ConsultationBookingForm({
             id="mobile_number"
             type="tel"
             autoComplete="tel"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             placeholder="+91 98XXXXXXXX"
             {...register("mobile_number")}
           />
@@ -241,7 +241,7 @@ export function ConsultationBookingForm({
             id="email"
             type="email"
             autoComplete="email"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             placeholder="you@example.com"
             {...register("email")}
           />
@@ -257,7 +257,7 @@ export function ConsultationBookingForm({
           <input
             id="city"
             type="text"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             placeholder="e.g. Kanpur, Lucknow, Delhi"
             {...register("city")}
           />
@@ -272,7 +272,7 @@ export function ConsultationBookingForm({
           </label>
           <select
             id="property_type"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             {...register("property_type")}
           >
             <option value="Residential">Residential</option>
@@ -292,7 +292,7 @@ export function ConsultationBookingForm({
           </label>
           <select
             id="required_service"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             {...register("required_service")}
           >
             {services.map((s) => (
@@ -315,7 +315,7 @@ export function ConsultationBookingForm({
           <input
             id="preferred_date"
             type="date"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             {...register("preferred_date")}
           />
         </div>
@@ -327,7 +327,7 @@ export function ConsultationBookingForm({
           </label>
           <select
             id="preferred_mode"
-            className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+            className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
             {...register("preferred_mode")}
           >
             <option value="">No preference</option>
@@ -345,7 +345,7 @@ export function ConsultationBookingForm({
         <textarea
           id="description"
           rows={4}
-          className="mt-2 w-full rounded-[4px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
+          className="mt-2 w-full rounded-[2px] border border-[#DFE3E1] bg-white px-4 py-3 text-[15px] text-[#080808] focus:border-[#005B5D] focus:outline-none"
           placeholder="Briefly share your property status (under construction / ready / rented), approximate area, and what guidance you are looking for."
           {...register("description")}
         />
@@ -369,7 +369,7 @@ export function ConsultationBookingForm({
             type="file"
             accept=".pdf,.jpg,.jpeg,.png,.webp"
             onChange={handleFloorPlanChange}
-            className="mt-2 block w-full text-[13.5px] text-[#555B5B] file:mr-4 file:rounded-full file:border file:border-[#DFE3E1] file:bg-[#F8F8F6] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#080808] hover:file:border-[#005B5D]"
+            className="mt-2 block w-full text-[13.5px] text-[#555B5B] file:mr-4 file:rounded-[2px] file:border file:border-[#DFE3E1] file:bg-[#F8F8F6] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#080808] hover:file:border-[#005B5D]"
           />
         </div>
 
@@ -387,7 +387,7 @@ export function ConsultationBookingForm({
             multiple
             accept=".jpg,.jpeg,.png,.webp"
             onChange={handlePhotosChange}
-            className="mt-2 block w-full text-[13.5px] text-[#555B5B] file:mr-4 file:rounded-full file:border file:border-[#DFE3E1] file:bg-[#F8F8F6] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#080808] hover:file:border-[#005B5D]"
+            className="mt-2 block w-full text-[13.5px] text-[#555B5B] file:mr-4 file:rounded-[2px] file:border file:border-[#DFE3E1] file:bg-[#F8F8F6] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#080808] hover:file:border-[#005B5D]"
           />
         </div>
       </div>
@@ -420,7 +420,7 @@ export function ConsultationBookingForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-[4px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white transition-colors hover:bg-[#123B3C] disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white transition-colors hover:bg-[#173C3B] disabled:opacity-60"
       >
         {isSubmitting ? (
           <>

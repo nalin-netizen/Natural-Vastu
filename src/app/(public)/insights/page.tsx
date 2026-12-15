@@ -46,14 +46,14 @@ export default async function InsightsPage({
 
       <section className="bg-white py-16 lg:py-22">
         <div className="nv-container">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#DDE2DF] pb-7 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#D9DEDA] pb-7 lg:flex-row lg:items-center">
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/insights"
-                className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
+                className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium ${
                   !activeCategory
                     ? "border-[#125D60] bg-[#125D60] text-white"
-                    : "border-[#DDE2DF] bg-white text-[#202422] hover:border-[#125D60]"
+                    : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
                 }`}
               >
                 All topics
@@ -62,10 +62,10 @@ export default async function InsightsPage({
                 <Link
                   key={cat.id}
                   href={`/insights?category=${encodeURIComponent(cat.slug)}`}
-                  className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
+                  className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium ${
                     activeCategory === cat.slug
                       ? "border-[#125D60] bg-[#125D60] text-white"
-                      : "border-[#DDE2DF] bg-white text-[#202422] hover:border-[#125D60]"
+                      : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
                   }`}
                 >
                   {cat.name}
@@ -78,19 +78,19 @@ export default async function InsightsPage({
                 <input type="hidden" name="category" value={activeCategory} />
               )}
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#606762]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#626A65]" />
                 <input
                   type="search"
                   name="q"
                   defaultValue={searchQuery}
                   placeholder="Search articles..."
                   aria-label="Search insights"
-                  className="w-60 rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] py-2 pr-3 pl-9 text-[14px] focus:border-[#125D60] focus:bg-white focus:outline-none"
+                  className="w-60 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] py-2 pr-3 pl-9 text-[14px] focus:border-[#125D60] focus:bg-white focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-[4px] border border-[#202422] px-4 py-2 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
+                className="rounded-[2px] border border-[#1D211F] px-4 py-2 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
               >
                 Search
               </button>
@@ -98,8 +98,8 @@ export default async function InsightsPage({
           </div>
 
           {articles.length === 0 ? (
-            <div className="mt-10 rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-8">
-              <p className="text-[17px] font-medium text-[#202422]">
+            <div className="mt-10 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8">
+              <p className="text-[17px] font-medium text-[#1D211F]">
                 No articles matched your query.
               </p>
               <Link
@@ -114,7 +114,7 @@ export default async function InsightsPage({
               {articles.map((article) => (
                 <article key={article.id} className="group flex flex-col">
                   <Link href={`/insights/${article.slug}`} className="block">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2]">
                       <Image
                         src={article.cover_image_url}
                         alt={article.title}
@@ -124,7 +124,7 @@ export default async function InsightsPage({
                       />
                     </div>
                   </Link>
-                  <div className="mt-4 flex items-center gap-2 text-[13px] text-[#606762]">
+                  <div className="mt-4 flex items-center gap-2 text-[13px] text-[#626A65]">
                     {article.category_name && (
                       <span className="font-medium text-[#125D60]">
                         {article.category_name}
@@ -133,10 +133,10 @@ export default async function InsightsPage({
                     <span>·</span>
                     <span>{article.reading_time_minutes} min read</span>
                   </div>
-                  <h2 className="nv-h4 mt-1.5 text-[#202422] group-hover:text-[#125D60]">
+                  <h2 className="nv-h4 mt-1.5 text-[#1D211F] group-hover:text-[#125D60]">
                     <Link href={`/insights/${article.slug}`}>{article.title}</Link>
                   </h2>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-[#606762]">
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-[#626A65]">
                     {article.excerpt}
                   </p>
                 </article>
@@ -146,9 +146,7 @@ export default async function InsightsPage({
         </div>
       </section>
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

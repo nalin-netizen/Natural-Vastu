@@ -23,7 +23,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <JsonLd data={schema} />
-      <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#606762]">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#626A65]">
         <li>
           <Link href="/" className="transition-colors hover:text-[#125D60]">
             Home
@@ -37,7 +37,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {item.label}
               </Link>
             ) : (
-              <span className="font-medium text-[#202422]" aria-current="page">
+              <span className="font-medium text-[#1D211F]" aria-current="page">
                 {item.label}
               </span>
             )}

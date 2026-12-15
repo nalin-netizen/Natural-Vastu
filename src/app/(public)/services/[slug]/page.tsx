@@ -86,32 +86,32 @@ export default async function ServiceDetailPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-8 lg:col-span-8">
               <div>
-                <h2 className="nv-h3 text-[#202422]">Service overview</h2>
+                <h2 className="nv-h3 text-[#1D211F]">Service overview</h2>
                 <p className="nv-prose mt-3">{service.overview}</p>
               </div>
 
               {service.intended_audience && (
-                <div className="border-t border-[#DDE2DF] pt-7">
-                  <h2 className="nv-h4 text-[#202422]">Suitable property types</h2>
+                <div className="border-t border-[#D9DEDA] pt-7">
+                  <h2 className="nv-h4 text-[#1D211F]">Suitable property types</h2>
                   <p className="nv-prose mt-2.5">{service.intended_audience}</p>
                 </div>
               )}
 
               {service.consultation_scope && (
-                <div className="border-t border-[#DDE2DF] pt-7">
-                  <h2 className="nv-h4 text-[#202422]">Scope of consultation</h2>
+                <div className="border-t border-[#D9DEDA] pt-7">
+                  <h2 className="nv-h4 text-[#1D211F]">Scope of consultation</h2>
                   <p className="nv-prose mt-2.5">{service.consultation_scope}</p>
                 </div>
               )}
 
               {service.subcategories && service.subcategories.length > 0 && (
-                <div className="border-t border-[#DDE2DF] pt-7">
-                  <h2 className="nv-h4 text-[#202422]">Included sub-services</h2>
+                <div className="border-t border-[#D9DEDA] pt-7">
+                  <h2 className="nv-h4 text-[#1D211F]">Included sub-services</h2>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {service.subcategories.map((sub) => (
                       <div
                         key={sub.id}
-                        className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] px-4 py-3 text-[15px] font-medium text-[#202422]"
+                        className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] px-4 py-3 text-[15px] font-medium text-[#1D211F]"
                       >
                         {sub.title}
                       </div>
@@ -121,10 +121,10 @@ export default async function ServiceDetailPage({
               )}
 
               {service.approach_notes && (
-                <div className="border-t border-[#DDE2DF] pt-7">
-                  <h2 className="nv-h4 text-[#202422]">Consultation guidance</h2>
+                <div className="border-t border-[#D9DEDA] pt-7">
+                  <h2 className="nv-h4 text-[#1D211F]">Consultation guidance</h2>
                   <p className="nv-prose mt-2.5">{service.approach_notes}</p>
-                  <p className="mt-3 text-[14px] text-[#606762]">
+                  <p className="mt-3 text-[14px] text-[#626A65]">
                     Vastu Shastra and Astrology are traditional advisory practices.
                     Guidance is tailored to each property layout and does not replace
                     licensed architectural, structural, legal, or medical advice.
@@ -134,24 +134,24 @@ export default async function ServiceDetailPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-7">
-                <h3 className="nv-h4 text-[#202422]">
+              <div className="sticky top-28 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-7">
+                <h3 className="nv-h4 text-[#1D211F]">
                   Enquire about {service.title}
                 </h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#606762]">
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[#626A65]">
                   Share your property details and requirements so our consultancy team
                   can review your layout and coordinate next steps.
                 </p>
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
                     href={`/book-consultation?service=${encodeURIComponent(service.title)}`}
-                    className="inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-5 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C]"
+                    className="inline-flex items-center justify-center rounded-[2px] bg-[#125D60] px-5 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
                   >
                     Book a consultation
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-[4px] border border-[#202422] bg-white px-5 py-3 text-[14px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
+                    className="inline-flex items-center justify-center rounded-[2px] border border-[#1D211F] bg-white px-5 py-3 text-[14px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
                   >
                     Contact our team
                   </Link>
@@ -163,27 +163,27 @@ export default async function ServiceDetailPage({
       </section>
 
       {faqs.length > 0 && (
-        <section className="border-t border-[#DDE2DF] bg-[#F5F4F0] py-16">
+        <section className="border-t border-[#D9DEDA] bg-[#F7F6F2] py-16">
           <div className="nv-container">
-            <h2 className="nv-h3 mb-6 text-[#202422]">Related questions</h2>
+            <h2 className="nv-h3 mb-6 text-[#1D211F]">Related questions</h2>
             <FaqAccordion faqs={faqs.slice(0, 4)} />
           </div>
         </section>
       )}
 
       {related.length > 0 && (
-        <section className="border-t border-[#DDE2DF] bg-white py-16">
+        <section className="border-t border-[#D9DEDA] bg-white py-16">
           <div className="nv-container">
-            <h2 className="nv-h3 text-[#202422]">Related services</h2>
+            <h2 className="nv-h3 text-[#1D211F]">Related services</h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   href={`/services/${r.slug}`}
-                  className="rounded-[4px] border border-[#DDE2DF] p-6 transition-colors hover:border-[#125D60]"
+                  className="rounded-[2px] border border-[#D9DEDA] p-6 transition-colors hover:border-[#125D60]"
                 >
-                  <h3 className="nv-h4 text-[#202422]">{r.title}</h3>
-                  <p className="mt-2 text-[14.5px] text-[#606762]">
+                  <h3 className="nv-h4 text-[#1D211F]">{r.title}</h3>
+                  <p className="mt-2 text-[14.5px] text-[#626A65]">
                     {r.short_description}
                   </p>
                 </Link>
@@ -193,9 +193,7 @@ export default async function ServiceDetailPage({
         </section>
       )}
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

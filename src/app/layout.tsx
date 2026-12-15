@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { getWebsiteSettings } from "@/lib/db/repository";
 import "./globals.css";
 
-const manrope = Manrope({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -50,8 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={manrope.variable}>
-      <body className="min-h-screen bg-white text-[#202422] antialiased">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${cormorantGaramond.variable}`}
+    >
+      <body className="min-h-screen bg-white text-[#1D211F] antialiased">
         {children}
       </body>
     </html>

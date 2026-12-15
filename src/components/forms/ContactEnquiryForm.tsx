@@ -54,7 +54,7 @@ export function ContactEnquiryForm() {
 
   if (referenceCode) {
     return (
-      <div className="rounded-[4px] border border-[#005B5D] bg-[#F8F8F6] p-8">
+      <div className="rounded-[2px] border border-[#005B5D] bg-[#F8F8F6] p-8">
         <CheckCircle2 className="h-7 w-7 text-[#005B5D]" aria-hidden="true" />
         <h3 className="nv-h3 mt-3 text-[#080808]">Message Received</h3>
         <p className="mt-2 text-[15.5px] text-[#555B5B]">
@@ -69,14 +69,14 @@ export function ContactEnquiryForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-[4px] border border-[#DFE3E1] bg-white p-6 sm:p-8"
+      className="space-y-5 rounded-[2px] border border-[#DFE3E1] bg-white p-6 sm:p-8"
     >
       <input type="text" tabIndex={-1} className="hidden" {...register("website_hp")} />
 
       <h2 className="nv-h3 text-[#080808]">Send Us a Message</h2>
 
       {serverError && (
-        <div role="alert" className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800">
+        <div role="alert" className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800">
           {serverError}
         </div>
       )}
@@ -89,7 +89,7 @@ export function ContactEnquiryForm() {
           <input
             id="cf_name"
             type="text"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
             {...register("full_name")}
           />
           {errors.full_name && <p className="mt-1 text-[13px] text-red-700">{errors.full_name.message}</p>}
@@ -101,7 +101,7 @@ export function ContactEnquiryForm() {
           <input
             id="cf_phone"
             type="tel"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
             {...register("mobile_number")}
           />
           {errors.mobile_number && <p className="mt-1 text-[13px] text-red-700">{errors.mobile_number.message}</p>}
@@ -113,7 +113,7 @@ export function ContactEnquiryForm() {
           <input
             id="cf_email"
             type="email"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
             {...register("email")}
           />
         </div>
@@ -124,7 +124,7 @@ export function ContactEnquiryForm() {
           <input
             id="cf_city"
             type="text"
-            className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
             {...register("city")}
           />
           {errors.city && <p className="mt-1 text-[13px] text-red-700">{errors.city.message}</p>}
@@ -138,7 +138,7 @@ export function ContactEnquiryForm() {
         <input
           id="cf_subject"
           type="text"
-          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
           {...register("subject")}
         />
       </div>
@@ -150,7 +150,7 @@ export function ContactEnquiryForm() {
         <textarea
           id="cf_message"
           rows={4}
-          className="mt-1.5 w-full rounded-[4px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
+          className="mt-1.5 w-full rounded-[2px] border border-[#DFE3E1] px-4 py-3 text-[15px]"
           {...register("message")}
         />
         {errors.message && <p className="mt-1 text-[13px] text-red-700">{errors.message.message}</p>}
@@ -173,7 +173,7 @@ export function ContactEnquiryForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-[4px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white hover:bg-[#123B3C] disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
       >
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
         <span>{isSubmitting ? "Sending..." : "Send Message"}</span>

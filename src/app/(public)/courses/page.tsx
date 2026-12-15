@@ -34,8 +34,8 @@ export default async function CoursesPage() {
       <section className="bg-white py-16 lg:py-22">
         <div className="nv-container">
           {courses.length === 0 ? (
-            <div className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-8 lg:p-10">
-              <h2 className="nv-h3 text-[#202422]">
+            <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8 lg:p-10">
+              <h2 className="nv-h3 text-[#1D211F]">
                 Mentorship and learning enquiries
               </h2>
               <p className="nv-prose mt-3">
@@ -46,7 +46,7 @@ export default async function CoursesPage() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C]"
+                className="mt-6 inline-flex items-center justify-center rounded-[2px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
               >
                 Enquire about learning
               </Link>
@@ -56,10 +56,10 @@ export default async function CoursesPage() {
               {courses.map((course) => (
                 <article
                   key={course.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#DDE2DF] bg-white"
+                  className="flex flex-col justify-between overflow-hidden rounded-[2px] border border-[#D9DEDA] bg-white"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full bg-[#F5F4F0]">
+                    <div className="relative aspect-[16/10] w-full bg-[#F7F6F2]">
                       <Image
                         src={course.image_url}
                         alt={course.title}
@@ -74,31 +74,31 @@ export default async function CoursesPage() {
                           {course.mode_of_learning}
                         </p>
                       )}
-                      <h2 className="nv-h3 mt-1.5 text-[#202422]">{course.title}</h2>
-                      <p className="mt-3 text-[15.5px] leading-relaxed text-[#606762]">
+                      <h2 className="nv-h3 mt-1.5 text-[#1D211F]">{course.title}</h2>
+                      <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
                         {course.short_description}
                       </p>
 
-                      <dl className="mt-5 space-y-2 border-t border-[#DDE2DF] pt-4 text-[14px]">
+                      <dl className="mt-5 space-y-2 border-t border-[#D9DEDA] pt-4 text-[14px]">
                         {course.duration && (
                           <div className="flex justify-between gap-4">
-                            <dt className="text-[#606762]">Duration</dt>
-                            <dd className="font-medium text-[#202422]">
+                            <dt className="text-[#626A65]">Duration</dt>
+                            <dd className="font-medium text-[#1D211F]">
                               {course.duration}
                             </dd>
                           </div>
                         )}
                         {course.show_schedule && course.approved_schedule && (
                           <div className="flex justify-between gap-4">
-                            <dt className="text-[#606762]">Schedule</dt>
-                            <dd className="font-medium text-[#202422]">
+                            <dt className="text-[#626A65]">Schedule</dt>
+                            <dd className="font-medium text-[#1D211F]">
                               {course.approved_schedule}
                             </dd>
                           </div>
                         )}
                         {course.show_fee && course.approved_fee && (
                           <div className="flex justify-between gap-4">
-                            <dt className="text-[#606762]">Approved fee</dt>
+                            <dt className="text-[#626A65]">Approved fee</dt>
                             <dd className="font-medium text-[#125D60]">
                               {course.approved_fee}
                             </dd>
@@ -108,10 +108,10 @@ export default async function CoursesPage() {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#DDE2DF] bg-[#F5F4F0] px-7 py-4">
+                  <div className="border-t border-[#D9DEDA] bg-[#F7F6F2] px-7 py-4">
                     <Link
                       href={`/courses/${course.slug}`}
-                      className="inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#123B3C]"
+                      className="inline-flex items-center justify-center rounded-[2px] bg-[#125D60] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#173C3B]"
                     >
                       View program &amp; enquire
                     </Link>
@@ -123,9 +123,7 @@ export default async function CoursesPage() {
         </div>
       </section>
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

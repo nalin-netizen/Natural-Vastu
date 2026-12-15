@@ -36,7 +36,7 @@ export default async function AboutPage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="nv-h2 text-[#202422]">Our consultancy philosophy</h2>
+              <h2 className="nv-h2 text-[#1D211F]">Our consultancy philosophy</h2>
             </div>
             <div className="nv-prose space-y-4 lg:col-span-7">
               <p>
@@ -55,24 +55,28 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#DDE2DF] pt-14 md:grid-cols-2">
-            <div className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-8">
-              <p className="text-[13px] font-medium text-[#125D60]">Our vision</p>
-              <h3 className="nv-h3 mt-2 text-[#202422]">
+          <div className="mt-14 grid grid-cols-1 border-t border-l border-[#D9DEDA] md:grid-cols-2">
+            <div className="border-r border-b border-[#D9DEDA] bg-[#F7F6F2] p-8">
+              <p className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
+                Our vision
+              </p>
+              <h3 className="nv-h3 mt-2 text-[#1D211F]">
                 Accessible, balanced and harmonious spaces
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-[#606762]">
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
                 To make practical and effective Vastu solutions accessible to everyone
                 and help people create balanced, comfortable and harmonious spaces.
               </p>
             </div>
 
-            <div className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] p-8">
-              <p className="text-[13px] font-medium text-[#125D60]">Our mission</p>
-              <h3 className="nv-h3 mt-2 text-[#202422]">
+            <div className="border-r border-b border-[#D9DEDA] bg-[#F7F6F2] p-8">
+              <p className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
+                Our mission
+              </p>
+              <h3 className="nv-h3 mt-2 text-[#1D211F]">
                 Personalized guidance and quality remedies
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-[#606762]">
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
                 To provide professional Vastu consultancy, innovative remedies and
                 quality Vastu products through personalized guidance and
                 customer-focused services.
@@ -82,11 +86,11 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#DDE2DF] bg-[#F5F4F0] py-16 lg:py-22">
+      <section className="border-y border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
         <div className="nv-container">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#DDE2DF] pb-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-end">
             <div>
-              <h2 className="nv-h2 text-[#202422]">Areas of consultancy</h2>
+              <h2 className="nv-h2 text-[#1D211F]">Areas of consultancy</h2>
               <p className="nv-prose mt-2">
                 Structured Vastu assessment and remedy services tailored to each
                 property.
@@ -98,15 +102,15 @@ export default async function AboutPage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-2 lg:grid-cols-3">
             {services.map((svc) => (
               <Link
                 key={svc.id}
                 href={`/services/${svc.slug}`}
-                className="rounded-[4px] border border-[#DDE2DF] bg-white p-6 transition-colors hover:border-[#125D60]"
+                className="border-r border-b border-[#D9DEDA] p-6 transition-colors hover:bg-[#F7F6F2]/60"
               >
-                <h3 className="nv-h4 text-[#202422]">{svc.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#606762]">
+                <h3 className="nv-h4 text-[#1D211F]">{svc.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#626A65]">
                   {svc.short_description}
                 </p>
               </Link>
@@ -119,10 +123,18 @@ export default async function AboutPage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <FounderVisual settings={settings} />
+              <FounderVisual
+                founderName={settings.founder_name}
+                qualification={settings.founder_qualification}
+                profession={settings.founder_profession}
+                journeyStartYear={settings.journey_start_year}
+                experienceYearsLabel={settings.experience_years_label}
+                photoUrl={settings.founder_photo_url}
+                photoApproved={settings.founder_photo_approved}
+              />
             </div>
             <div className="lg:col-span-7">
-              <h2 className="nv-h2 text-[#202422]">{settings.founder_name}</h2>
+              <h2 className="nv-h2 text-[#1D211F]">{settings.founder_name}</h2>
               <p className="mt-2 text-[15px] font-medium text-[#125D60]">
                 {settings.founder_qualification} · {settings.founder_profession}
               </p>
@@ -132,17 +144,11 @@ export default async function AboutPage() {
                 leads {settings.company_name} with an emphasis on traditional
                 knowledge, clarity, and practical guidance.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3.5">
-                <Link
-                  href="/about/ajay-gaurh"
-                  className="inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C]"
-                >
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/about/ajay-gaurh" className="nv-btn-primary">
                   View founder profile
                 </Link>
-                <Link
-                  href="/book-consultation"
-                  className="inline-flex items-center justify-center rounded-[4px] border border-[#202422] px-6 py-3 text-[14px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
-                >
+                <Link href="/book-consultation" className="nv-btn-secondary">
                   Book a consultation
                 </Link>
               </div>
@@ -151,9 +157,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

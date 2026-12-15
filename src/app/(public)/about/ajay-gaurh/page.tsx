@@ -62,7 +62,15 @@ export default async function FounderProfilePage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <FounderVisual settings={settings} />
+              <FounderVisual
+                founderName={settings.founder_name}
+                qualification={settings.founder_qualification}
+                profession={settings.founder_profession}
+                journeyStartYear={settings.journey_start_year}
+                experienceYearsLabel={settings.experience_years_label}
+                photoUrl={settings.founder_photo_url}
+                photoApproved={settings.founder_photo_approved}
+              />
             </div>
 
             <div className="space-y-8 lg:col-span-7">
@@ -87,13 +95,13 @@ export default async function FounderProfilePage() {
                 </p>
               </div>
 
-              <div className="border-t border-[#DDE2DF] pt-7">
-                <h2 className="nv-h3 text-[#202422]">Areas of expertise</h2>
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="border-t border-[#D9DEDA] pt-7">
+                <h2 className="nv-h3 text-[#1D211F]">Areas of expertise</h2>
+                <div className="mt-5 grid grid-cols-1 border-t border-l border-[#D9DEDA] sm:grid-cols-2">
                   {expertiseAreas.map((area) => (
                     <div
                       key={area}
-                      className="rounded-[4px] border border-[#DDE2DF] bg-[#F5F4F0] px-4 py-3 text-[15px] font-medium text-[#202422]"
+                      className="border-r border-b border-[#D9DEDA] bg-[#F7F6F2] px-4 py-3.5 text-[15px] font-medium text-[#1D211F]"
                     >
                       {area}
                     </div>
@@ -101,24 +109,18 @@ export default async function FounderProfilePage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#DDE2DF] pt-7">
-                <h2 className="nv-h3 text-[#202422]">Teaching and mentoring</h2>
+              <div className="border-t border-[#D9DEDA] pt-7">
+                <h2 className="nv-h3 text-[#1D211F]">Teaching and mentoring</h2>
                 <p className="nv-prose mt-3">
                   {courses.length > 0
                     ? `Explore structured learning programs and mentorship guided by ${settings.founder_name}.`
                     : `Contact our consultancy to enquire about upcoming teaching and mentorship sessions with ${settings.founder_name}.`}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3.5">
-                  <Link
-                    href="/courses"
-                    className="inline-flex items-center justify-center rounded-[4px] border border-[#202422] px-6 py-3 text-[14px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
-                  >
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/courses" className="nv-btn-secondary">
                     Explore learning
                   </Link>
-                  <Link
-                    href="/book-consultation"
-                    className="inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#123B3C]"
-                  >
+                  <Link href="/book-consultation" className="nv-btn-primary">
                     Book a consultation
                   </Link>
                 </div>
@@ -128,9 +130,7 @@ export default async function FounderProfilePage() {
         </div>
       </section>
 
-      <div className="border-b border-white/15">
-        <ConsultationCtaBanner />
-      </div>
+      <ConsultationCtaBanner />
     </>
   );
 }

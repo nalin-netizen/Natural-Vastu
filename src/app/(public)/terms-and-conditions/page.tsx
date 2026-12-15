@@ -24,9 +24,9 @@ export default async function TermsPage() {
       />
 
       <section className="bg-white py-16 lg:py-24">
-        <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#606762]">
+        <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#626A65]">
           <div>
-            <h2 className="nv-h4 text-[#202422]">1. Enquiry &amp; Scheduling</h2>
+            <h2 className="nv-h4 text-[#1D211F]">1. Enquiry &amp; Scheduling</h2>
             <p className="mt-2">
               Submitting a consultation, product, or course enquiry form creates an
               enquiry record with a reference number. It does not automatically confirm
@@ -35,7 +35,7 @@ export default async function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#202422]">2. Intellectual Property</h2>
+            <h2 className="nv-h4 text-[#1D211F]">2. Intellectual Property</h2>
             <p className="mt-2">
               All brand assets, text, and original educational materials on this website
               belong to {settings.company_name} and may not be reproduced commercially
@@ -43,7 +43,7 @@ export default async function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#202422]">3. Jurisdiction</h2>
+            <h2 className="nv-h4 text-[#1D211F]">3. Jurisdiction</h2>
             <p className="mt-2">
               These terms are governed by the laws of India, with jurisdiction in{" "}
               {settings.city}, {settings.state}.

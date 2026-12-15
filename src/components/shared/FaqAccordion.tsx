@@ -1,32 +1,45 @@
 "use client";
 
-import * as Accordion from "@radix-ui/react-accordion";
-import { Plus } from "lucide-react";
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import type { FaqRecord } from "@/types/database";
 
 export function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  if (faqs.length === 0) return null;
+
   return (
-    <Accordion.Root
-      type="single"
-      collapsible
-      className="divide-y divide-[#DDE2DF] border-y border-[#DDE2DF]"
-    >
-      {faqs.map((faq) => (
-        <Accordion.Item key={faq.id} value={faq.id} className="py-1">
-          <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 text-left text-[16.5px] font-medium text-[#202422] transition-colors hover:text-[#125D60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]">
-              <span>{faq.question}</span>
-              <Plus
-                className="h-4 w-4 shrink-0 text-[#125D60] transition-transform duration-200 group-data-[state=open]:rotate-45"
-                aria-hidden="true"
-              />
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content className="overflow-hidden pr-8 pb-5 text-[15px] leading-relaxed text-[#606762]">
-            {faq.answer}
-          </Accordion.Content>
-        </Accordion.Item>
-      ))}
-    </Accordion.Root>
+    <div className="divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+      {faqs.map((faq) => {
+        const isOpen = openId === faq.id;
+        return (
+          <div key={faq.id}>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenId(isOpen ? null : faq.id)}
+              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#125D60]"
+            >
+              <span className="text-[16px] font-medium text-[#1D211F] sm:text-[17px]">
+                {faq.question}
+              </span>
+              <span className="shrink-0 text-[#125D60]" aria-hidden="true">
+                {isOpen ? (
+                  <Minus className="h-4 w-4 stroke-[1.75]" />
+                ) : (
+                  <Plus className="h-4 w-4 stroke-[1.75]" />
+                )}
+              </span>
+            </button>
+            {isOpen && (
+              <div className="pb-5 pr-8 text-[15px] leading-relaxed text-[#626A65]">
+                {faq.answer}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
