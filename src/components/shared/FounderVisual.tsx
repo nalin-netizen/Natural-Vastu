@@ -20,6 +20,11 @@ const disciplines = [
   "Industrial Vastu",
 ];
 
+/**
+ * Editorial founder plate.
+ * Renders a genuine 4:5 portrait when approved photography is supplied;
+ * otherwise renders an unboxed architectural typographic ledger (never an AI portrait).
+ */
 export function FounderVisual({
   founderName,
   qualification,
@@ -32,10 +37,10 @@ export function FounderVisual({
 }: FounderVisualProps) {
   if (photoApproved && photoUrl) {
     return (
-      <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
         <Image
           src={photoUrl}
-          alt={`${founderName} — ${profession}`}
+          alt={`${founderName}, ${profession}`}
           fill
           className="object-cover"
           sizes="(max-width: 1024px) 100vw, 38vw"
@@ -48,14 +53,14 @@ export function FounderVisual({
     <div
       className={
         compact
-          ? "border-t border-b border-[#D9DEDA] py-6 sm:py-7"
-          : "border border-[#D9DEDA] bg-[#F8F7F4] p-7 sm:p-9"
+          ? "border-t border-b border-[#D9DEDA] py-7"
+          : "border-t border-b border-[#D9DEDA] bg-[#EAE8E2]/45 p-7 sm:p-9"
       }
     >
       <div className="flex items-end justify-between gap-4 border-b border-[#D9DEDA] pb-5">
         <div>
           <p className="nv-eyebrow">Principal Consultant</p>
-          <p className="mt-2 text-[28px] leading-tight font-medium text-[#202422] sm:text-[32px]">
+          <p className="mt-2 text-[28px] leading-tight font-semibold text-[#202422] sm:text-[32px]">
             {founderName}
           </p>
         </div>

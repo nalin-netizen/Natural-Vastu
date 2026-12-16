@@ -107,13 +107,16 @@ export default async function ServiceDetailPage({
               {service.subcategories && service.subcategories.length > 0 && (
                 <div className="border-t border-[#D9DEDA] pt-7">
                   <h2 className="nv-h4 text-[#202422]">Included sub-services</h2>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {service.subcategories.map((sub) => (
+                  <div className="mt-4 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+                    {service.subcategories.map((sub, idx) => (
                       <div
                         key={sub.id}
-                        className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] px-4 py-3 text-[15px] font-medium text-[#202422]"
+                        className="flex items-baseline gap-4 py-3.5 text-[15px] font-medium text-[#202422]"
                       >
-                        {sub.title}
+                        <span className="text-[12.5px] font-semibold text-[#125D60] tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        <span>{sub.title}</span>
                       </div>
                     ))}
                   </div>
@@ -134,7 +137,7 @@ export default async function ServiceDetailPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-7">
+              <div className="sticky top-28 border border-[#D9DEDA] bg-[#F8F7F4] p-7">
                 <h3 className="nv-h4 text-[#202422]">
                   Enquire about {service.title}
                 </h3>
@@ -145,13 +148,13 @@ export default async function ServiceDetailPage({
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
                     href={`/book-consultation?service=${encodeURIComponent(service.title)}`}
-                    className="inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-5 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
+                    className="nv-btn-primary w-full"
                   >
                     Book a consultation
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-[4px] border border-[#202422] bg-white px-5 py-3 text-[14px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
+                    className="nv-btn-secondary w-full"
                   >
                     Contact our team
                   </Link>
@@ -175,14 +178,14 @@ export default async function ServiceDetailPage({
         <section className="border-t border-[#D9DEDA] bg-white py-16">
           <div className="nv-container">
             <h2 className="nv-h3 text-[#202422]">Related services</h2>
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   href={`/services/${r.slug}`}
-                  className="rounded-[4px] border border-[#D9DEDA] p-6 transition-colors hover:border-[#125D60]"
+                  className="group p-6 transition-colors hover:bg-[#F8F7F4]"
                 >
-                  <h3 className="nv-h4 text-[#202422]">{r.title}</h3>
+                  <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">{r.title}</h3>
                   <p className="mt-2 text-[14.5px] text-[#626A65]">
                     {r.short_description}
                   </p>

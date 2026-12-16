@@ -35,7 +35,7 @@ export function InternalHero({
 
           {imageUrl ? (
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDEEE9]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
                 <Image
                   src={imageUrl}
                   alt={imageAlt || title}

@@ -30,7 +30,7 @@ export default function CoursesPage() {
       <section className="bg-white py-16 lg:py-22">
         <div className="nv-container">
           {courses.length === 0 ? (
-            <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8 lg:p-10">
+            <div className="border border-[#D9DEDA] bg-[#F8F7F4] p-8 lg:p-10">
               <h2 className="nv-h3 text-[#202422]">
                 Mentorship and learning enquiries
               </h2>
@@ -40,10 +40,7 @@ export default function CoursesPage() {
                 Nakshatra Nadi. Contact our team to request syllabus details and
                 upcoming mentorship availability.
               </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
-              >
+              <Link href="/contact" className="nv-btn-primary mt-6">
                 Enquire about learning
               </Link>
             </div>
@@ -55,7 +52,7 @@ export default function CoursesPage() {
                   className="flex flex-col justify-between border-t border-b border-[#D9DEDA] bg-white pb-8 md:border md:pb-0"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full bg-[#EDEEE9]">
+                    <div className="relative aspect-[16/10] w-full bg-[#EAE8E2]">
                       <Image
                         src={course.image_url}
                         alt={course.title}

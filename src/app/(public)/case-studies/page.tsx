@@ -40,12 +40,12 @@ export default function CaseStudiesPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-2 md:divide-x md:divide-y-0">
                 {segments.map((seg) => (
                   <Link
                     key={seg.id}
                     href={`/spaces/${seg.slug}`}
-                    className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-7 transition-colors hover:border-[#125D60]"
+                    className="bg-[#F8F7F4] p-7 transition-colors hover:bg-white"
                   >
                     <h3 className="nv-h4 text-[#202422]">{seg.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-[#626A65]">
@@ -61,7 +61,7 @@ export default function CaseStudiesPage() {
                 <Link
                   key={cs.id}
                   href={`/case-studies/${cs.slug}`}
-                  className="group rounded-[4px] border border-[#D9DEDA] bg-white p-6 transition-colors hover:border-[#125D60]"
+                  className="group border border-[#D9DEDA] bg-white p-6 transition-colors hover:border-[#125D60]"
                 >
                   <p className="text-[12.5px] font-medium text-[#125D60]">
                     {cs.property_segment}

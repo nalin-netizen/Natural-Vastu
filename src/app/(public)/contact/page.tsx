@@ -26,7 +26,7 @@ export default function ContactPage() {
         description="Reach our consultancy office in Ashok Nagar, Kanpur for residential, commercial, industrial, or product enquiries."
         breadcrumbs={[{ label: "Contact Us" }]}
         asideSlot={
-          <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-6">
+          <div className="border border-[#D9DEDA] bg-white p-6">
             <p className="nv-eyebrow text-[#125D60]">Ashok Nagar, Kanpur</p>
             <p className="mt-2 text-[15px] font-medium text-[#202422]">
               {settings.address_line}
@@ -42,7 +42,7 @@ export default function ContactPage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-5">
-              <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+              <div className="border border-[#D9DEDA] bg-[#F8F7F4] p-8">
                 <p className="nv-eyebrow text-[#125D60]">Consultancy office</p>
                 <h2 className="nv-h3 mt-3 text-[#202422]">
                   {settings.company_name}
@@ -121,7 +121,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-6">
+              <div className="border border-[#D9DEDA] bg-white p-6">
                 <p className="nv-eyebrow text-[#125D60]">Location map</p>
                 <p className="mt-2 text-[14.5px] text-[#626A65]">
                   110/14, 80 Feet Road, Ashok Nagar, Kanpur, Uttar Pradesh – 208012

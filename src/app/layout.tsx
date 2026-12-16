@@ -5,7 +5,7 @@ import "./globals.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
@@ -33,7 +33,7 @@ export function generateMetadata(): Metadata {
       images: [
         {
           url: settings.hero_image_url || "/images/hero-indian-home.jpg",
-          alt: `${settings.company_name} — ${settings.company_tagline}`,
+          alt: `${settings.company_name} | ${settings.company_tagline}`,
         },
       ],
     },

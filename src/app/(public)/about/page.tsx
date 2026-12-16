@@ -40,7 +40,7 @@ export default function AboutPage() {
                 Every building has its own layout, directional alignment, natural
                 daylight conditions, and functional requirements. At{" "}
                 {settings.company_name}, we approach Vastu consultation with practical
-                understanding—connecting traditional Vastu principles with how a home
+                understanding, connecting traditional Vastu principles with how a home
                 or workplace is actually used.
               </p>
               <p>

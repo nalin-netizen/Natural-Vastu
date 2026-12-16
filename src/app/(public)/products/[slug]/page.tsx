@@ -69,7 +69,7 @@ export default async function ProductDetailPage({
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
                 <Image
                   src={product.image_url}
                   alt={product.name}

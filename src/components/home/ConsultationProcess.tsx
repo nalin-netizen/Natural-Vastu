@@ -1,132 +1,211 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { useInViewOnce } from "@/lib/motion";
+import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const steps = [
   {
     num: "01",
-    title: "Initial discussion",
+    threshold: 0.15,
+    title: "Initial Discussion",
     detail:
-      "Tell us your property type, city, and primary questions via our consultation form or direct desk.",
+      "Share your property type, city, and primary questions directly with our consultancy desk.",
   },
   {
     num: "02",
-    title: "Property assessment",
+    threshold: 0.38,
+    title: "Property Assessment",
     detail:
       "Directional alignment, floor plan zoning, natural light, and room usage are reviewed carefully.",
   },
   {
     num: "03",
-    title: "Personalized recommendations",
+    threshold: 0.62,
+    title: "Personalized Recommendations",
     detail:
       "Practical layout adjustments, colour notes, or non-demolition remedies suited to your premises.",
   },
   {
     num: "04",
-    title: "Implementation guidance",
+    threshold: 0.85,
+    title: "Implementation Guidance",
     detail:
-      "Clear priority steps and follow-up support so recommendations can be applied thoughtfully.",
+      "Clear priority steps and follow-up support so recommendations are applied thoughtfully.",
   },
 ];
 
+/**
+ * V11 Consultation Process Timeline:
+ * - Desktop: Horizontal four-column timeline with scroll-linked scaleX progress (0.15 -> 0.85)
+ * - Mobile: Vertical timeline with scaleY progress and zero horizontal overflow
+ */
 export function ConsultationProcess() {
-  const [openStep, setOpenStep] = useState<string>("01");
-  const { ref, isVisible, hydrated } = useInViewOnce<HTMLDivElement>();
-  const activeIdx = Math.max(
-    0,
-    steps.findIndex((s) => s.num === openStep)
-  );
-  const progressPercent = ((activeIdx + 1) / steps.length) * 100;
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [scrollProgress, setScrollProgress] = useState<number>(0.25);
+  const [manualActiveIdx, setManualActiveIdx] = useState<number | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || typeof window === "undefined") {
+      setScrollProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+
+      // Maps section transit from entering lower viewport to passing upper viewport into 0..1
+      const raw = (vh * 0.82 - rect.top) / (vh * 0.55 + rect.height * 0.4);
+      const clamped = Math.max(0.15, Math.min(1, raw));
+      setScrollProgress(clamped);
+    };
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, [reducedMotion]);
+
+  const effectiveScale =
+    manualActiveIdx !== null
+      ? Math.max(0.25, (manualActiveIdx + 1) / steps.length)
+      : Math.min(1, Math.max(0.15, (scrollProgress - 0.15) / 0.7 + 0.15));
 
   return (
-    <div ref={ref} className="relative border-t border-[#D9DEDA]">
-      {/* Desktop: Viewport-triggered subtle architectural connecting progress track */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden h-[2px] w-full overflow-hidden bg-[#D9DEDA]/50 lg:block"
-      >
+    <div ref={containerRef} className="relative">
+      {/* Desktop: Horizontal four-column timeline with scaleX progress line */}
+      <div className="hidden lg:block">
         <div
-          className="h-full bg-[#125D60] transition-[width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{
-            width: !hydrated || isVisible ? `${progressPercent}%` : "0%",
-          }}
-        />
-      </div>
+          aria-hidden="true"
+          className="relative h-[2px] w-full bg-[#D9DEDA]"
+        >
+          <div
+            className="h-full w-full origin-left bg-[#125D60] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transform: `scaleX(${reducedMotion ? 1 : effectiveScale.toFixed(3)})`,
+            }}
+          />
+        </div>
 
-      <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:border-b lg:border-[#D9DEDA]">
-        {steps.map((step, idx) => {
-          const isOpen = openStep === step.num;
-          const isCompletedOrActive = idx <= activeIdx;
-          return (
-            <div key={step.num} className="relative">
+        <div className="grid grid-cols-4 divide-x divide-[#D9DEDA] border-b border-[#D9DEDA]">
+          {steps.map((step, idx) => {
+            const isActivated =
+              manualActiveIdx !== null
+                ? idx <= manualActiveIdx
+                : scrollProgress >= step.threshold || reducedMotion;
+            const isFocused = manualActiveIdx === idx;
+
+            return (
               <button
+                key={step.num}
                 type="button"
-                aria-expanded={isOpen}
-                aria-label={`${isOpen ? "Collapse" : "Expand"} step ${step.num}: ${step.title}`}
-                onClick={() => setOpenStep(step.num)}
+                onClick={() =>
+                  setManualActiveIdx((prev) => (prev === idx ? null : idx))
+                }
                 className={cn(
-                  "flex w-full items-start justify-between gap-4 py-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] lg:px-5 lg:py-6",
-                  isOpen
-                    ? "bg-[#F8F7F4]/70 text-[#202422] lg:bg-[#F8F7F4]"
-                    : "text-[#626A65] hover:text-[#202422]"
+                  "group relative flex flex-col items-start px-6 py-7 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]",
+                  isFocused ? "bg-[#F8F7F4]" : "bg-white hover:bg-[#F8F7F4]/60"
                 )}
               >
-                <div>
-                  <span
-                    className={cn(
-                      "text-[13px] font-semibold tabular-nums transition-colors duration-200",
-                      isCompletedOrActive ? "text-[#125D60]" : "text-[#626A65]"
-                    )}
-                  >
-                    {step.num}
-                  </span>
-                  <h3 className="mt-2 text-[17px] font-medium text-[#202422]">
-                    {step.title}
-                  </h3>
-                </div>
-                <ChevronDown
-                  className={cn(
-                    "mt-1 h-4 w-4 shrink-0 text-[#626A65] transition-transform duration-200 lg:hidden",
-                    isOpen && "rotate-180 text-[#125D60]"
-                  )}
+                <span
                   aria-hidden="true"
+                  className={cn(
+                    "absolute -top-[5px] left-6 h-2 w-2 rounded-full border transition-colors duration-200",
+                    isActivated
+                      ? "border-[#125D60] bg-[#125D60]"
+                      : "border-[#D9DEDA] bg-white"
+                  )}
                 />
-              </button>
 
-              {/* Mobile: smooth animated accordion + left spine indicator */}
-              <div
-                className={cn(
-                  "grid transition-[grid-template-rows,opacity] duration-250 ease-out lg:hidden",
-                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                )}
-              >
-                <div className="overflow-hidden">
-                  <p className="mb-5 ml-0.5 border-l-2 border-[#125D60] pl-3.5 text-[14px] leading-relaxed text-[#626A65]">
-                    {step.detail}
-                  </p>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+                <span
+                  className={cn(
+                    "text-[13px] font-semibold tabular-nums transition-colors duration-200",
+                    isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                  )}
+                >
+                  {step.num}
+                </span>
+
+                <h3 className="mt-3 text-[18px] font-semibold text-[#202422]">
+                  {step.title}
+                </h3>
+
+                <p className="mt-2 text-[14px] leading-relaxed text-[#626A65]">
+                  {step.detail}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="hidden items-baseline justify-between gap-8 border-b border-[#D9DEDA] bg-[#F8F7F4] px-5 py-5 lg:flex">
-        {steps
-          .filter((s) => s.num === openStep)
-          .map((active) => (
-            <div key={active.num} className="nv-fade-swap flex items-baseline gap-6">
-              <span className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase tabular-nums">
-                Stage {active.num}
-              </span>
-              <p className="text-[15px] leading-relaxed text-[#202422]">
-                {active.detail}
-              </p>
-            </div>
-          ))}
+      {/* Mobile & Tablet: Vertical timeline with scaleY progress line */}
+      <div className="relative pl-6 lg:hidden">
+        <div
+          aria-hidden="true"
+          className="absolute top-2 bottom-2 left-1.5 w-[2px] bg-[#D9DEDA]"
+        >
+          <div
+            className="h-full w-full origin-top bg-[#125D60] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transform: `scaleY(${reducedMotion ? 1 : effectiveScale.toFixed(3)})`,
+            }}
+          />
+        </div>
+
+        <div className="divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+          {steps.map((step, idx) => {
+            const isActivated =
+              manualActiveIdx !== null
+                ? idx <= manualActiveIdx
+                : scrollProgress >= step.threshold || reducedMotion;
+
+            return (
+              <div key={step.num} className="relative py-5">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute top-6.5 -left-[22px] h-2.5 w-2.5 rounded-full border transition-colors duration-200",
+                    isActivated
+                      ? "border-[#125D60] bg-[#125D60]"
+                      : "border-[#D9DEDA] bg-white"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "text-[12.5px] font-semibold tabular-nums",
+                    isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                  )}
+                >
+                  {step.num}
+                </span>
+                <h3 className="mt-1 text-[17px] font-semibold text-[#202422]">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#626A65]">
+                  {step.detail}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

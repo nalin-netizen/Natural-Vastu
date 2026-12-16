@@ -561,7 +561,7 @@ export const ARTICLES: ArticleRecord[] = [
     excerpt:
       "A step-by-step overview of how Natural Vastu assesses residential, commercial, and industrial properties from initial enquiry to implementation.",
     content:
-      "A professional Vastu consultation begins by understanding the property type, current layout, and specific concerns of the homeowner or business team.\n\nDuring the assessment, accurate directional degrees are verified, floor plans are mapped across traditional directional grids, and functional usage of each zone is reviewed. For commercial and industrial sites, workflow, entry points, and operational zoning are studied alongside traditional Vastu principles.\n\nFollowing the analysis, clients receive clear, prioritized recommendations—focusing on practical steps that fit naturally into the property.",
+      "A professional Vastu consultation begins by understanding the property type, current layout, and specific concerns of the homeowner or business team.\n\nDuring the assessment, accurate directional degrees are verified, floor plans are mapped across traditional directional grids, and functional usage of each zone is reviewed. For commercial and industrial sites, workflow, entry points, and operational zoning are studied alongside traditional Vastu principles.\n\nFollowing the analysis, clients receive clear, prioritized recommendations, focusing on practical steps that fit naturally into the property.",
     cover_image_url: "/images/insight-commercial.jpg",
     author_name: "Ajay Gaurh",
     reading_time_minutes: 5,

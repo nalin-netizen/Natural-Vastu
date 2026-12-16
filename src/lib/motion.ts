@@ -3,19 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Centralized V10.0 Motion System Tokens
+ * Centralized V11 Motion System Tokens
  * Keep motion architectural, calm, and hardware-accelerated (transform/opacity/clip-path).
  */
 export const MOTION_DURATION = {
-  fast: 150, // 120–180ms micro-interactions
-  standard: 250, // 200–300ms UI controls & drawers
-  image: 500, // 400–600ms photo transitions & subtle scale
-  reveal: 700, // 600–800ms architectural section & photo reveals
-  hero: 950, // 800–1200ms hero choreography
+  fast: 160, // 120–180ms micro-interactions
+  standard: 220, // 180–260ms UI controls & drawers
+  image: 480, // 360–520ms photo transitions & subtle scale
+  reveal: 720, // 650–800ms architectural section & photo reveals
+  hero: 980, // 900–1100ms hero choreography
 } as const;
 
 export const MOTION_EASING = {
   easeOut: "cubic-bezier(0.22, 1, 0.36, 1)",
+  heroEase: "cubic-bezier(0.16, 1, 0.3, 1)",
   easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
 } as const;
 
@@ -43,7 +44,7 @@ export function usePrefersReducedMotion(): boolean {
 
 /**
  * One-shot viewport intersection observer that never leaves content permanently hidden.
- * Above-the-fold and reduced-motion views resolve immediately; scrolled views reveal once.
+ * Triggers around 78–85% viewport entry; resolves immediately for above-the-fold and reduced-motion.
  */
 export function useInViewOnce<T extends HTMLElement>(options?: {
   rootMargin?: string;
@@ -54,7 +55,7 @@ export function useInViewOnce<T extends HTMLElement>(options?: {
   const [hydrated, setHydrated] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
-  const rootMargin = options?.rootMargin ?? "0px 0px -40px 0px";
+  const rootMargin = options?.rootMargin ?? "0px 0px -16% 0px";
   const threshold = options?.threshold ?? 0.08;
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export function useInViewOnce<T extends HTMLElement>(options?: {
     }
 
     const rect = el.getBoundingClientRect();
-    const alreadyInOrPastViewport = rect.top <= window.innerHeight * 0.96;
+    const alreadyInOrPastViewport = rect.top <= window.innerHeight * 0.92;
     if (alreadyInOrPastViewport) {
       setIsVisible(true);
       return;
@@ -77,7 +78,7 @@ export function useInViewOnce<T extends HTMLElement>(options?: {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.9) {
             setIsVisible(true);
             observer.disconnect();
             break;
@@ -89,7 +90,6 @@ export function useInViewOnce<T extends HTMLElement>(options?: {
 
     observer.observe(el);
 
-    // Safety guarantee: never allow an element to stay hidden if scroll listeners don't fire
     const safetyTimer = window.setTimeout(() => {
       setIsVisible(true);
       observer.disconnect();

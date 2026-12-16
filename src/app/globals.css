@@ -4,18 +4,20 @@
   --nv-teal-primary: #125D60;
   --nv-teal-deep: #173C3B;
   --nv-bg-warm: #F8F7F4;
+  --nv-bg-stone: #EAE8E2;
   --nv-white: #FFFFFF;
   --nv-text-primary: #202422;
   --nv-text-secondary: #626A65;
   --nv-border: #D9DEDA;
   --nv-border-dark: rgba(255, 255, 255, 0.18);
 
-  --nv-container-max: 1360px;
+  --nv-container-max: 1400px;
   --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-ease-hero: cubic-bezier(0.16, 1, 0.3, 1);
   --nv-transition-fast: 160ms var(--nv-ease-out);
-  --nv-transition: 240ms var(--nv-ease-out);
-  --nv-transition-img: 520ms var(--nv-ease-out);
-  --nv-transition-reveal: 700ms var(--nv-ease-out);
+  --nv-transition: 220ms var(--nv-ease-out);
+  --nv-transition-img: 480ms var(--nv-ease-out);
+  --nv-transition-reveal: 720ms var(--nv-ease-out);
 }
 
 @layer base {
@@ -39,7 +41,7 @@
   }
 
   body {
-    font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-manrope), sans-serif;
     color: var(--nv-text-primary);
     background-color: var(--nv-white);
     font-size: 16px;
@@ -81,60 +83,60 @@
   font-family: var(--font-manrope), sans-serif;
   font-size: 0.75rem; /* 12px */
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--nv-teal-primary);
 }
 
-/* V9.0 Global Manrope Hierarchy — Clean architectural weights (400-600), zero decorative italics */
+/* V11 Global Manrope Hierarchy */
 .nv-hero-heading {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2.125rem, 1.45rem + 2.3vw, 4.25rem); /* 34px mobile -> 56px @1440 -> 68px @1920 */
-  line-height: 1.06;
+  font-size: clamp(2.375rem, 1.45rem + 2.6vw, 4.75rem); /* 38px mobile -> ~61px @1440 -> 76px @1920 */
+  line-height: 1.04;
   letter-spacing: -0.03em;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 .nv-h1 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2rem, 1.4rem + 1.6vw, 3.375rem); /* 32px -> 54px */
-  line-height: 1.08;
+  font-size: clamp(2.125rem, 1.45rem + 1.9vw, 4rem); /* 34px -> 64px */
+  line-height: 1.07;
   letter-spacing: -0.028em;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 .nv-h2 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.625rem, 1.25rem + 1.05vw, 2.5rem); /* 26px -> 40px */
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 3rem); /* 28px -> 48px */
+  line-height: 1.12;
   letter-spacing: -0.024em;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 .nv-h3 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.625rem); /* 20px -> 26px */
-  line-height: 1.26;
+  font-size: clamp(1.375rem, 1.2rem + 0.45vw, 1.75rem); /* 22px -> 28px */
+  line-height: 1.24;
   letter-spacing: -0.018em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nv-h4 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.125rem, 1.06rem + 0.2vw, 1.25rem); /* 18px -> 20px */
-  line-height: 1.35;
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.3125rem); /* 18px -> 21px */
+  line-height: 1.34;
   letter-spacing: -0.012em;
   font-weight: 500;
 }
 
 .nv-prose {
-  max-width: 58ch;
+  max-width: 62ch;
   color: var(--nv-text-secondary);
-  font-size: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem); /* 15px -> 16px */
-  line-height: 1.66;
+  font-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1.0625rem); /* 15px -> 17px */
+  line-height: 1.68;
 }
 
 .nv-link {
@@ -160,15 +162,15 @@
 
 .nv-btn-primary {
   display: inline-flex;
-  height: 46px;
+  height: 48px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 4px;
+  border-radius: 3px;
   background-color: var(--nv-teal-primary);
-  padding: 0 1.4rem;
+  padding: 0 1.45rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--nv-white);
   white-space: nowrap;
   transition: background-color var(--nv-transition), transform var(--nv-transition);
@@ -189,19 +191,19 @@
 
 .nv-btn-secondary {
   display: inline-flex;
-  height: 46px;
+  height: 48px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1px solid var(--nv-border);
   background-color: var(--nv-white);
-  padding: 0 1.35rem;
+  padding: 0 1.4rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--nv-text-primary);
   white-space: nowrap;
-  transition: border-color var(--nv-transition), color var(--nv-transition);
+  transition: border-color var(--nv-transition), color var(--nv-transition), background-color var(--nv-transition);
 }
 
 .nv-btn-secondary:hover {
@@ -214,21 +216,44 @@
   outline-offset: 3px;
 }
 
-@keyframes nvHeroPhotoMask {
+/* V11 Hero Entrance Choreography — cubic-bezier(0.16, 1, 0.3, 1) */
+@keyframes nvHeroPhotoSettle {
   from {
-    clip-path: inset(0 0 3% 0);
-    transform: scale(1.04);
+    opacity: 0.82;
+    transform: scale(1.035);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    opacity: 1;
     transform: scale(1);
   }
 }
 
-@keyframes nvHeroTextStep {
+@keyframes nvHeroHeadlineClip {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nvHeroBodyStep {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nvHeroActionStep {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
@@ -237,36 +262,36 @@
 }
 
 .nv-hero-reveal {
-  animation: nvHeroPhotoMask 850ms var(--nv-ease-out) 140ms both;
+  animation: nvHeroPhotoSettle 980ms var(--nv-ease-hero) 0ms both;
 }
 
 .nv-hero-step-1 {
-  animation: nvHeroTextStep 560ms var(--nv-ease-out) 40ms both;
+  animation: nvHeroActionStep 460ms var(--nv-ease-hero) 40ms both;
 }
 
 .nv-hero-step-2 {
-  animation: nvHeroTextStep 620ms var(--nv-ease-out) 120ms both;
+  animation: nvHeroHeadlineClip 640ms var(--nv-ease-hero) 80ms both;
 }
 
 .nv-hero-step-3 {
-  animation: nvHeroTextStep 620ms var(--nv-ease-out) 220ms both;
+  animation: nvHeroBodyStep 540ms var(--nv-ease-hero) 180ms both;
 }
 
 .nv-hero-step-4 {
-  animation: nvHeroTextStep 620ms var(--nv-ease-out) 300ms both;
+  animation: nvHeroActionStep 480ms var(--nv-ease-hero) 260ms both;
 }
 
 @media (max-width: 767px) {
   .nv-hero-reveal {
-    animation-duration: 550ms;
-    animation-delay: 80ms;
+    animation-duration: 560ms;
+    animation-delay: 0ms;
   }
   .nv-hero-step-1,
   .nv-hero-step-2,
   .nv-hero-step-3,
   .nv-hero-step-4 {
-    animation-duration: 420ms;
-    animation-delay: 40ms;
+    animation-duration: 460ms;
+    animation-delay: 0ms;
   }
 }
 
@@ -282,7 +307,7 @@
 }
 
 .nv-fade-swap {
-  animation: nvFadeIn 260ms var(--nv-ease-out) both;
+  animation: nvFadeIn 240ms var(--nv-ease-out) both;
 }
 
 @keyframes nvRouteGlide {
@@ -300,7 +325,7 @@
 
 @keyframes nvPageEnter {
   from {
-    opacity: 0.92;
+    opacity: 0.94;
   }
   to {
     opacity: 1;
@@ -308,5 +333,5 @@
 }
 
 .nv-page-enter {
-  animation: nvPageEnter 220ms var(--nv-ease-out) both;
+  animation: nvPageEnter 200ms var(--nv-ease-out) both;
 }

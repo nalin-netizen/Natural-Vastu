@@ -10,7 +10,8 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Signature V10.0 Interactive Feature: 8-Direction Vastu Floor-Plan & Compass Explorer.
+ * Signature V11 Interactive Feature: "Explore Your Space"
+ * Architectural 8-Direction SVG Floor-Plan & Rotating Compass Explorer.
  */
 export function DirectionExplorer() {
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -51,8 +52,8 @@ export function DirectionExplorer() {
   return (
     <div className="border border-[#D9DEDA] bg-white">
       <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-        {/* Left: Interactive Architectural Floor Plan & Rotating Compass */}
-        <div className="flex flex-col items-center justify-between bg-[#F8F7F4] p-6 sm:p-8 lg:col-span-6 lg:p-10">
+        {/* Left: Architectural Floor Plan & Rotating SVG Compass */}
+        <div className="flex flex-col items-center justify-between bg-[#F8F7F4] p-5 sm:p-8 lg:col-span-6 lg:p-10">
           <div className="flex w-full items-center justify-between text-[12px] font-medium tracking-wider text-[#626A65] uppercase">
             <span className="inline-flex items-center gap-1.5 text-[#125D60]">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -63,7 +64,7 @@ export function DirectionExplorer() {
             </span>
           </div>
 
-          <div className="my-6 flex w-full max-w-[330px] items-center justify-center">
+          <div className="my-5 flex w-full max-w-[248px] items-center justify-center sm:my-6 sm:max-w-[330px]">
             <svg
               viewBox="0 0 312 312"
               className="h-auto w-full select-none"
@@ -81,6 +82,15 @@ export function DirectionExplorer() {
                 strokeWidth="1"
               />
 
+              {/* Architectural corner registration marks */}
+              <path
+                d="M14 26 V14 H26 M286 14 H298 V26 M298 286 V298 H286 M26 298 H14 V286"
+                fill="none"
+                stroke="#125D60"
+                strokeWidth="1.25"
+                opacity="0.5"
+              />
+
               {/* Cardinal orientation markers */}
               <text x="156" y="30" textAnchor="middle" fill="#626A65" fontSize="10" fontWeight="600">
                 N
@@ -95,7 +105,7 @@ export function DirectionExplorer() {
                 W
               </text>
 
-              {/* 8 clickable outer perimeter directional sectors + Brahmasthan court */}
+              {/* 8 directional sectors */}
               {DIRECTION_ZONES.map((zone, idx) => {
                 const [col, row] = zone.gridCell;
                 const x = origin + col * cellSize;
@@ -116,7 +126,10 @@ export function DirectionExplorer() {
                       fill={isSelected ? "rgba(18, 93, 96, 0.14)" : "#F8F7F4"}
                       stroke={isSelected ? "#125D60" : "#D9DEDA"}
                       strokeWidth={isSelected ? "1.6" : "1"}
-                      className="transition-[fill,stroke] duration-250 ease-out"
+                      style={{
+                        transition:
+                          "fill 220ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
                     />
                     <text
                       x={x + cellSize / 2}
@@ -158,10 +171,9 @@ export function DirectionExplorer() {
                 style={{
                   transform: `rotate(${compassAngle}deg)`,
                   transformOrigin: "156px 156px",
-                  transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
-                {/* Needle pointing North by default (0 deg) */}
                 <line
                   x1="156"
                   y1="156"
@@ -187,18 +199,51 @@ export function DirectionExplorer() {
           </div>
 
           <p className="text-center text-[12.5px] text-[#626A65]">
-            Select any compass sector or direction button to inspect architectural orientation notes.
+            Select any compass sector or direction tab to inspect architectural orientation notes.
           </p>
         </div>
 
-        {/* Right: 8 Direction Selectors + Concise Educational Explanation */}
-        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
+        {/* Right: 8 Direction Selectors (Chips on mobile, Grid on tablet/desktop) + Educational Panel */}
+        <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
           <div>
             <p className="nv-eyebrow">Eight Vastu Zones</p>
+
+            {/* Mobile compact direction chips */}
             <div
               role="tablist"
               aria-label="Eight Vastu compass directions"
-              className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              className="mt-4 flex flex-wrap gap-2 sm:hidden"
+            >
+              {DIRECTION_ZONES.map((zone, idx) => {
+                const isSelected = idx === selectedIdx;
+                return (
+                  <button
+                    key={zone.id}
+                    type="button"
+                    role="tab"
+                    id={`dir-chip-${zone.id}`}
+                    aria-selected={isSelected}
+                    aria-controls={`dir-panel-${zone.id}`}
+                    onClick={() => selectDirection(idx)}
+                    onKeyDown={(e) => handleKeyDown(e, idx)}
+                    className={cn(
+                      "inline-flex min-h-[40px] items-center justify-center rounded-[3px] border px-3.5 text-[13px] font-semibold tabular-nums transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
+                      isSelected
+                        ? "border-[#125D60] bg-[#125D60] text-white"
+                        : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
+                    )}
+                  >
+                    {zone.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Tablet & Desktop 4x2 direction buttons */}
+            <div
+              role="tablist"
+              aria-label="Eight Vastu compass directions"
+              className="mt-4 hidden grid-cols-4 gap-2 sm:grid"
             >
               {DIRECTION_ZONES.map((zone, idx) => {
                 const isSelected = idx === selectedIdx;
@@ -213,7 +258,7 @@ export function DirectionExplorer() {
                     onClick={() => selectDirection(idx)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     className={cn(
-                      "flex items-center justify-between rounded-[4px] border px-3 py-2.5 text-left text-[13.5px] font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
+                      "flex min-h-[44px] items-center justify-between rounded-[3px] border px-3 py-2 text-left text-[13.5px] font-medium transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
                       isSelected
                         ? "border-[#125D60] bg-[#125D60] text-white"
                         : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60] hover:text-[#125D60]"

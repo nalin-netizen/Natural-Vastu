@@ -143,7 +143,7 @@ export function ConsultationBookingForm({
     }
 
     const mailto = buildEnquiryMailto(
-      `Consultation Enquiry (${ref}) — ${values.property_type}`,
+      `Consultation Enquiry (${ref}) | ${values.property_type}`,
       [
         `Reference Code: ${ref}`,
         `Full Name: ${values.full_name}`,
@@ -320,8 +320,9 @@ export function ConsultationBookingForm({
             id="full_name"
             type="text"
             autoComplete="name"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             placeholder="Your full name"
+            aria-invalid={Boolean(errors.full_name)}
             {...register("full_name")}
           />
           {errors.full_name && (
@@ -337,8 +338,9 @@ export function ConsultationBookingForm({
             id="mobile_number"
             type="tel"
             autoComplete="tel"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             placeholder="+91 98XXXXXXXX"
+            aria-invalid={Boolean(errors.mobile_number)}
             {...register("mobile_number")}
           />
           {errors.mobile_number && (
@@ -354,8 +356,9 @@ export function ConsultationBookingForm({
             id="email"
             type="email"
             autoComplete="email"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             placeholder="you@example.com"
+            aria-invalid={Boolean(errors.email)}
             {...register("email")}
           />
           {errors.email && (
@@ -370,8 +373,9 @@ export function ConsultationBookingForm({
           <input
             id="city"
             type="text"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             placeholder="e.g. Kanpur, Lucknow, Delhi"
+            aria-invalid={Boolean(errors.city)}
             {...register("city")}
           />
           {errors.city && (
@@ -385,7 +389,7 @@ export function ConsultationBookingForm({
           </label>
           <select
             id="required_service"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             {...register("required_service")}
           >
             {services.map((s) => (
@@ -408,7 +412,7 @@ export function ConsultationBookingForm({
           <input
             id="preferred_date"
             type="date"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             {...register("preferred_date")}
           />
         </div>
@@ -420,7 +424,7 @@ export function ConsultationBookingForm({
           </label>
           <select
             id="preferred_mode"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
             {...register("preferred_mode")}
           >
             <option value="">No preference</option>
@@ -438,7 +442,8 @@ export function ConsultationBookingForm({
         <textarea
           id="description"
           rows={4}
-          className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
+          aria-invalid={Boolean(errors.description)}
+          className="mt-2 min-h-[132px] w-full rounded-[3px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
           placeholder="Briefly share your property status (under construction / ready / rented), approximate area, and what guidance you are looking for."
           {...register("description")}
         />

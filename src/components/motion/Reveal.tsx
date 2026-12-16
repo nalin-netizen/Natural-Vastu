@@ -25,7 +25,7 @@ export function Reveal({
   const { ref, isVisible, hydrated } = useInViewOnce<HTMLDivElement>();
 
   const hiddenTransform =
-    distance === "sm" ? "translate3d(0, 10px, 0)" : "translate3d(0, 16px, 0)";
+    distance === "sm" ? "translate3d(0, 10px, 0)" : "translate3d(0, 12px, 0)";
 
   return (
     <div
@@ -34,7 +34,7 @@ export function Reveal({
       style={{
         opacity: !hydrated || isVisible ? 1 : 0,
         transform: !hydrated || isVisible ? "translate3d(0, 0, 0)" : hiddenTransform,
-        transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 640ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
+        transition: `opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
       }}
     >
       {children}

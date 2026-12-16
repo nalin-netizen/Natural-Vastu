@@ -60,7 +60,7 @@ export function InsightsCatalogueClient({
           <button
             type="button"
             onClick={() => handleCategoryClick("")}
-            className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
+            className={`min-h-[42px] rounded-[3px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-160 ${
               !activeCategory
                 ? "border-[#125D60] bg-[#125D60] text-white"
                 : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
@@ -73,7 +73,7 @@ export function InsightsCatalogueClient({
               type="button"
               key={cat.id}
               onClick={() => handleCategoryClick(cat.slug)}
-              className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
+              className={`min-h-[42px] rounded-[3px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-160 ${
                 activeCategory === cat.slug
                   ? "border-[#125D60] bg-[#125D60] text-white"
                   : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
@@ -84,9 +84,12 @@ export function InsightsCatalogueClient({
           ))}
         </div>
 
-        <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#626A65]" />
+        <form onSubmit={handleSearchSubmit} className="flex w-full items-center gap-2 lg:w-auto">
+          <div className="relative min-w-0 flex-1 lg:flex-none">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#626A65]"
+              aria-hidden="true"
+            />
             <input
               type="search"
               name="q"
@@ -94,12 +97,12 @@ export function InsightsCatalogueClient({
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search articles..."
               aria-label="Search insights"
-              className="w-60 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] py-2 pr-3 pl-9 text-[14px] focus:border-[#125D60] focus:bg-white focus:outline-none"
+              className="h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-[#F8F7F4] pr-3.5 pl-10 text-[14.5px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:bg-white focus:outline-none lg:w-60"
             />
           </div>
           <button
             type="submit"
-            className="rounded-[4px] border border-[#202422] px-4 py-2 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-[3px] border border-[#202422] px-4 text-[13.5px] font-medium text-[#202422] transition-colors duration-160 hover:bg-[#202422] hover:text-white"
           >
             Search
           </button>
@@ -107,7 +110,7 @@ export function InsightsCatalogueClient({
       </div>
 
       {filteredArticles.length === 0 ? (
-        <div className="mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+        <div className="mt-10 border border-[#D9DEDA] bg-[#F8F7F4] p-8">
           <p className="text-[17px] font-medium text-[#202422]">
             No articles matched your query.
           </p>
@@ -125,21 +128,21 @@ export function InsightsCatalogueClient({
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredArticles.map((article) => (
-            <article key={article.id} className="group flex flex-col">
+            <article key={article.id} className="group flex flex-col border-b border-[#D9DEDA] pb-6">
               <Link href={`/insights/${article.slug}`} className="block">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
                   <Image
                     src={article.cover_image_url}
                     alt={article.title}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-cover transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                     sizes="(max-width: 768px) 100vw, 31vw"
                   />
                 </div>
               </Link>
-              <div className="mt-4 flex items-center gap-2 text-[13px] text-[#626A65]">
+              <div className="mt-4 flex items-center gap-2 text-[12.5px] text-[#626A65]">
                 {article.category_name && (
-                  <span className="font-medium text-[#125D60]">
+                  <span className="font-medium tracking-wider text-[#125D60] uppercase">
                     {article.category_name}
                   </span>
                 )}

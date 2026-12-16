@@ -31,9 +31,9 @@ export function LogoLockup({
           "inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]",
           className
         )}
-        aria-label={`${companyName} — Home`}
+        aria-label={`${companyName} Home`}
       >
-        <div className="relative h-[44px] w-[124px] shrink-0 md:h-[48px] md:w-[140px] lg:h-[52px] lg:w-[156px]">
+        <div className="relative h-[42px] w-[124px] shrink-0 md:h-[46px] md:w-[140px] lg:h-[50px] lg:w-[156px]">
           <Image
             src={logoUrl}
             alt={`${companyName} logo`}
@@ -54,12 +54,12 @@ export function LogoLockup({
         "inline-flex max-w-full min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]",
         className
       )}
-      aria-label={`${companyName} — ${tagline}`}
+      aria-label={`${companyName}, ${tagline}`}
     >
       <div
         className={cn(
           "relative flex shrink-0 items-center justify-center",
-          isDark ? "rounded-[4px] bg-[#F8F7F4] px-2.5 py-1.5" : ""
+          isDark ? "rounded-[3px] bg-[#F8F7F4] px-2.5 py-1.5" : ""
         )}
       >
         <div className="relative aspect-[1328/916] w-[54px] shrink-0 sm:w-[60px]">

@@ -46,7 +46,7 @@ export function ProductsCatalogueClient({
           <button
             type="button"
             onClick={() => setActiveCategory("")}
-            className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+            className={`min-h-[42px] rounded-[3px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-160 ${
               !activeCategory
                 ? "border-[#125D60] bg-[#125D60] text-white"
                 : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
@@ -59,7 +59,7 @@ export function ProductsCatalogueClient({
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.slug)}
-              className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+              className={`min-h-[42px] rounded-[3px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-160 ${
                 activeCategory === cat.slug
                   ? "border-[#125D60] bg-[#125D60] text-white"
                   : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
@@ -70,9 +70,9 @@ export function ProductsCatalogueClient({
           ))}
         </div>
 
-        <div className="relative">
+        <div className="relative w-full lg:w-auto">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#626A65]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#626A65]"
             aria-hidden="true"
           />
           <input
@@ -81,13 +81,13 @@ export function ProductsCatalogueClient({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
             aria-label="Search Vastu products"
-            className="w-64 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] py-2 pr-3 pl-9 text-[14px] text-[#202422] focus:border-[#125D60] focus:bg-white focus:outline-none"
+            className="h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-[#F8F7F4] pr-3.5 pl-10 text-[14.5px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:bg-white focus:outline-none lg:w-64"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="nv-fade-swap mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+        <div className="nv-fade-swap mt-10 border border-[#D9DEDA] bg-[#F8F7F4] p-8">
           <p className="text-[17px] font-medium text-[#202422]">
             No published products matched this filter.
           </p>
@@ -102,14 +102,11 @@ export function ProductsCatalogueClient({
                 setActiveCategory("");
                 setSearchQuery("");
               }}
-              className="rounded-[4px] border border-[#202422] bg-white px-4 py-2 text-[13.5px] font-medium text-[#202422]"
+              className="nv-btn-secondary"
             >
               View all products
             </button>
-            <Link
-              href="/contact"
-              className="rounded-[4px] bg-[#125D60] px-4 py-2 text-[13.5px] font-medium text-white"
-            >
+            <Link href="/contact" className="nv-btn-primary">
               Enquire with our team
             </Link>
           </div>
@@ -126,12 +123,12 @@ export function ProductsCatalogueClient({
             >
               <div>
                 <Link href={`/products/${product.slug}`} className="block">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
                     <Image
                       src={product.image_url}
                       alt={product.name}
                       fill
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       sizes="(max-width: 768px) 100vw, 31vw"
                     />
                   </div>
@@ -157,13 +154,13 @@ export function ProductsCatalogueClient({
               </div>
 
               <div className="mt-5 pt-2">
-                <Link href={`/products/${product.slug}`} className="nv-link text-[14px]">
+                <Link href={`/products/${product.slug}`} className="group nv-link text-[14px]">
                   <span>
                     {product.show_price && product.optional_price !== null
                       ? "View product"
                       : "Enquire for details"}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
             </article>
