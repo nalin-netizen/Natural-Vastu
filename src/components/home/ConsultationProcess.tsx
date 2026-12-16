@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 const steps = [
   {
     num: "01",
-    title: "Initial discussion",
+    title: "Share your requirements",
     detail:
-      "Share your property type, city, and primary questions so we understand your requirements.",
+      "Tell us your property type, city, and primary questions via our consultation form or direct desk.",
   },
   {
     num: "02",

@@ -254,7 +254,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Commercial assessments address reception placement, leadership cabins, workstations, accounts areas, client seating, and entrance orientation.",
     consultation_scope:
       "Workspace layout evaluation, direction-based desk and cabin planning, colour selection, and practical non-structural remedies.",
-    image_url: "/images/space-commercial.jpg",
+    image_url: "/images/hero-commercial.jpg",
     sort_order: 2,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -271,7 +271,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Industrial consultations evaluate site entry and dispatch gates, heavy machinery zones, raw material storage, finished goods bays, and administrative blocks.",
     consultation_scope:
       "Site orientation study, zone allocation for production and utilities, workflow alignment, and customized industrial remedies.",
-    image_url: "/images/space-industrial.jpg",
+    image_url: "/images/hero-industrial.jpg",
     sort_order: 3,
     status: "published",
     created_at: BASE_TIMESTAMP,
