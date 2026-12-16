@@ -55,7 +55,7 @@ export default async function CourseDetailPage({
             <div className="space-y-8 lg:col-span-7">
               <div>
                 <p className="nv-eyebrow text-[#125D60]">Curriculum overview</p>
-                <h2 className="nv-h3 mt-3 text-[#1D211F]">Program focus</h2>
+                <h2 className="nv-h3 mt-3 text-[#202422]">Program focus</h2>
                 <p className="mt-4 whitespace-pre-line text-[16.5px] leading-relaxed text-[#626A65]">
                   {course.curriculum_overview}
                 </p>
@@ -63,41 +63,41 @@ export default async function CourseDetailPage({
 
               <div className="grid grid-cols-1 gap-4 border-t border-[#D9DEDA] pt-8 sm:grid-cols-2">
                 {course.mode_of_learning && (
-                  <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-5">
+                  <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-5">
                     <p className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
                       Mode of learning
                     </p>
-                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#1D211F]">
+                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#202422]">
                       {course.mode_of_learning}
                     </p>
                   </div>
                 )}
                 {course.duration && (
-                  <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-5">
+                  <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-5">
                     <p className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
                       Duration
                     </p>
-                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#1D211F]">
+                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#202422]">
                       {course.duration}
                     </p>
                   </div>
                 )}
                 {course.show_schedule && course.approved_schedule && (
-                  <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-5">
+                  <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-5">
                     <p className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
                       Schedule
                     </p>
-                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#1D211F]">
+                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#202422]">
                       {course.approved_schedule}
                     </p>
                   </div>
                 )}
                 {course.show_fee && course.approved_fee && (
-                  <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-5">
+                  <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-5">
                     <p className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
                       Approved fee
                     </p>
-                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#1D211F]">
+                    <p className="mt-1.5 text-[15.5px] font-semibold text-[#202422]">
                       {course.approved_fee}
                     </p>
                   </div>

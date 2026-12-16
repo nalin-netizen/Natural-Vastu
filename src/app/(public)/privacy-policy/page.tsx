@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       <section className="bg-white py-16 lg:py-24">
         <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#626A65]">
           <div>
-            <h2 className="nv-h4 text-[#1D211F]">1. Information We Collect</h2>
+            <h2 className="nv-h4 text-[#202422]">1. Information We Collect</h2>
             <p className="mt-2">
               When you submit a consultation, product, course, or contact enquiry on{" "}
               {settings.company_name}, we collect the information you voluntarily provide,
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#1D211F]">2. Purpose of Use</h2>
+            <h2 className="nv-h4 text-[#202422]">2. Purpose of Use</h2>
             <p className="mt-2">
               Your details and property documents are used strictly to evaluate your
               enquiry, communicate with you regarding consultation scheduling or
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#1D211F]">3. Document Confidentiality</h2>
+            <h2 className="nv-h4 text-[#202422]">3. Document Confidentiality</h2>
             <p className="mt-2">
               Floor plans and property photographs uploaded via our booking form are
               stored in private access-controlled storage accessible only to authorized
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div>
-            <h2 className="nv-h4 text-[#1D211F]">4. Contact &amp; Data Requests</h2>
+            <h2 className="nv-h4 text-[#202422]">4. Contact &amp; Data Requests</h2>
             <p className="mt-2">
               To request correction or deletion of your enquiry information, contact us
               at {settings.email_official} or write to {settings.address_line},{" "}

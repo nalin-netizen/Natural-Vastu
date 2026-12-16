@@ -59,7 +59,7 @@ export function LogoLockup({
       <div
         className={cn(
           "relative flex shrink-0 items-center justify-center",
-          isDark ? "rounded-[2px] bg-[#F7F6F2] px-2.5 py-1.5" : ""
+          isDark ? "rounded-[4px] bg-[#F8F7F4] px-2.5 py-1.5" : ""
         )}
       >
         <div className="relative aspect-[1328/916] w-[54px] shrink-0 sm:w-[60px]">
@@ -78,7 +78,7 @@ export function LogoLockup({
         <span
           className={cn(
             "truncate text-[15px] font-semibold tracking-tight sm:text-[15.5px]",
-            isDark ? "text-white" : "text-[#1D211F]"
+            isDark ? "text-white" : "text-[#202422]"
           )}
         >
           {companyName}

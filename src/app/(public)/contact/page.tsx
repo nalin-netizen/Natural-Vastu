@@ -26,9 +26,9 @@ export default function ContactPage() {
         description="Reach our consultancy office in Ashok Nagar, Kanpur for residential, commercial, industrial, or product enquiries."
         breadcrumbs={[{ label: "Contact Us" }]}
         asideSlot={
-          <div className="rounded-[2px] border border-[#D9DEDA] bg-white p-6">
+          <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-6">
             <p className="nv-eyebrow text-[#125D60]">Ashok Nagar, Kanpur</p>
-            <p className="mt-2 text-[15px] font-medium text-[#1D211F]">
+            <p className="mt-2 text-[15px] font-medium text-[#202422]">
               {settings.address_line}
             </p>
             <p className="mt-1 text-[14px] text-[#626A65]">
@@ -42,13 +42,13 @@ export default function ContactPage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-5">
-              <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8">
+              <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
                 <p className="nv-eyebrow text-[#125D60]">Consultancy office</p>
-                <h2 className="nv-h3 mt-3 text-[#1D211F]">
+                <h2 className="nv-h3 mt-3 text-[#202422]">
                   {settings.company_name}
                 </h2>
 
-                <ul className="mt-6 space-y-5 text-[15px] text-[#1D211F]">
+                <ul className="mt-6 space-y-5 text-[15px] text-[#202422]">
                   <li className="flex items-start gap-3">
                     <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#125D60]" aria-hidden="true" />
                     <div>
@@ -121,12 +121,12 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-[2px] border border-[#D9DEDA] bg-white p-6">
+              <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-6">
                 <p className="nv-eyebrow text-[#125D60]">Location map</p>
                 <p className="mt-2 text-[14.5px] text-[#626A65]">
                   110/14, 80 Feet Road, Ashok Nagar, Kanpur, Uttar Pradesh – 208012
                 </p>
-                <div className="mt-4 overflow-hidden rounded-[2px] border border-[#D9DEDA]">
+                <div className="mt-4 overflow-hidden rounded-[4px] border border-[#D9DEDA]">
                   <iframe
                     title="Natural Vastu Ashok Nagar Kanpur Location Map"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=80.295%2C26.458%2C80.325%2C26.480&layer=mapnik&marker=26.469%2C80.310"
@@ -146,7 +146,7 @@ export default function ContactPage() {
                   </a>
                   <Link
                     href="/book-consultation"
-                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1D211F] hover:text-[#125D60]"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#202422] hover:text-[#125D60]"
                   >
                     <span>Book a consultation</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

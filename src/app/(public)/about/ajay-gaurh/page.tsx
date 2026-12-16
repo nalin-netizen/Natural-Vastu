@@ -92,14 +92,14 @@ export default function FounderProfilePage() {
               </div>
 
               <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h3 text-[#1D211F]">Areas of expertise</h2>
+                <h2 className="nv-h3 text-[#202422]">Areas of expertise</h2>
                 <div className="mt-5 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                   {expertiseAreas.map((area, idx) => (
                     <div
                       key={area}
-                      className="flex items-baseline gap-4 border-b border-[#D9DEDA] px-4 py-3.5 text-[15px] font-medium text-[#1D211F]"
+                      className="flex items-baseline gap-4 border-b border-[#D9DEDA] px-4 py-3.5 text-[15px] font-medium text-[#202422]"
                     >
-                      <span className="font-editorial text-[17px] text-[#125D60] tabular-nums">
+                      <span className="font-semibold text-[17px] text-[#125D60] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{area}</span>
@@ -109,7 +109,7 @@ export default function FounderProfilePage() {
               </div>
 
               <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h3 text-[#1D211F]">Teaching and mentoring</h2>
+                <h2 className="nv-h3 text-[#202422]">Teaching and mentoring</h2>
                 <p className="nv-prose mt-3">
                   {courses.length > 0
                     ? `Explore structured learning programs and mentorship guided by ${settings.founder_name}.`

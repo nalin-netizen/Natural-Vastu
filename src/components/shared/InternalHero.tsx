@@ -21,7 +21,7 @@ export function InternalHero({
   asideSlot,
 }: InternalHeroProps) {
   return (
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] pt-10 pb-12 lg:pt-14 lg:pb-16">
+    <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] pt-10 pb-12 lg:pt-14 lg:pb-16">
       <div className="nv-container">
         <Breadcrumbs items={breadcrumbs} />
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
@@ -29,7 +29,7 @@ export function InternalHero({
             {eyebrow && (
               <p className="nv-eyebrow mb-3 text-[#125D60]">{eyebrow}</p>
             )}
-            <h1 className="nv-h1 text-[#1D211F]">{title}</h1>
+            <h1 className="nv-h1 text-[#202422]">{title}</h1>
             <p className="nv-prose mt-4">{description}</p>
           </div>
 

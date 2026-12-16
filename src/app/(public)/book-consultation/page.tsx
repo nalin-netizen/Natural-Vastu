@@ -25,9 +25,9 @@ export default function BookConsultationPage() {
         description="Share your property details and requirements below. Our consultancy team reviews every enquiry and coordinates scheduling directly."
         breadcrumbs={[{ label: "Book Consultation" }]}
         asideSlot={
-          <div className="rounded-[2px] border border-[#D9DEDA] bg-white p-6">
+          <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-6">
             <p className="nv-eyebrow text-[#125D60]">Consultancy desk</p>
-            <p className="mt-2 text-[15px] font-medium text-[#1D211F]">
+            <p className="mt-2 text-[15px] font-medium text-[#202422]">
               {settings.founder_name} · {settings.city}, {settings.state}
             </p>
             <p className="mt-1.5 text-[14px] text-[#626A65]">
@@ -49,29 +49,29 @@ export default function BookConsultationPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-7">
+              <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-7">
                 <p className="nv-eyebrow text-[#125D60]">What happens next</p>
                 <ol className="mt-4 space-y-4 text-[14.5px] leading-relaxed text-[#626A65]">
                   <li>
-                    <strong className="text-[#1D211F]">1. Enquiry logged:</strong> You
+                    <strong className="text-[#202422]">1. Enquiry logged:</strong> You
                     receive a unique reference number immediately upon submission.
                   </li>
                   <li>
-                    <strong className="text-[#1D211F]">2. Review &amp; contact:</strong>{" "}
+                    <strong className="text-[#202422]">2. Review &amp; contact:</strong>{" "}
                     Our team reviews your property details and contacts you by phone or
                     email.
                   </li>
                   <li>
-                    <strong className="text-[#1D211F]">3. Confirmed scheduling:</strong>{" "}
+                    <strong className="text-[#202422]">3. Confirmed scheduling:</strong>{" "}
                     Consultation date and mode are finalized only after mutual
                     coordination.
                   </li>
                 </ol>
               </div>
 
-              <div className="rounded-[2px] border border-[#D9DEDA] bg-white p-7">
+              <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-7">
                 <p className="nv-eyebrow text-[#125D60]">Direct contact</p>
-                <ul className="mt-4 space-y-3.5 text-[14.5px] text-[#1D211F]">
+                <ul className="mt-4 space-y-3.5 text-[14.5px] text-[#202422]">
                   <li className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#125D60]" />
                     <span>

@@ -37,7 +37,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {item.label}
               </Link>
             ) : (
-              <span className="font-medium text-[#1D211F]" aria-current="page">
+              <span className="font-medium text-[#202422]" aria-current="page">
                 {item.label}
               </span>
             )}

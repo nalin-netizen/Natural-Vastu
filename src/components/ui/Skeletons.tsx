@@ -1,6 +1,6 @@
 export function PageHeroSkeleton() {
   return (
-    <div className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-12 lg:py-16">
+    <div className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-12 lg:py-16">
       <div className="nv-container">
         <div className="mb-6 h-4 w-36 bg-[#D9DEDA]/70" />
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">

@@ -32,7 +32,7 @@ export function FounderVisual({
 }: FounderVisualProps) {
   if (photoApproved && photoUrl) {
     return (
-      <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4]">
         <Image
           src={photoUrl}
           alt={`${founderName} — ${profession}`}
@@ -49,18 +49,18 @@ export function FounderVisual({
       className={
         compact
           ? "border-t border-b border-[#D9DEDA] py-6 sm:py-7"
-          : "bg-[#F7F6F2] p-8 sm:p-10"
+          : "border border-[#D9DEDA] bg-[#F8F7F4] p-7 sm:p-9"
       }
     >
-      <div className="flex items-end justify-between gap-4 border-b border-[#D9DEDA] pb-6">
+      <div className="flex items-end justify-between gap-4 border-b border-[#D9DEDA] pb-5">
         <div>
           <p className="nv-eyebrow">Principal Consultant</p>
-          <p className="font-editorial mt-2 text-[42px] leading-none font-normal text-[#1D211F] sm:text-[48px]">
+          <p className="mt-2 text-[28px] leading-tight font-medium text-[#202422] sm:text-[32px]">
             {founderName}
           </p>
         </div>
         <div className="text-right">
-          <p className="font-editorial text-[34px] leading-none text-[#125D60]">
+          <p className="text-[24px] leading-none font-semibold text-[#125D60] tabular-nums">
             {journeyStartYear}
           </p>
           <p className="mt-1 text-[11.5px] tracking-wider text-[#626A65] uppercase">
@@ -71,12 +71,12 @@ export function FounderVisual({
 
       <dl className="grid grid-cols-2 gap-6 border-b border-[#D9DEDA] py-5 text-[14px]">
         <div>
-          <dt className="text-[12px] text-[#626A65]">Academic Background</dt>
-          <dd className="mt-1 font-medium text-[#1D211F]">{qualification}</dd>
+          <dt className="text-[12px] text-[#626A65]">Qualification</dt>
+          <dd className="mt-1 font-medium text-[#202422]">{qualification}</dd>
         </div>
         <div>
-          <dt className="text-[12px] text-[#626A65]">Research &amp; Practice</dt>
-          <dd className="mt-1 font-medium text-[#1D211F]">
+          <dt className="text-[12px] text-[#626A65]">Experience</dt>
+          <dd className="mt-1 font-medium text-[#202422]">
             {experienceYearsLabel} years
           </dd>
         </div>
@@ -86,7 +86,7 @@ export function FounderVisual({
         <p className="text-[11.5px] font-medium tracking-wider text-[#626A65] uppercase">
           Core Disciplines
         </p>
-        <p className="mt-2.5 text-[14px] leading-relaxed text-[#1D211F]">
+        <p className="mt-2.5 text-[14px] leading-relaxed text-[#202422]">
           {disciplines.join("  ·  ")}
         </p>
       </div>

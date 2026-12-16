@@ -46,10 +46,10 @@ export function ProductsCatalogueClient({
           <button
             type="button"
             onClick={() => setActiveCategory("")}
-            className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+            className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
               !activeCategory
                 ? "border-[#125D60] bg-[#125D60] text-white"
-                : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
+                : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
             }`}
           >
             All categories
@@ -59,10 +59,10 @@ export function ProductsCatalogueClient({
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.slug)}
-              className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+              className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                 activeCategory === cat.slug
                   ? "border-[#125D60] bg-[#125D60] text-white"
-                  : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
+                  : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
               }`}
             >
               {cat.name}
@@ -81,14 +81,14 @@ export function ProductsCatalogueClient({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
             aria-label="Search Vastu products"
-            className="w-64 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] py-2 pr-3 pl-9 text-[14px] text-[#1D211F] focus:border-[#125D60] focus:bg-white focus:outline-none"
+            className="w-64 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] py-2 pr-3 pl-9 text-[14px] text-[#202422] focus:border-[#125D60] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8">
-          <p className="text-[17px] font-medium text-[#1D211F]">
+        <div className="mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+          <p className="text-[17px] font-medium text-[#202422]">
             No published products matched this filter.
           </p>
           <p className="mt-2 text-[14.5px] text-[#626A65]">
@@ -102,7 +102,7 @@ export function ProductsCatalogueClient({
                 setActiveCategory("");
                 setSearchQuery("");
               }}
-              className="rounded-[4px] border border-[#1D211F] bg-white px-4 py-2 text-[13.5px] font-medium text-[#1D211F]"
+              className="rounded-[4px] border border-[#202422] bg-white px-4 py-2 text-[13.5px] font-medium text-[#202422]"
             >
               View all products
             </button>
@@ -138,7 +138,7 @@ export function ProductsCatalogueClient({
                     {product.category_name}
                   </p>
                 )}
-                <h2 className="nv-h4 mt-1.5 text-[#1D211F]">
+                <h2 className="nv-h4 mt-1.5 text-[#202422]">
                   <Link href={`/products/${product.slug}`} className="hover:text-[#125D60]">
                     {product.name}
                   </Link>
@@ -147,7 +147,7 @@ export function ProductsCatalogueClient({
                   {product.short_description}
                 </p>
                 {product.show_price && product.optional_price !== null && (
-                  <p className="mt-3 text-[15px] font-medium text-[#1D211F]">
+                  <p className="mt-3 text-[15px] font-medium text-[#202422]">
                     INR {product.optional_price.toLocaleString("en-IN")}
                   </p>
                 )}

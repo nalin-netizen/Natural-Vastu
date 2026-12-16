@@ -78,9 +78,9 @@ export function ContactEnquiryForm() {
 
   if (referenceCode) {
     return (
-      <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-8">
+      <div className="rounded-[4px] border border-[#125D60] bg-[#F8F7F4] p-8">
         <CheckCircle2 className="h-7 w-7 text-[#125D60]" aria-hidden="true" />
-        <h3 className="nv-h3 mt-3 text-[#1D211F]">Enquiry Summary Ready</h3>
+        <h3 className="nv-h3 mt-3 text-[#202422]">Enquiry Summary Ready</h3>
         <p className="mt-2 text-[15.5px] text-[#626A65]">
           Reference:{" "}
           <strong className="text-[#125D60]">{referenceCode}</strong>. Send this message
@@ -90,7 +90,7 @@ export function ContactEnquiryForm() {
           {mailtoHref && (
             <a
               href={mailtoHref}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-4 py-2 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-[#125D60] px-4 py-2 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Send via Email App
@@ -98,7 +98,7 @@ export function ContactEnquiryForm() {
           )}
           <a
             href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
-            className="inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-4 py-2 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-[4px] border border-[#202422] px-4 py-2 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {WEBSITE_SETTINGS.phone_primary}
@@ -112,62 +112,62 @@ export function ContactEnquiryForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-[2px] border border-[#D9DEDA] bg-white p-6 sm:p-8"
+      className="space-y-5 rounded-[4px] border border-[#D9DEDA] bg-white p-6 sm:p-8"
     >
       <input type="text" tabIndex={-1} className="hidden" {...register("website_hp")} />
 
-      <h2 className="nv-h3 text-[#1D211F]">Send Us a Message</h2>
+      <h2 className="nv-h3 text-[#202422]">Send Us a Message</h2>
 
       {serverError && (
-        <div role="alert" className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800">
+        <div role="alert" className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800">
           {serverError}
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="cf_name" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="cf_name" className="block text-[14px] font-semibold text-[#202422]">
             Full Name *
           </label>
           <input
             id="cf_name"
             type="text"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
             {...register("full_name")}
           />
           {errors.full_name && <p className="mt-1 text-[13px] text-red-700">{errors.full_name.message}</p>}
         </div>
         <div>
-          <label htmlFor="cf_phone" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="cf_phone" className="block text-[14px] font-semibold text-[#202422]">
             Mobile Number *
           </label>
           <input
             id="cf_phone"
             type="tel"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
             {...register("mobile_number")}
           />
           {errors.mobile_number && <p className="mt-1 text-[13px] text-red-700">{errors.mobile_number.message}</p>}
         </div>
         <div>
-          <label htmlFor="cf_email" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="cf_email" className="block text-[14px] font-semibold text-[#202422]">
             Email (Optional)
           </label>
           <input
             id="cf_email"
             type="email"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
             {...register("email")}
           />
         </div>
         <div>
-          <label htmlFor="cf_city" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="cf_city" className="block text-[14px] font-semibold text-[#202422]">
             City *
           </label>
           <input
             id="cf_city"
             type="text"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
             {...register("city")}
           />
           {errors.city && <p className="mt-1 text-[13px] text-red-700">{errors.city.message}</p>}
@@ -175,25 +175,25 @@ export function ContactEnquiryForm() {
       </div>
 
       <div>
-        <label htmlFor="cf_subject" className="block text-[14px] font-semibold text-[#1D211F]">
+        <label htmlFor="cf_subject" className="block text-[14px] font-semibold text-[#202422]">
           Subject
         </label>
         <input
           id="cf_subject"
           type="text"
-          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+          className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
           {...register("subject")}
         />
       </div>
 
       <div>
-        <label htmlFor="cf_message" className="block text-[14px] font-semibold text-[#1D211F]">
+        <label htmlFor="cf_message" className="block text-[14px] font-semibold text-[#202422]">
           Message *
         </label>
         <textarea
           id="cf_message"
           rows={4}
-          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
+          className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] px-4 py-3 text-[15px]"
           {...register("message")}
         />
         {errors.message && <p className="mt-1 text-[13px] text-red-700">{errors.message.message}</p>}
@@ -216,7 +216,7 @@ export function ContactEnquiryForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-[4px] bg-[#125D60] px-7 py-3 text-[14.5px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
       >
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
         <span>{isSubmitting ? "Sending..." : "Send Message"}</span>

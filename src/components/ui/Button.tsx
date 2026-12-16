@@ -11,9 +11,9 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     "bg-[#125D60] text-white border border-transparent hover:bg-[#173C3B] active:bg-[#173C3B]",
   secondary:
-    "bg-transparent text-[#1D211F] border border-[#1D211F] hover:border-[#125D60] hover:text-[#125D60]",
+    "bg-transparent text-[#202422] border border-[#202422] hover:border-[#125D60] hover:text-[#125D60]",
   ghost:
-    "bg-transparent text-[#125D60] border border-transparent hover:bg-[#F7F6F2] hover:text-[#173C3B]",
+    "bg-transparent text-[#125D60] border border-transparent hover:bg-[#F8F7F4] hover:text-[#173C3B]",
   danger:
     "bg-[#991B1B] text-white border border-transparent hover:bg-[#7F1D1D]",
 };
@@ -25,7 +25,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseStyles =
-  "group inline-flex items-center justify-center gap-2 rounded-[2px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
+  "group inline-flex items-center justify-center gap-2 rounded-[4px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
 
 function ArrowIcon({ arrow }: { arrow: ButtonArrow }) {
   if (arrow === "up-right") {

@@ -59,10 +59,10 @@ export default function ServicesIndexPage() {
                     reverseDesktop ? "lg:order-1 lg:col-span-7" : "lg:col-span-7"
                   }
                 >
-                  <span className="font-editorial text-[24px] text-[#125D60] tabular-nums">
+                  <span className="font-semibold text-[24px] text-[#125D60] tabular-nums">
                     0{idx + 1}
                   </span>
-                  <h2 className="nv-h2 mt-1 text-[#1D211F]">{svc.title}</h2>
+                  <h2 className="nv-h2 mt-1 text-[#202422]">{svc.title}</h2>
                   <p className="nv-prose mt-4">{svc.overview}</p>
 
                   {svc.subcategories && svc.subcategories.length > 0 && (
@@ -74,7 +74,7 @@ export default function ServicesIndexPage() {
                         {svc.subcategories.map((sub) => (
                           <li
                             key={sub.id}
-                            className="flex items-center gap-2.5 text-[14.5px] text-[#1D211F]"
+                            className="flex items-center gap-2.5 text-[14.5px] text-[#202422]"
                           >
                             <span className="h-1 w-1 shrink-0 bg-[#125D60]" />
                             <span>{sub.title}</span>
@@ -103,21 +103,21 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
+      <section className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16 lg:py-22">
         <div className="nv-container">
-          <h2 className="nv-h2 text-[#1D211F]">Consultancy by property type</h2>
+          <h2 className="nv-h2 text-[#202422]">Consultancy by property type</h2>
           <div className="mt-8 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] bg-white sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {segments.map((seg, idx) => (
               <Link
                 key={seg.id}
                 href={`/spaces/${seg.slug}`}
-                className="group flex flex-col justify-between p-6 transition-colors hover:bg-[#F7F6F2]/70"
+                className="group flex flex-col justify-between p-6 transition-colors hover:bg-[#F8F7F4]/70"
               >
                 <div>
-                  <span className="font-editorial text-[18px] text-[#125D60]">
+                  <span className="font-semibold text-[18px] text-[#125D60]">
                     0{idx + 1}
                   </span>
-                  <h3 className="nv-h4 mt-2 text-[#1D211F] group-hover:text-[#125D60]">
+                  <h3 className="nv-h4 mt-2 text-[#202422] group-hover:text-[#125D60]">
                     {seg.title}
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#626A65]">

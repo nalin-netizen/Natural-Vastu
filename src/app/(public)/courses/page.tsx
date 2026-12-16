@@ -30,8 +30,8 @@ export default function CoursesPage() {
       <section className="bg-white py-16 lg:py-22">
         <div className="nv-container">
           {courses.length === 0 ? (
-            <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8 lg:p-10">
-              <h2 className="nv-h3 text-[#1D211F]">
+            <div className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8 lg:p-10">
+              <h2 className="nv-h3 text-[#202422]">
                 Mentorship and learning enquiries
               </h2>
               <p className="nv-prose mt-3">
@@ -42,7 +42,7 @@ export default function CoursesPage() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center justify-center rounded-[2px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
+                className="mt-6 inline-flex items-center justify-center rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
               >
                 Enquire about learning
               </Link>
@@ -70,7 +70,7 @@ export default function CoursesPage() {
                           {course.mode_of_learning}
                         </p>
                       )}
-                      <h2 className="nv-h3 mt-2 text-[#1D211F]">{course.title}</h2>
+                      <h2 className="nv-h3 mt-2 text-[#202422]">{course.title}</h2>
                       <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
                         {course.short_description}
                       </p>
@@ -79,7 +79,7 @@ export default function CoursesPage() {
                         {course.duration && (
                           <div className="flex justify-between gap-4">
                             <dt className="text-[#626A65]">Duration</dt>
-                            <dd className="font-medium text-[#1D211F]">
+                            <dd className="font-medium text-[#202422]">
                               {course.duration}
                             </dd>
                           </div>
@@ -87,7 +87,7 @@ export default function CoursesPage() {
                         {course.show_schedule && course.approved_schedule && (
                           <div className="flex justify-between gap-4">
                             <dt className="text-[#626A65]">Schedule</dt>
-                            <dd className="font-medium text-[#1D211F]">
+                            <dd className="font-medium text-[#202422]">
                               {course.approved_schedule}
                             </dd>
                           </div>
@@ -104,7 +104,7 @@ export default function CoursesPage() {
                     </div>
                   </div>
 
-                  <div className="pt-2 md:border-t md:border-[#D9DEDA] md:bg-[#F7F6F2] md:px-7 md:py-4">
+                  <div className="pt-2 md:border-t md:border-[#D9DEDA] md:bg-[#F8F7F4] md:px-7 md:py-4">
                     <Link
                       href={`/courses/${course.slug}`}
                       className="nv-btn-primary"

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const steps = [
   {
     num: "01",
-    title: "Share your requirements",
+    title: "Initial discussion",
     detail:
       "Tell us your property type, city, and primary questions via our consultation form or direct desk.",
   },
@@ -44,7 +44,7 @@ export function ConsultationProcess() {
               {isOpen && (
                 <span
                   aria-hidden="true"
-                  className="hidden lg:block lg:absolute lg:top-0 lg:right-0 lg:left-0 lg:h-[2px] lg:bg-[#125D60]"
+                  className="hidden lg:absolute lg:top-0 lg:right-0 lg:left-0 lg:block lg:h-[2px] lg:bg-[#125D60]"
                 />
               )}
               <button
@@ -54,19 +54,19 @@ export function ConsultationProcess() {
                 onClick={() => setOpenStep(step.num)}
                 className={cn(
                   "flex w-full items-start justify-between gap-4 py-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] lg:px-5 lg:py-6",
-                  isOpen ? "text-[#1D211F]" : "text-[#626A65] hover:text-[#1D211F]"
+                  isOpen ? "text-[#202422]" : "text-[#626A65] hover:text-[#202422]"
                 )}
               >
                 <div>
                   <span
                     className={cn(
-                      "font-editorial text-[20px] tabular-nums",
+                      "text-[13px] font-semibold tabular-nums",
                       isOpen ? "text-[#125D60]" : "text-[#626A65]"
                     )}
                   >
                     {step.num}
                   </span>
-                  <h3 className="mt-2 text-[17px] font-medium text-[#1D211F]">
+                  <h3 className="mt-2 text-[17px] font-medium text-[#202422]">
                     {step.title}
                   </h3>
                 </div>
@@ -79,7 +79,6 @@ export function ConsultationProcess() {
                 />
               </button>
 
-              {/* Mobile inline detail */}
               {isOpen && (
                 <p className="pb-5 text-[14px] leading-relaxed text-[#626A65] lg:hidden">
                   {step.detail}
@@ -90,16 +89,15 @@ export function ConsultationProcess() {
         })}
       </div>
 
-      {/* Desktop clean ruled explanation bar */}
-      <div className="hidden items-baseline justify-between gap-8 border-b border-[#D9DEDA] bg-[#F7F6F2]/70 px-5 py-5 lg:flex">
+      <div className="hidden items-baseline justify-between gap-8 border-b border-[#D9DEDA] bg-[#F8F7F4] px-5 py-5 lg:flex">
         {steps
           .filter((s) => s.num === openStep)
           .map((active) => (
             <div key={active.num} className="nv-fade-swap flex items-baseline gap-6">
-              <span className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
+              <span className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
                 Stage {active.num}
               </span>
-              <p className="text-[15px] leading-relaxed text-[#1D211F]">
+              <p className="text-[15px] leading-relaxed text-[#202422]">
                 {active.detail}
               </p>
             </div>

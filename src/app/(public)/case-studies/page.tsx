@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
           {caseStudies.length === 0 ? (
             <div className="space-y-8">
               <div className="max-w-2xl">
-                <h2 className="nv-h2 text-[#1D211F]">
+                <h2 className="nv-h2 text-[#202422]">
                   Consultancy scope across property types
                 </h2>
                 <p className="nv-prose mt-3">
@@ -45,9 +45,9 @@ export default function CaseStudiesPage() {
                   <Link
                     key={seg.id}
                     href={`/spaces/${seg.slug}`}
-                    className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-7 transition-colors hover:border-[#125D60]"
+                    className="rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-7 transition-colors hover:border-[#125D60]"
                   >
-                    <h3 className="nv-h4 text-[#1D211F]">{seg.title}</h3>
+                    <h3 className="nv-h4 text-[#202422]">{seg.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-[#626A65]">
                       {seg.consultation_scope}
                     </p>
@@ -61,12 +61,12 @@ export default function CaseStudiesPage() {
                 <Link
                   key={cs.id}
                   href={`/case-studies/${cs.slug}`}
-                  className="group rounded-[2px] border border-[#D9DEDA] bg-white p-6 transition-colors hover:border-[#125D60]"
+                  className="group rounded-[4px] border border-[#D9DEDA] bg-white p-6 transition-colors hover:border-[#125D60]"
                 >
                   <p className="text-[12.5px] font-medium text-[#125D60]">
                     {cs.property_segment}
                   </p>
-                  <h2 className="nv-h4 mt-1.5 text-[#1D211F] group-hover:text-[#125D60]">
+                  <h2 className="nv-h4 mt-1.5 text-[#202422] group-hover:text-[#125D60]">
                     {cs.title}
                   </h2>
                   {cs.location && (

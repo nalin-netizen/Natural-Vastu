@@ -88,9 +88,9 @@ export function ProductEnquiryForm({
 
   if (referenceCode) {
     return (
-      <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-6">
+      <div className="rounded-[4px] border border-[#125D60] bg-[#F8F7F4] p-6">
         <CheckCircle2 className="h-6 w-6 text-[#125D60]" aria-hidden="true" />
-        <h3 className="mt-3 text-[19px] font-semibold text-[#1D211F]">
+        <h3 className="mt-3 text-[19px] font-semibold text-[#202422]">
           Product Enquiry Ready
         </h3>
         <p className="mt-2 text-[14.5px] text-[#626A65]">
@@ -101,7 +101,7 @@ export function ProductEnquiryForm({
           {mailtoHref && (
             <a
               href={mailtoHref}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#125D60] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[#173C3B]"
+              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#125D60] px-3.5 py-2 text-[13px] font-medium text-white hover:bg-[#173C3B]"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               Email Enquiry
@@ -109,7 +109,7 @@ export function ProductEnquiryForm({
           )}
           <a
             href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#1D211F] px-3.5 py-2 text-[13px] font-medium text-[#1D211F]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#202422] px-3.5 py-2 text-[13px] font-medium text-[#202422]"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             Call Desk
@@ -123,31 +123,31 @@ export function ProductEnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-4 rounded-[2px] border border-[#D9DEDA] bg-[#F6F5F1] p-6"
+      className="space-y-4 rounded-[4px] border border-[#D9DEDA] bg-[#F6F5F1] p-6"
     >
       <input type="hidden" {...register("product_id")} />
       <input type="hidden" {...register("product_name")} />
       <input type="text" tabIndex={-1} className="hidden" {...register("website_hp")} />
 
-      <h3 className="nv-h4 text-[#1D211F]">Enquire About This Product</h3>
+      <h3 className="nv-h4 text-[#202422]">Enquire About This Product</h3>
       <p className="text-[14px] text-[#626A65]">
         Products are recommended on an enquiry-first basis suited to your space.
       </p>
 
       {serverError && (
-        <div role="alert" className="rounded-[2px] border border-red-300 bg-red-50 px-3 py-2 text-[13.5px] text-red-800">
+        <div role="alert" className="rounded-[4px] border border-red-300 bg-red-50 px-3 py-2 text-[13.5px] text-red-800">
           {serverError}
         </div>
       )}
 
       <div>
-        <label htmlFor="pe_name" className="block text-[13.5px] font-semibold text-[#1D211F]">
+        <label htmlFor="pe_name" className="block text-[13.5px] font-semibold text-[#202422]">
           Full Name *
         </label>
         <input
           id="pe_name"
           type="text"
-          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("full_name")}
         />
         {errors.full_name && <p className="mt-1 text-[12.5px] text-red-700">{errors.full_name.message}</p>}
@@ -155,25 +155,25 @@ export function ProductEnquiryForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="pe_phone" className="block text-[13.5px] font-semibold text-[#1D211F]">
+          <label htmlFor="pe_phone" className="block text-[13.5px] font-semibold text-[#202422]">
             Mobile Number *
           </label>
           <input
             id="pe_phone"
             type="tel"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("mobile_number")}
           />
           {errors.mobile_number && <p className="mt-1 text-[12.5px] text-red-700">{errors.mobile_number.message}</p>}
         </div>
         <div>
-          <label htmlFor="pe_city" className="block text-[13.5px] font-semibold text-[#1D211F]">
+          <label htmlFor="pe_city" className="block text-[13.5px] font-semibold text-[#202422]">
             City *
           </label>
           <input
             id="pe_city"
             type="text"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("city")}
           />
           {errors.city && <p className="mt-1 text-[12.5px] text-red-700">{errors.city.message}</p>}
@@ -182,18 +182,18 @@ export function ProductEnquiryForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="pe_email" className="block text-[13.5px] font-semibold text-[#1D211F]">
+          <label htmlFor="pe_email" className="block text-[13.5px] font-semibold text-[#202422]">
             Email (Optional)
           </label>
           <input
             id="pe_email"
             type="email"
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("email")}
           />
         </div>
         <div>
-          <label htmlFor="pe_qty" className="block text-[13.5px] font-semibold text-[#1D211F]">
+          <label htmlFor="pe_qty" className="block text-[13.5px] font-semibold text-[#202422]">
             Quantity
           </label>
           <input
@@ -201,20 +201,20 @@ export function ProductEnquiryForm({
             type="number"
             min={1}
             max={100}
-            className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+            className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
             {...register("quantity")}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="pe_msg" className="block text-[13.5px] font-semibold text-[#1D211F]">
+        <label htmlFor="pe_msg" className="block text-[13.5px] font-semibold text-[#202422]">
           Notes / Property Context (Optional)
         </label>
         <textarea
           id="pe_msg"
           rows={3}
-          className="mt-1.5 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
+          className="mt-1.5 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-3.5 py-2.5 text-[14.5px]"
           {...register("message")}
         />
       </div>
@@ -236,7 +236,7 @@ export function ProductEnquiryForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B] disabled:opacity-60"
       >
         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
         <span>{isSubmitting ? "Sending..." : "Send Product Enquiry"}</span>

@@ -170,12 +170,12 @@ export function ConsultationBookingForm({
 
   if (referenceCode) {
     return (
-      <div className="rounded-[2px] border border-[#125D60] bg-[#F7F6F2] p-8 lg:p-10">
+      <div className="rounded-[4px] border border-[#125D60] bg-[#F8F7F4] p-8 lg:p-10">
         <div className="flex items-start gap-4">
           <CheckCircle2 className="mt-1 h-7 w-7 shrink-0 text-[#125D60]" aria-hidden="true" />
           <div>
             <p className="nv-eyebrow text-[#125D60]">Enquiry Prepared</p>
-            <h2 className="nv-h3 mt-2 text-[#1D211F]">
+            <h2 className="nv-h3 mt-2 text-[#202422]">
               Thank you for contacting Natural Vastu.
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-[#626A65]">
@@ -183,7 +183,7 @@ export function ConsultationBookingForm({
               To send your details or floor plans immediately to our consultancy desk, click
               &ldquo;Send via Email App&rdquo; or call us directly.
             </p>
-            <div className="mt-6 inline-block rounded-[2px] border border-[#D9DEDA] bg-white px-5 py-3">
+            <div className="mt-6 inline-block rounded-[4px] border border-[#D9DEDA] bg-white px-5 py-3">
               <p className="text-[12px] font-semibold tracking-wider text-[#626A65] uppercase">
                 Enquiry Reference Number
               </p>
@@ -195,7 +195,7 @@ export function ConsultationBookingForm({
               {mailtoHref && (
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#125D60] px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#125D60] px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#173C3B]"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Send via Email App
@@ -203,7 +203,7 @@ export function ConsultationBookingForm({
               )}
               <a
                 href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#1D211F] px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-[#202422] px-5 py-2.5 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {WEBSITE_SETTINGS.phone_primary}
@@ -214,7 +214,7 @@ export function ConsultationBookingForm({
                   setReferenceCode(null);
                   setMailtoHref(null);
                 }}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#D9DEDA] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#1D211F] hover:border-[#125D60]"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-[#D9DEDA] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#202422] hover:border-[#125D60]"
               >
                 Submit Another Enquiry
               </button>
@@ -229,7 +229,7 @@ export function ConsultationBookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-6 rounded-[2px] border border-[#D9DEDA] bg-white p-6 sm:p-8 lg:p-10"
+      className="space-y-6 rounded-[4px] border border-[#D9DEDA] bg-white p-6 sm:p-8 lg:p-10"
     >
       {/* Honeypot */}
       <input
@@ -244,7 +244,7 @@ export function ConsultationBookingForm({
       {serverError && (
         <div
           role="alert"
-          className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
+          className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
         >
           {serverError}
         </div>
@@ -253,14 +253,14 @@ export function ConsultationBookingForm({
       {fileError && (
         <div
           role="alert"
-          className="rounded-[2px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
+          className="rounded-[4px] border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800"
         >
           {fileError}
         </div>
       )}
 
       <div className="space-y-2 border-b border-[#D9DEDA] pb-5">
-        <span className="block text-[14px] font-semibold text-[#1D211F]">
+        <span className="block text-[14px] font-semibold text-[#202422]">
           Property Type <span className="text-[#125D60]">*</span>
         </span>
         <div
@@ -284,7 +284,7 @@ export function ConsultationBookingForm({
                     "min-h-[42px] rounded-[4px] border px-4 py-2 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
                     active
                       ? "border-[#125D60] bg-[#125D60] text-white"
-                      : "border-[#D9DEDA] bg-[#F7F6F2] text-[#1D211F] hover:border-[#125D60]"
+                      : "border-[#D9DEDA] bg-[#F8F7F4] text-[#202422] hover:border-[#125D60]"
                   )}
                 >
                   {typeOption}
@@ -313,14 +313,14 @@ export function ConsultationBookingForm({
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="full_name" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="full_name" className="block text-[14px] font-semibold text-[#202422]">
             Full Name <span className="text-[#125D60]">*</span>
           </label>
           <input
             id="full_name"
             type="text"
             autoComplete="name"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             placeholder="Your full name"
             {...register("full_name")}
           />
@@ -330,14 +330,14 @@ export function ConsultationBookingForm({
         </div>
 
         <div>
-          <label htmlFor="mobile_number" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="mobile_number" className="block text-[14px] font-semibold text-[#202422]">
             Mobile Number <span className="text-[#125D60]">*</span>
           </label>
           <input
             id="mobile_number"
             type="tel"
             autoComplete="tel"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             placeholder="+91 98XXXXXXXX"
             {...register("mobile_number")}
           />
@@ -347,14 +347,14 @@ export function ConsultationBookingForm({
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="email" className="block text-[14px] font-semibold text-[#202422]">
             Email Address <span className="text-[12.5px] font-normal text-[#626A65]">(Optional)</span>
           </label>
           <input
             id="email"
             type="email"
             autoComplete="email"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             placeholder="you@example.com"
             {...register("email")}
           />
@@ -364,13 +364,13 @@ export function ConsultationBookingForm({
         </div>
 
         <div>
-          <label htmlFor="city" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="city" className="block text-[14px] font-semibold text-[#202422]">
             City <span className="text-[#125D60]">*</span>
           </label>
           <input
             id="city"
             type="text"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             placeholder="e.g. Kanpur, Lucknow, Delhi"
             {...register("city")}
           />
@@ -380,12 +380,12 @@ export function ConsultationBookingForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="required_service" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="required_service" className="block text-[14px] font-semibold text-[#202422]">
             Required Service <span className="text-[#125D60]">*</span>
           </label>
           <select
             id="required_service"
-            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             {...register("required_service")}
           >
             {services.map((s) => (
@@ -401,26 +401,26 @@ export function ConsultationBookingForm({
         </div>
 
         <div>
-          <label htmlFor="preferred_date" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="preferred_date" className="block text-[14px] font-semibold text-[#202422]">
             Preferred Consultation Date{" "}
             <span className="text-[12.5px] font-normal text-[#626A65]">(Optional)</span>
           </label>
           <input
             id="preferred_date"
             type="date"
-            className="mt-2 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             {...register("preferred_date")}
           />
         </div>
 
         <div>
-          <label htmlFor="preferred_mode" className="block text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="preferred_mode" className="block text-[14px] font-semibold text-[#202422]">
             Preferred Mode{" "}
             <span className="text-[12.5px] font-normal text-[#626A65]">(Optional)</span>
           </label>
           <select
             id="preferred_mode"
-            className="mt-2 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+            className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
             {...register("preferred_mode")}
           >
             <option value="">No preference</option>
@@ -432,13 +432,13 @@ export function ConsultationBookingForm({
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-[14px] font-semibold text-[#1D211F]">
+        <label htmlFor="description" className="block text-[14px] font-semibold text-[#202422]">
           Description of Requirement <span className="text-[#125D60]">*</span>
         </label>
         <textarea
           id="description"
           rows={4}
-          className="mt-2 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#1D211F] focus:border-[#125D60] focus:outline-none"
+          className="mt-2 w-full rounded-[4px] border border-[#D9DEDA] bg-white px-4 py-3 text-[15px] text-[#202422] focus:border-[#125D60] focus:outline-none"
           placeholder="Briefly share your property status (under construction / ready / rented), approximate area, and what guidance you are looking for."
           {...register("description")}
         />
@@ -450,7 +450,7 @@ export function ConsultationBookingForm({
       {/* Optional Private Attachments */}
       <div className="grid grid-cols-1 gap-6 border-t border-[#D9DEDA] pt-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="floor_plan" className="flex items-center gap-2 text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="floor_plan" className="flex items-center gap-2 text-[14px] font-semibold text-[#202422]">
             <FileUp className="h-4 w-4 text-[#125D60]" aria-hidden="true" />
             <span>Property Floor Plan (Optional)</span>
           </label>
@@ -462,12 +462,12 @@ export function ConsultationBookingForm({
             type="file"
             accept=".pdf,.jpg,.jpeg,.png,.webp"
             onChange={handleFloorPlanChange}
-            className="mt-2 block w-full text-[13.5px] text-[#626A65] file:mr-4 file:rounded-[2px] file:border file:border-[#D9DEDA] file:bg-[#F7F6F2] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#1D211F] hover:file:border-[#125D60]"
+            className="mt-2 block w-full text-[13.5px] text-[#626A65] file:mr-4 file:rounded-[4px] file:border file:border-[#D9DEDA] file:bg-[#F8F7F4] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#202422] hover:file:border-[#125D60]"
           />
         </div>
 
         <div>
-          <label htmlFor="property_photos" className="flex items-center gap-2 text-[14px] font-semibold text-[#1D211F]">
+          <label htmlFor="property_photos" className="flex items-center gap-2 text-[14px] font-semibold text-[#202422]">
             <FileUp className="h-4 w-4 text-[#125D60]" aria-hidden="true" />
             <span>Property Photographs (Optional)</span>
           </label>
@@ -480,7 +480,7 @@ export function ConsultationBookingForm({
             multiple
             accept=".jpg,.jpeg,.png,.webp"
             onChange={handlePhotosChange}
-            className="mt-2 block w-full text-[13.5px] text-[#626A65] file:mr-4 file:rounded-[2px] file:border file:border-[#D9DEDA] file:bg-[#F7F6F2] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#1D211F] hover:file:border-[#125D60]"
+            className="mt-2 block w-full text-[13.5px] text-[#626A65] file:mr-4 file:rounded-[4px] file:border file:border-[#D9DEDA] file:bg-[#F8F7F4] file:px-4 file:py-2 file:text-[13px] file:font-semibold file:text-[#202422] hover:file:border-[#125D60]"
           />
         </div>
       </div>

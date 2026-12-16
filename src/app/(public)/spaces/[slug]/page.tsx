@@ -72,25 +72,25 @@ export default async function PropertySegmentPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-8">
               <div>
-                <h2 className="nv-h3 text-[#1D211F]">
+                <h2 className="nv-h3 text-[#202422]">
                   Key considerations for {segment.title}
                 </h2>
                 <p className="nv-prose mt-3">{segment.requirements_overview}</p>
               </div>
 
               <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h3 text-[#1D211F]">Consultation scope</h2>
+                <h2 className="nv-h3 text-[#202422]">Consultation scope</h2>
                 <p className="nv-prose mt-3">{segment.consultation_scope}</p>
               </div>
 
               <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h4 text-[#1D211F]">Applicable services</h2>
+                <h2 className="nv-h4 text-[#202422]">Applicable services</h2>
                 <div className="mt-4 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
                   {services.map((svc) => (
                     <Link
                       key={svc.id}
                       href={`/services/${svc.slug}`}
-                      className="group flex items-center justify-between py-3.5 text-[15px] font-medium text-[#1D211F] transition-colors hover:text-[#125D60]"
+                      className="group flex items-center justify-between py-3.5 text-[15px] font-medium text-[#202422] transition-colors hover:text-[#125D60]"
                     >
                       <span>{svc.title}</span>
                       <ArrowRight
@@ -104,8 +104,8 @@ export default async function PropertySegmentPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="border-t border-b border-[#D9DEDA] bg-[#F7F6F2] p-7 lg:border">
-                <h3 className="nv-h4 text-[#1D211F]">
+              <div className="border-t border-b border-[#D9DEDA] bg-[#F8F7F4] p-7 lg:border">
+                <h3 className="nv-h4 text-[#202422]">
                   Request a {segment.short_title} consultation
                 </h3>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-[#626A65]">
@@ -124,15 +124,15 @@ export default async function PropertySegmentPage({
 
           {others.length > 0 && (
             <div className="mt-14 border-t border-[#D9DEDA] pt-10">
-              <h2 className="nv-h3 text-[#1D211F]">Other property segments</h2>
+              <h2 className="nv-h3 text-[#202422]">Other property segments</h2>
               <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
                 {others.map((o) => (
                   <Link
                     key={o.id}
                     href={`/spaces/${o.slug}`}
-                    className="group p-5 transition-colors hover:bg-[#F7F6F2]/70"
+                    className="group p-5 transition-colors hover:bg-[#F8F7F4]/70"
                   >
-                    <h3 className="nv-h4 text-[#1D211F] group-hover:text-[#125D60]">
+                    <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">
                       {o.title}
                     </h3>
                     <p className="mt-2 text-[14.5px] text-[#626A65]">{o.summary}</p>

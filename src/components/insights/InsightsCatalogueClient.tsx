@@ -60,10 +60,10 @@ export function InsightsCatalogueClient({
           <button
             type="button"
             onClick={() => handleCategoryClick("")}
-            className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium ${
+            className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
               !activeCategory
                 ? "border-[#125D60] bg-[#125D60] text-white"
-                : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
+                : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
             }`}
           >
             All topics
@@ -73,10 +73,10 @@ export function InsightsCatalogueClient({
               type="button"
               key={cat.id}
               onClick={() => handleCategoryClick(cat.slug)}
-              className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium ${
+              className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium ${
                 activeCategory === cat.slug
                   ? "border-[#125D60] bg-[#125D60] text-white"
-                  : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
+                  : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
               }`}
             >
               {cat.name}
@@ -94,12 +94,12 @@ export function InsightsCatalogueClient({
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search articles..."
               aria-label="Search insights"
-              className="w-60 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] py-2 pr-3 pl-9 text-[14px] focus:border-[#125D60] focus:bg-white focus:outline-none"
+              className="w-60 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] py-2 pr-3 pl-9 text-[14px] focus:border-[#125D60] focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded-[2px] border border-[#1D211F] px-4 py-2 text-[13.5px] font-medium text-[#1D211F] hover:bg-[#1D211F] hover:text-white"
+            className="rounded-[4px] border border-[#202422] px-4 py-2 text-[13.5px] font-medium text-[#202422] hover:bg-[#202422] hover:text-white"
           >
             Search
           </button>
@@ -107,8 +107,8 @@ export function InsightsCatalogueClient({
       </div>
 
       {filteredArticles.length === 0 ? (
-        <div className="mt-10 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-8">
-          <p className="text-[17px] font-medium text-[#1D211F]">
+        <div className="mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+          <p className="text-[17px] font-medium text-[#202422]">
             No articles matched your query.
           </p>
           <button
@@ -127,7 +127,7 @@ export function InsightsCatalogueClient({
           {filteredArticles.map((article) => (
             <article key={article.id} className="group flex flex-col">
               <Link href={`/insights/${article.slug}`} className="block">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4]">
                   <Image
                     src={article.cover_image_url}
                     alt={article.title}
@@ -146,7 +146,7 @@ export function InsightsCatalogueClient({
                 <span>·</span>
                 <span>{article.reading_time_minutes} min read</span>
               </div>
-              <h2 className="nv-h4 mt-1.5 text-[#1D211F] group-hover:text-[#125D60]">
+              <h2 className="nv-h4 mt-1.5 text-[#202422] group-hover:text-[#125D60]">
                 <Link href={`/insights/${article.slug}`}>{article.title}</Link>
               </h2>
               <p className="mt-2 text-[14.5px] leading-relaxed text-[#626A65]">

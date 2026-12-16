@@ -22,7 +22,7 @@ export function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
               onClick={() => setOpenId(isOpen ? null : faq.id)}
               className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#125D60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]"
             >
-              <span className="text-[16px] font-medium text-[#1D211F] sm:text-[17px]">
+              <span className="text-[16px] font-medium text-[#202422] sm:text-[17px]">
                 {faq.question}
               </span>
               <span className="shrink-0 text-[#125D60]" aria-hidden="true">

@@ -21,7 +21,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Expertise", href: "/services", hasDropdown: true },
+    { label: "Services", href: "/services", hasDropdown: true },
     { label: "Products", href: "/products" },
     { label: "Learning", href: "/courses" },
     { label: "Insights", href: "/insights" },
@@ -76,7 +76,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                       "relative inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-200",
                       active
                         ? "text-[#125D60]"
-                        : "text-[#1D211F] hover:text-[#125D60]"
+                        : "text-[#202422] hover:text-[#125D60]"
                     )}
                   >
                     <span>{item.label}</span>
@@ -94,21 +94,21 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
                   {servicesOpen && (
                     <div className="absolute top-full left-0 z-50 w-76 pt-2">
-                      <div className="rounded-[2px] border border-[#D9DEDA] bg-white p-1.5">
+                      <div className="rounded-[4px] border border-[#D9DEDA] bg-white p-1.5">
                         <Link
                           href="/services"
                           onClick={() => setServicesOpen(false)}
-                          className="block border-b border-[#D9DEDA] px-3 py-2 text-[13px] font-medium text-[#125D60] hover:bg-[#F7F6F2]"
+                          className="block border-b border-[#D9DEDA] px-3 py-2 text-[13px] font-medium text-[#125D60] hover:bg-[#F8F7F4]"
                         >
                           All Vastu services
                         </Link>
-                        <ul className="divide-y divide-[#F7F6F2] py-1">
+                        <ul className="divide-y divide-[#F8F7F4] py-1">
                           {services.map((svc) => (
                             <li key={svc.id}>
                               <Link
                                 href={`/services/${svc.slug}`}
                                 onClick={() => setServicesOpen(false)}
-                                className="block px-3 py-2 text-[13.5px] text-[#1D211F] transition-colors hover:bg-[#F7F6F2] hover:text-[#125D60]"
+                                className="block px-3 py-2 text-[13.5px] text-[#202422] transition-colors hover:bg-[#F8F7F4] hover:text-[#125D60]"
                               >
                                 {svc.title}
                               </Link>
@@ -130,7 +130,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                   "relative py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-200",
                   active
                     ? "text-[#125D60]"
-                    : "text-[#1D211F] hover:text-[#125D60]"
+                    : "text-[#202422] hover:text-[#125D60]"
                 )}
               >
                 {item.label}
@@ -150,7 +150,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
               "hidden text-[14px] font-medium whitespace-nowrap transition-colors duration-200 lg:inline-flex",
               isActive("/contact")
                 ? "text-[#125D60]"
-                : "text-[#1D211F] hover:text-[#125D60]"
+                : "text-[#202422] hover:text-[#125D60]"
             )}
           >
             Contact
@@ -158,7 +158,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <Link
             href="/book-consultation"
-            className="group hidden h-[42px] items-center justify-center gap-1.5 rounded-[2px] bg-[#125D60] px-4.5 text-[13.5px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
+            className="group hidden h-[44px] items-center justify-center gap-1.5 rounded-[4px] bg-[#125D60] px-4.5 text-[14px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
           >
             <span>Book a consultation</span>
             <ArrowUpRight
@@ -169,7 +169,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#D9DEDA] text-[#1D211F] transition-colors hover:border-[#125D60] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#D9DEDA] text-[#202422] transition-colors hover:border-[#125D60] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -190,7 +190,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "block py-2.5 text-[15px] font-medium",
-                    isActive(item.href) ? "text-[#125D60]" : "text-[#1D211F]"
+                    isActive(item.href) ? "text-[#125D60]" : "text-[#202422]"
                   )}
                 >
                   {item.label}
@@ -217,7 +217,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 onClick={() => setMobileOpen(false)}
                 className={cn(
                   "block py-2.5 text-[15px] font-medium",
-                  isActive("/contact") ? "text-[#125D60]" : "text-[#1D211F]"
+                  isActive("/contact") ? "text-[#125D60]" : "text-[#202422]"
                 )}
               >
                 Contact

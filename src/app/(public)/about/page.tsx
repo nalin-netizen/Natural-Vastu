@@ -33,7 +33,7 @@ export default function AboutPage() {
         <div className="nv-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="nv-h2 text-[#1D211F]">Our consultancy philosophy</h2>
+              <h2 className="nv-h2 text-[#202422]">Our consultancy philosophy</h2>
             </div>
             <div className="nv-prose space-y-4 lg:col-span-7">
               <p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <div className="mt-16 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-2 md:divide-x md:divide-y-0">
             <div className="py-8 md:pr-10">
               <p className="nv-eyebrow text-[#125D60]">Our vision</p>
-              <h3 className="nv-editorial-h2 mt-2 text-[#1D211F]">
+              <h3 className="nv-h2 mt-2 text-[#202422]">
                 Accessible, balanced and harmonious spaces
               </h3>
               <p className="nv-prose mt-3">
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
             <div className="py-8 md:pl-10">
               <p className="nv-eyebrow text-[#125D60]">Our mission</p>
-              <h3 className="nv-editorial-h2 mt-2 text-[#1D211F]">
+              <h3 className="nv-h2 mt-2 text-[#202422]">
                 Personalized guidance and quality remedies
               </h3>
               <p className="nv-prose mt-3">
@@ -79,11 +79,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
+      <section className="border-y border-[#D9DEDA] bg-[#F8F7F4] py-16 lg:py-22">
         <div className="nv-container">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <h2 className="nv-h2 text-[#1D211F]">Areas of consultancy</h2>
+              <h2 className="nv-h2 text-[#202422]">Areas of consultancy</h2>
               <p className="nv-prose mt-3">
                 Structured Vastu assessment and remedy services tailored to each
                 property.
@@ -113,14 +113,14 @@ export default function AboutPage() {
                 <Link
                   key={svc.id}
                   href={`/services/${svc.slug}`}
-                  className="group flex items-baseline justify-between gap-6 px-5 py-5 transition-colors hover:bg-[#F7F6F2]/70 sm:px-7"
+                  className="group flex items-baseline justify-between gap-6 px-5 py-5 transition-colors hover:bg-[#F8F7F4]/70 sm:px-7"
                 >
                   <div className="flex items-baseline gap-5">
-                    <span className="font-editorial text-[19px] text-[#125D60] tabular-nums">
+                    <span className="font-semibold text-[19px] text-[#125D60] tabular-nums">
                       0{idx + 1}
                     </span>
                     <div>
-                      <h3 className="text-[18px] font-medium text-[#1D211F] group-hover:text-[#125D60]">
+                      <h3 className="text-[18px] font-medium text-[#202422] group-hover:text-[#125D60]">
                         {svc.title}
                       </h3>
                       <p className="mt-1 text-[14px] text-[#626A65]">
@@ -154,7 +154,7 @@ export default function AboutPage() {
               />
             </div>
             <div className="lg:col-span-7">
-              <h2 className="nv-h2 text-[#1D211F]">{settings.founder_name}</h2>
+              <h2 className="nv-h2 text-[#202422]">{settings.founder_name}</h2>
               <p className="mt-2 text-[15px] font-medium text-[#125D60]">
                 {settings.founder_qualification} · {settings.founder_profession}
               </p>

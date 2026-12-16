@@ -3,9 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ConsultationProcess } from "@/components/home/ConsultationProcess";
+import { HomeConsultationSection } from "@/components/home/HomeConsultationSection";
+import {
+  ServiceExplorer,
+  type ServiceExplorerItem,
+} from "@/components/home/ServiceExplorer";
 import { SpacesShowcase } from "@/components/home/SpacesShowcase";
-import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
-import { FaqAccordion } from "@/components/shared/FaqAccordion";
+import { VisualGallery } from "@/components/home/VisualGallery";
 import { FounderVisual } from "@/components/shared/FounderVisual";
 import { LinkButton } from "@/components/ui/Button";
 import {
@@ -13,7 +17,6 @@ import {
   listArticles,
   listCaseStudies,
   listCourses,
-  listFaqs,
   listProductCategories,
   listProducts,
   listPropertySegments,
@@ -40,175 +43,133 @@ export default function HomePage() {
   const caseStudies = listCaseStudies();
   const testimonials = listTestimonials();
   const articles = listArticles({ limit: 3 });
-  const faqs = listFaqs();
 
-  const serviceCards = [
+  const serviceExplorerItems: ServiceExplorerItem[] = [
     {
+      num: "01",
       title: services[0]?.title || "Vastu Visit",
-      description: "Personalized assessment and guidance for your property.",
+      shortDesc:
+        services[0]?.short_description ||
+        "On-site evaluation of layout proportions, directional alignment, daylight, and spatial flow.",
       imageUrl: services[0]?.image_url || "/images/service-vastu-visit.jpg",
+      imageAlt: "Architectural floor plan and brushed brass directional compass",
       href: `/services/${services[0]?.slug || "vastu-visit"}`,
     },
     {
+      num: "02",
       title: services[1]?.title || "Vastu Dosh Nivaran",
-      description: "Practical remedies for traditional Vastu-related concerns.",
+      shortDesc:
+        services[1]?.short_description ||
+        "Practical correction options tailored for spatial imbalances without structural demolition.",
       imageUrl: services[1]?.image_url || "/images/service-dosh-nivaran.jpg",
+      imageAlt: "Natural timber and limestone joinery meeting an inset brass detail",
       href: `/services/${services[1]?.slug || "vastu-dosh-nivaran"}`,
     },
     {
+      num: "03",
       title: "Vastu Products",
-      description: "Traditional products and specialized remedy options.",
+      shortDesc:
+        "Traditional geometric yantras, pyramids, and directional strips selected on an enquiry basis.",
       imageUrl: "/images/service-products.jpg",
+      imageAlt: "Traditional brushed brass Vastu directional instrument",
       href: "/products",
     },
     {
+      num: "04",
       title: services[2]?.title || "Energy Vastu",
-      description: "Traditional approaches to spatial energy concepts.",
+      shortDesc:
+        services[2]?.short_description ||
+        "Traditional space energy assessment focused on calm, clarity, and balanced built environments.",
       imageUrl: services[2]?.image_url || "/images/service-energy-vastu.jpg",
+      imageAlt: "Calm courtyard greenery bathed in natural morning sunlight",
       href: `/services/${services[2]?.slug || "energy-vastu"}`,
     },
     {
+      num: "05",
       title: services[3]?.title || "Colour Vastu",
-      description: "Direction-based and room-wise colour guidance.",
+      shortDesc:
+        services[3]?.short_description ||
+        "Room-wise and direction-aligned colour recommendations suited to natural light and function.",
       imageUrl: services[3]?.image_url || "/images/service-colour-vastu.jpg",
+      imageAlt: "Curated architectural colour swatches and material palette samples",
       href: `/services/${services[3]?.slug || "colour-vastu"}`,
     },
     {
+      num: "06",
       title: services[4]?.title || "Advanced Remedies",
-      description: "Customized, non-structural remedy options where appropriate.",
+      shortDesc:
+        services[4]?.short_description ||
+        "Customized non-structural remedial planning for complex residential, commercial, or industrial plans.",
       imageUrl: services[4]?.image_url || "/images/service-advanced-remedies.jpg",
+      imageAlt: "Precision brass drafting and measurement calipers on architectural stone",
       href: `/services/${services[4]?.slug || "advanced-remedies"}`,
     },
   ];
 
   const hasApprovedCaseStudies = settings.show_case_studies && caseStudies.length > 0;
   const hasApprovedTestimonials = settings.show_testimonials && testimonials.length > 0;
-  const displayedFaqs = faqs.slice(0, 5);
-  const displayedCategories = productCategories.slice(0, 5);
   const displayedProducts = products.slice(0, 3);
+  const displayedCategories = productCategories.slice(0, 5);
 
   return (
     <>
-      {/* 1. Signature Split Editorial Hero (~560-620px desktop, rectangular architectural grid) */}
-      <section className="w-full border-b border-[#D9DEDA] bg-[#F7F6F2]">
-        <div className="nv-container py-6 lg:py-10">
-          <div className="grid grid-cols-1 border border-[#D9DEDA] bg-white lg:min-h-[560px] lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-[#D9DEDA] lg:p-12">
-              <div>
-                <p className="nv-eyebrow">Vastu &amp; Astrology Consultancy</p>
-
-                <h1 className="nv-hero-heading mt-5 text-[#1D211F]">
-                  Spaces designed{" "}
-                  <em className="italic text-[#125D60]">for harmony.</em>
-                </h1>
-
-                <p className="mt-5 max-w-sm text-[15.5px] leading-relaxed text-[#626A65] sm:text-[16.5px]">
-                  Personalized Vastu guidance for homes, businesses and industrial spaces.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <LinkButton href="/book-consultation" variant="primary" arrow="up-right">
-                    Book a consultation
-                  </LinkButton>
-                  <LinkButton href="/services" variant="secondary">
-                    Explore our expertise
-                  </LinkButton>
-                </div>
-              </div>
-
-              <p className="mt-8 border-t border-[#D9DEDA] pt-4 text-[13px] text-[#626A65]">
-                Journey into Vastu and Astrology since {settings.journey_start_year}.
-              </p>
-            </div>
-
-            <div className="relative min-h-[300px] w-full overflow-hidden border-t border-[#D9DEDA] bg-[#EDEEE9] sm:min-h-[400px] lg:col-span-7 lg:border-t-0">
-              <Image
-                src={settings.hero_image_url || "/images/hero-indian-home.jpg"}
-                alt="Contemporary Indian residence in warm sandstone, timber louvers, and courtyard greenery"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 94vw, 55vw"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Compact Typography-Led Credibility Strip */}
-      <section className="border-b border-[#D9DEDA] bg-white">
-        <div className="nv-container">
-          <div className="grid grid-cols-2 divide-[#D9DEDA] md:grid-cols-4 md:divide-x">
-            <div className="border-r border-b border-[#D9DEDA] py-5 pr-4 md:border-r-0 md:border-b-0 md:pr-6">
-              <p className="text-[16px] font-medium text-[#1D211F]">
-                {settings.experience_years_label} years
-              </p>
-              <p className="mt-1 text-[13px] text-[#626A65]">
-                Study, research and experience
-              </p>
-            </div>
-            <div className="border-b border-[#D9DEDA] py-5 pl-4 md:border-b-0 md:px-6">
-              <p className="text-[16px] font-medium text-[#1D211F]">
-                Since {settings.journey_start_year}
-              </p>
-              <p className="mt-1 text-[13px] text-[#626A65]">
-                Journey into Astrology and Vastu
-              </p>
-            </div>
-            <div className="border-r border-[#D9DEDA] py-5 pr-4 md:border-r-0 md:px-6">
-              <p className="text-[16px] font-medium text-[#1D211F]">
-                Residential to industrial
-              </p>
-              <p className="mt-1 text-[13px] text-[#626A65]">
-                Property-specific consultancy
-              </p>
-            </div>
-            <div className="py-5 pl-4 md:pl-6">
-              <p className="text-[16px] font-medium text-[#1D211F]">
-                Practical remedies
-              </p>
-              <p className="mt-1 text-[13px] text-[#626A65]">
-                Personalized guidance
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. About Section — Visual Editorial */}
-      <section className="border-b border-[#D9DEDA] bg-white py-16 lg:py-22">
-        <div className="nv-container">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="grid grid-cols-12 items-end gap-4 lg:col-span-7">
-              <div className="relative col-span-9 aspect-[4/3] overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
-                <Image
-                  src="/images/about-interior.jpg"
-                  alt="Sunlit Indian residential interior with warm timber beams and courtyard plants"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 72vw, 42vw"
-                />
-              </div>
-              <div className="relative col-span-3 aspect-[3/4] overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
-                <Image
-                  src="/images/about-detail.jpg"
-                  alt="Natural wooden joinery and architectural interior passage"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 24vw, 15vw"
-                />
-              </div>
+      {/* Section 01 — Fresh Architectural Editorial Hero + Wide Panoramic Photograph */}
+      <section className="w-full border-b border-[#D9DEDA] bg-white">
+        <div className="nv-container pt-8 pb-8 lg:pt-12 lg:pb-10">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <h1 className="nv-hero-heading text-[#202422]">
+                Better spaces.
+                <br />
+                Balanced living.
+              </h1>
             </div>
 
             <div className="lg:col-span-5">
-              <h2 className="nv-editorial-h2 text-[#1D211F]">
+              <p className="max-w-md text-[15.5px] leading-relaxed text-[#626A65] sm:text-[16px]">
+                Personalized Vastu and Astrology consultancy for homes, businesses
+                and industrial spaces.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <LinkButton href="/book-consultation" variant="primary" arrow="up-right">
+                  Book a consultation
+                </LinkButton>
+                <LinkButton href="/services" variant="secondary">
+                  Explore our expertise
+                </LinkButton>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="nv-container pb-10 lg:pb-14">
+          <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4] sm:aspect-[16/9] lg:aspect-[21/9]">
+            <Image
+              src={settings.hero_image_url || "/images/hero-indian-home.jpg"}
+              alt="Contemporary Indian residence in natural sandstone, timber louvers, and sunlit greenery"
+              fill
+              className="nv-hero-reveal object-cover object-center"
+              sizes="(max-width: 768px) 94vw, (max-width: 1360px) 92vw, 1248px"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 02 — Brand Introduction */}
+      <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-22">
+        <div className="nv-container">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <h2 className="nv-h2 text-[#202422]">
                 Understanding spaces differently.
               </h2>
 
               <p className="nv-prose mt-4">
-                Natural Vastu brings traditional Vastu knowledge and practical,
-                property-specific guidance to residential, commercial and industrial
-                environments.
+                Natural Vastu approaches each property through its orientation,
+                daylight, functional layout, and individual requirements—pairing
+                traditional principles with practical consultation.
               </p>
 
               <div className="mt-7">
@@ -221,67 +182,38 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
+
+            <div className="grid grid-cols-12 items-end gap-4 lg:col-span-7">
+              <div className="relative col-span-8 aspect-[4/3] overflow-hidden border border-[#D9DEDA] bg-white">
+                <Image
+                  src="/images/about-interior.jpg"
+                  alt="Sunlit residential interior with timber ceiling beams and courtyard greenery"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 64vw, 38vw"
+                />
+              </div>
+              <div className="relative col-span-4 aspect-[3/4] overflow-hidden border border-[#D9DEDA] bg-white">
+                <Image
+                  src="/images/about-detail.jpg"
+                  alt="Warm natural timber joinery along a sunlit interior corridor"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 30vw, 18vw"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Services — Connected 3x2 Visual Index */}
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
+      {/* Section 03 — Spaces We Serve */}
+      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
         <div className="nv-container">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-            <h2 className="nv-h2 text-[#1D211F]">Our expertise.</h2>
-            <Link href="/services" className="group nv-link">
-              <span>View all services</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white sm:grid-cols-2 lg:grid-cols-3">
-            {serviceCards.map((svc) => (
-              <Link
-                key={svc.title}
-                href={svc.href}
-                className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors duration-200 hover:bg-[#F7F6F2]/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:p-6"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F2]">
-                  <Image
-                    src={svc.imageUrl}
-                    alt={svc.title}
-                    fill
-                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
-                  />
-                </div>
-                <div className="mt-5 flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="nv-h3 text-[#1D211F] transition-colors group-hover:text-[#125D60]">
-                      {svc.title}
-                    </h3>
-                    <p className="mt-1.5 text-[14.5px] leading-snug text-[#626A65]">
-                      {svc.description}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="mt-1 h-4 w-4 shrink-0 text-[#125D60] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Spaces We Serve — Architectural Showcase */}
-      <section className="border-b border-[#D9DEDA] bg-white py-16 lg:py-22">
-        <div className="nv-container">
-          <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-            <h2 className="nv-h2 text-[#1D211F]">Every space is different.</h2>
+            <h2 className="nv-h2 text-[#202422]">Spaces we serve</h2>
             <Link href="/spaces/residential" className="group nv-link">
-              <span>Explore by space</span>
+              <span>Explore by property type</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -293,8 +225,68 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Founder — Premium Editorial Feature */}
-      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
+      {/* Section 04 — Our Expertise (Interactive 01-06 Index + Photo) */}
+      <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-22">
+        <div className="nv-container">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
+            <h2 className="nv-h2 text-[#202422]">Our expertise</h2>
+            <Link href="/services" className="group nv-link">
+              <span>View all services</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div className="border border-[#D9DEDA] bg-white p-4 sm:p-6 lg:p-8">
+            <ServiceExplorer items={serviceExplorerItems} />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 05 — Experience & Credibility */}
+      <section className="border-b border-[#D9DEDA] bg-white">
+        <div className="nv-container">
+          <div className="grid grid-cols-2 divide-[#D9DEDA] md:grid-cols-4 md:divide-x">
+            <div className="border-r border-b border-[#D9DEDA] py-6 pr-4 md:border-r-0 md:border-b-0 md:pr-6">
+              <p className="text-[20px] font-semibold text-[#202422]">
+                {settings.experience_years_label} years
+              </p>
+              <p className="mt-1 text-[13.5px] text-[#626A65]">
+                Study, research and practical experience
+              </p>
+            </div>
+            <div className="border-b border-[#D9DEDA] py-6 pl-4 md:border-b-0 md:px-6">
+              <p className="text-[20px] font-semibold text-[#202422]">
+                Since {settings.journey_start_year}
+              </p>
+              <p className="mt-1 text-[13.5px] text-[#626A65]">
+                Journey into Astrology and Vastu
+              </p>
+            </div>
+            <div className="border-r border-[#D9DEDA] py-6 pr-4 md:border-r-0 md:px-6">
+              <p className="text-[20px] font-semibold text-[#202422]">
+                Residential to industrial
+              </p>
+              <p className="mt-1 text-[13.5px] text-[#626A65]">
+                Comprehensive property consultancy
+              </p>
+            </div>
+            <div className="py-6 pl-4 md:pl-6">
+              <p className="text-[20px] font-semibold text-[#202422]">
+                Non-demolition options
+              </p>
+              <p className="mt-1 text-[13.5px] text-[#626A65]">
+                Personalized remedial recommendations
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 06 — Founder */}
+      <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-22">
         <div className="nv-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="border border-[#D9DEDA] bg-white p-6 sm:p-8 lg:col-span-5">
@@ -311,19 +303,22 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="nv-editorial-h2 text-[#1D211F]">
-                Knowledge built over years.
+              <p className="nv-eyebrow">Founder</p>
+              <h2 className="nv-h2 mt-2 text-[#202422]">
+                Guided by experience and study.
               </h2>
 
-              <p className="mt-4 text-[14.5px] font-medium text-[#125D60]">
+              <p className="mt-3 text-[15px] font-medium text-[#125D60]">
                 {settings.founder_name} · {settings.founder_qualification} ·{" "}
                 {settings.founder_profession}
               </p>
 
               <p className="nv-prose mt-4">
                 Since {settings.journey_start_year}, {settings.founder_name} has
-                dedicated himself to the study and practice of Astrology and Vastu,
-                alongside teaching and mentoring aspiring practitioners.
+                combined structured analytical training with over{" "}
+                {settings.experience_years_label} years of Vastu and Astrology
+                research, consultation, and mentoring across homes, offices, and
+                industrial facilities.
               </p>
 
               <div className="mt-7">
@@ -340,11 +335,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Consultation Process — Compact Visual Sequence */}
-      <section className="border-b border-[#D9DEDA] bg-white py-16 lg:py-20">
+      {/* Section 07 — Consultation Process */}
+      <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-20">
         <div className="nv-container">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-            <h2 className="nv-h2 text-[#1D211F]">Your consultation journey.</h2>
+            <h2 className="nv-h2 text-[#202422]">How a consultation works</h2>
             <Link href="/book-consultation" className="group nv-link">
               <span>Book a consultation</span>
               <ArrowUpRight
@@ -358,117 +353,106 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Product Showcase — Structured Category & Catalogue Index */}
-      {settings.show_products_on_home && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
-          <div className="nv-container">
-            <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-              <h2 className="nv-h2 text-[#1D211F]">Vastu products.</h2>
-              <Link href="/products" className="group nv-link">
-                <span>View all products</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
+      {/* Section 08 — Spaces & Inspiration Gallery */}
+      <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-22">
+        <div className="nv-container">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
+            <div>
+              <h2 className="nv-h2 text-[#202422]">Spaces &amp; inspiration</h2>
+              <p className="nv-prose mt-2">
+                Architectural materiality, daylight proportion, and studio tools.
+              </p>
             </div>
-
-            <div className="grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white sm:grid-cols-2 lg:grid-cols-5">
-              {displayedCategories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/products?category=${encodeURIComponent(cat.slug)}`}
-                  className="group flex flex-col justify-between border-r border-b border-[#D9DEDA] p-6 transition-colors hover:bg-[#F7F6F2]/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]"
-                >
-                  <div>
-                    <h3 className="text-[17px] font-medium text-[#1D211F] group-hover:text-[#125D60]">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-2 text-[13.5px] leading-snug text-[#626A65]">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-medium text-[#125D60]">
-                    <span>Explore</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            {displayedProducts.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-3">
-                {displayedProducts.map((product) => (
-                  <Link
-                    key={product.id}
-                    href={`/products/${product.slug}`}
-                    className="group flex items-center justify-between gap-4 border-r border-b border-[#D9DEDA] px-6 py-4 transition-colors hover:bg-[#F7F6F2]/70"
-                  >
-                    <div>
-                      <p className="text-[11.5px] tracking-wider text-[#626A65] uppercase">
-                        {product.category_name}
-                      </p>
-                      <p className="mt-0.5 text-[15.5px] font-medium text-[#1D211F] group-hover:text-[#125D60]">
-                        {product.name}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-[13px] font-medium text-[#125D60]">
-                      {product.show_price && product.optional_price
-                        ? `₹${product.optional_price}`
-                        : "Enquire"}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            )}
           </div>
-        </section>
-      )}
 
-      {/* 9. Learning and Education */}
-      {settings.show_courses_on_home && (
-        <section className="border-b border-[#D9DEDA] bg-white py-16 lg:py-22">
+          <VisualGallery />
+        </div>
+      </section>
+
+      {/* Section 09 — Vastu Products */}
+      {settings.show_products_on_home && (
+        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
           <div className="nv-container">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#F7F6F2]">
-                  <Image
-                    src={courses[0]?.image_url || "/images/course-vastu-study.jpg"}
-                    alt="Architectural study desk with timber scale model and reference texts"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <h2 className="nv-h2 text-[#1D211F]">Learn with Natural Vastu.</h2>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-5">
+                <h2 className="nv-h2 text-[#202422]">Vastu products</h2>
                 <p className="nv-prose mt-4">
-                  Explore Astrology and Vastu through {settings.founder_name}&apos;s
-                  teaching and mentoring.
+                  Traditional yantras, pyramids, directional strips, and specialized
+                  remedies curated on an enquiry basis suited to your space.
                 </p>
-                <div className="mt-7">
-                  <Link href="/courses" className="group nv-link">
-                    <span>Explore learning</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+
+                <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px]">
+                  {displayedCategories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      href={`/products?category=${encodeURIComponent(cat.slug)}`}
+                      className="border-b border-[#D9DEDA] pb-0.5 font-medium text-[#202422] transition-colors hover:border-[#125D60] hover:text-[#125D60]"
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="mt-8">
+                  <Link href="/products" className="group nv-link">
+                    <span>Explore full catalogue</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </Link>
                 </div>
               </div>
+
+              <div className="divide-y divide-[#D9DEDA] border border-[#D9DEDA] bg-[#F8F7F4] lg:col-span-7">
+                {displayedProducts.map((product, idx) => (
+                  <Link
+                    key={product.id}
+                    href={`/products/${product.slug}`}
+                    className="group flex flex-col justify-between gap-4 bg-white px-5 py-6 transition-colors hover:bg-[#F8F7F4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:flex-row sm:items-center sm:px-7"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-[13px] font-semibold text-[#125D60] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <p className="text-[12px] tracking-wider text-[#626A65] uppercase">
+                          {product.category_name || "Remedy Product"}
+                        </p>
+                        <h3 className="mt-1 text-[18px] font-medium text-[#202422] group-hover:text-[#125D60]">
+                          {product.name}
+                        </h3>
+                        <p className="mt-1 max-w-md text-[14px] text-[#626A65]">
+                          {product.short_description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-medium text-[#125D60]">
+                      <span>
+                        {product.show_price && product.optional_price
+                          ? `₹${product.optional_price}`
+                          : "Enquire"}
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* Optional Case Studies & Testimonials (only if approved records exist) */}
+      {/* Optional Case Studies & Client Experiences (only when approved records exist) */}
       {hasApprovedCaseStudies && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-20">
+        <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-20">
           <div className="nv-container">
             <div className="mb-8 flex items-end justify-between">
-              <h2 className="nv-h2 text-[#1D211F]">Documented spaces.</h2>
+              <h2 className="nv-h2 text-[#202422]">Documented spaces</h2>
               <Link href="/case-studies" className="group nv-link">
                 <span>View case studies</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -492,7 +476,7 @@ export default function HomePage() {
                   </div>
                   <div className="border-t border-[#D9DEDA] p-5">
                     <p className="text-[12px] text-[#125D60]">{cs.property_segment}</p>
-                    <h3 className="mt-1 text-[18px] font-medium text-[#1D211F]">
+                    <h3 className="mt-1 text-[18px] font-medium text-[#202422]">
                       {cs.title}
                     </h3>
                   </div>
@@ -503,17 +487,18 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Section 11 — Client Experiences (Hidden when unapproved / empty) */}
       {hasApprovedTestimonials && (
-        <section className="border-b border-[#D9DEDA] bg-white py-16 lg:py-20">
+        <section className="border-b border-[#D9DEDA] bg-[#F8F7F4] py-14 lg:py-20">
           <div className="nv-container">
-            <h2 className="nv-h2 text-[#1D211F]">Client experiences.</h2>
+            <h2 className="nv-h2 text-[#202422]">Client experiences</h2>
             <div className="mt-8 grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-3">
               {testimonials.slice(0, 3).map((t) => (
                 <blockquote
                   key={t.id}
                   className="border-r border-b border-[#D9DEDA] p-6"
                 >
-                  <p className="text-[15px] leading-relaxed text-[#1D211F]">
+                  <p className="text-[15px] leading-relaxed text-[#202422]">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                   <footer className="mt-4 text-[13.5px] font-medium text-[#626A65]">
@@ -526,85 +511,100 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 10. Insights — Compact 3-Article Grid */}
-      {articles.length > 0 && (
-        <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
+      {/* Section 10 — Learning & Insights */}
+      {(settings.show_courses_on_home || articles.length > 0) && (
+        <section className="border-b border-[#D9DEDA] bg-white py-14 lg:py-22">
           <div className="nv-container">
-            <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-              <h2 className="nv-h2 text-[#1D211F]">Perspectives &amp; insights.</h2>
-              <Link href="/insights" className="group nv-link">
-                <span>All insights</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-3">
-              {articles.map((article) => (
-                <Link
-                  key={article.id}
-                  href={`/insights/${article.slug}`}
-                  className="group flex flex-col border-r border-b border-[#D9DEDA] p-5 transition-colors hover:bg-[#F7F6F2]/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:p-6"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F6F2]">
-                    <Image
-                      src={article.cover_image_url}
-                      alt={article.title}
-                      fill
-                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      sizes="(max-width: 768px) 100vw, 31vw"
-                    />
-                  </div>
-                  <p className="mt-4 text-[12px] font-medium text-[#125D60]">
-                    {article.category_name || "Insights"}
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+              {settings.show_courses_on_home && (
+                <div className="lg:col-span-5">
+                  <h2 className="nv-h2 text-[#202422]">Learning &amp; courses</h2>
+                  <p className="nv-prose mt-3">
+                    Study Vedic Vastu and Astrology fundamentals with{" "}
+                    {settings.founder_name}.
                   </p>
-                  <h3 className="mt-1.5 text-[18px] font-medium leading-snug text-[#1D211F] transition-colors group-hover:text-[#125D60]">
-                    {article.title}
-                  </h3>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#626A65] group-hover:text-[#125D60]">
-                    <span>Read article</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* 11. FAQ — Compact Accordion */}
-      {displayedFaqs.length > 0 && (
-        <section className="bg-white py-16 lg:py-22">
-          <div className="nv-container">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <h2 className="nv-h2 text-[#1D211F]">Questions.</h2>
-                <div className="mt-6">
-                  <Link href="/faq" className="group nv-link">
-                    <span>All questions</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                  <Link
+                    href="/courses"
+                    className="group mt-6 block overflow-hidden border border-[#D9DEDA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F7F4]">
+                      <Image
+                        src={courses[0]?.image_url || "/images/course-vastu-study.jpg"}
+                        alt="Architectural study table with wooden scale model and Vastu reference texts"
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                      />
+                    </div>
                   </Link>
-                </div>
-              </div>
 
-              <div className="lg:col-span-8">
-                <FaqAccordion faqs={displayedFaqs} />
-              </div>
+                  <div className="mt-5">
+                    <Link href="/courses" className="group nv-link">
+                      <span>Explore learning</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {articles.length > 0 && (
+                <div className={settings.show_courses_on_home ? "lg:col-span-7" : "lg:col-span-12"}>
+                  <div className="mb-6 flex items-end justify-between gap-4">
+                    <h2 className="nv-h2 text-[#202422]">Perspectives &amp; insights</h2>
+                    <Link href="/insights" className="group nv-link">
+                      <span>All articles</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+
+                  <div className="divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+                    {articles.map((article) => (
+                      <Link
+                        key={article.id}
+                        href={`/insights/${article.slug}`}
+                        className="group flex flex-col gap-5 py-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] sm:flex-row sm:items-center"
+                      >
+                        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F8F7F4] sm:w-40">
+                          <Image
+                            src={article.cover_image_url}
+                            alt={article.title}
+                            fill
+                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            sizes="(max-width: 640px) 92vw, 160px"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
+                            {article.category_name || "Insights"} ·{" "}
+                            {article.reading_time_minutes} min read
+                          </p>
+                          <h3 className="mt-1.5 text-[18px] font-medium leading-snug text-[#202422] transition-colors group-hover:text-[#125D60]">
+                            {article.title}
+                          </h3>
+                        </div>
+                        <ArrowUpRight
+                          className="hidden h-4 w-4 shrink-0 text-[#626A65] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#125D60] sm:block"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>
       )}
 
-      {/* 12. Final Deep-Teal CTA */}
-      <ConsultationCtaBanner />
+      {/* Section 12 — Consultation Section (Followed by Section 13 SiteFooter) */}
+      <HomeConsultationSection services={services.map((s) => s.title)} />
     </>
   );
 }
