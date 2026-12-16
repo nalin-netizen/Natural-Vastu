@@ -50,9 +50,9 @@ export function RouteProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-[#D9DEDA]"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] overflow-hidden bg-[#D9DEDA]/60"
     >
-      <div className="h-full w-2/3 animate-pulse bg-[#125D60]" />
+      <div className="nv-route-glide h-full w-2/5 bg-[#125D60]" />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useInViewOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const steps = [
@@ -33,20 +34,34 @@ const steps = [
 
 export function ConsultationProcess() {
   const [openStep, setOpenStep] = useState<string>("01");
+  const { ref, isVisible, hydrated } = useInViewOnce<HTMLDivElement>();
+  const activeIdx = Math.max(
+    0,
+    steps.findIndex((s) => s.num === openStep)
+  );
+  const progressPercent = ((activeIdx + 1) / steps.length) * 100;
 
   return (
-    <div className="border-t border-[#D9DEDA]">
+    <div ref={ref} className="relative border-t border-[#D9DEDA]">
+      {/* Desktop: Viewport-triggered subtle architectural connecting progress track */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden h-[2px] w-full overflow-hidden bg-[#D9DEDA]/50 lg:block"
+      >
+        <div
+          className="h-full bg-[#125D60] transition-[width] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            width: !hydrated || isVisible ? `${progressPercent}%` : "0%",
+          }}
+        />
+      </div>
+
       <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:border-b lg:border-[#D9DEDA]">
-        {steps.map((step) => {
+        {steps.map((step, idx) => {
           const isOpen = openStep === step.num;
+          const isCompletedOrActive = idx <= activeIdx;
           return (
             <div key={step.num} className="relative">
-              {isOpen && (
-                <span
-                  aria-hidden="true"
-                  className="hidden lg:absolute lg:top-0 lg:right-0 lg:left-0 lg:block lg:h-[2px] lg:bg-[#125D60]"
-                />
-              )}
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -54,14 +69,16 @@ export function ConsultationProcess() {
                 onClick={() => setOpenStep(step.num)}
                 className={cn(
                   "flex w-full items-start justify-between gap-4 py-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60] lg:px-5 lg:py-6",
-                  isOpen ? "text-[#202422]" : "text-[#626A65] hover:text-[#202422]"
+                  isOpen
+                    ? "bg-[#F8F7F4]/70 text-[#202422] lg:bg-[#F8F7F4]"
+                    : "text-[#626A65] hover:text-[#202422]"
                 )}
               >
                 <div>
                   <span
                     className={cn(
-                      "text-[13px] font-semibold tabular-nums",
-                      isOpen ? "text-[#125D60]" : "text-[#626A65]"
+                      "text-[13px] font-semibold tabular-nums transition-colors duration-200",
+                      isCompletedOrActive ? "text-[#125D60]" : "text-[#626A65]"
                     )}
                   >
                     {step.num}
@@ -79,11 +96,19 @@ export function ConsultationProcess() {
                 />
               </button>
 
-              {isOpen && (
-                <p className="pb-5 text-[14px] leading-relaxed text-[#626A65] lg:hidden">
-                  {step.detail}
-                </p>
-              )}
+              {/* Mobile: smooth animated accordion + left spine indicator */}
+              <div
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-250 ease-out lg:hidden",
+                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                )}
+              >
+                <div className="overflow-hidden">
+                  <p className="mb-5 ml-0.5 border-l-2 border-[#125D60] pl-3.5 text-[14px] leading-relaxed text-[#626A65]">
+                    {step.detail}
+                  </p>
+                </div>
+              </div>
             </div>
           );
         })}
@@ -94,7 +119,7 @@ export function ConsultationProcess() {
           .filter((s) => s.num === openStep)
           .map((active) => (
             <div key={active.num} className="nv-fade-swap flex items-baseline gap-6">
-              <span className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase">
+              <span className="text-[12px] font-semibold tracking-wider text-[#125D60] uppercase tabular-nums">
                 Stage {active.num}
               </span>
               <p className="text-[15px] leading-relaxed text-[#202422]">

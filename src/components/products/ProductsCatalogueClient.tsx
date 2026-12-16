@@ -87,7 +87,7 @@ export function ProductsCatalogueClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
+        <div className="nv-fade-swap mt-10 rounded-[4px] border border-[#D9DEDA] bg-[#F8F7F4] p-8">
           <p className="text-[17px] font-medium text-[#202422]">
             No published products matched this filter.
           </p>
@@ -115,7 +115,10 @@ export function ProductsCatalogueClient({
           </div>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={`${activeCategory}-${searchQuery}`}
+          className="nv-fade-swap mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+        >
           {filtered.map((product) => (
             <article
               key={product.id}

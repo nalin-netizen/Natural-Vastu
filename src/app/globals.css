@@ -11,8 +11,11 @@
   --nv-border-dark: rgba(255, 255, 255, 0.18);
 
   --nv-container-max: 1360px;
-  --nv-transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  --nv-transition-img: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-transition-fast: 160ms var(--nv-ease-out);
+  --nv-transition: 240ms var(--nv-ease-out);
+  --nv-transition-img: 520ms var(--nv-ease-out);
+  --nv-transition-reveal: 700ms var(--nv-ease-out);
 }
 
 @layer base {
@@ -211,30 +214,99 @@
   outline-offset: 3px;
 }
 
-@keyframes nvHeroReveal {
+@keyframes nvHeroPhotoMask {
   from {
-    opacity: 0.94;
-    transform: scale(1.015);
+    clip-path: inset(0 0 3% 0);
+    transform: scale(1.04);
   }
   to {
-    opacity: 1;
+    clip-path: inset(0 0 0 0);
     transform: scale(1);
   }
 }
 
+@keyframes nvHeroTextStep {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .nv-hero-reveal {
-  animation: nvHeroReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nvHeroPhotoMask 850ms var(--nv-ease-out) 140ms both;
+}
+
+.nv-hero-step-1 {
+  animation: nvHeroTextStep 560ms var(--nv-ease-out) 40ms both;
+}
+
+.nv-hero-step-2 {
+  animation: nvHeroTextStep 620ms var(--nv-ease-out) 120ms both;
+}
+
+.nv-hero-step-3 {
+  animation: nvHeroTextStep 620ms var(--nv-ease-out) 220ms both;
+}
+
+.nv-hero-step-4 {
+  animation: nvHeroTextStep 620ms var(--nv-ease-out) 300ms both;
+}
+
+@media (max-width: 767px) {
+  .nv-hero-reveal {
+    animation-duration: 550ms;
+    animation-delay: 80ms;
+  }
+  .nv-hero-step-1,
+  .nv-hero-step-2,
+  .nv-hero-step-3,
+  .nv-hero-step-4 {
+    animation-duration: 420ms;
+    animation-delay: 40ms;
+  }
 }
 
 @keyframes nvFadeIn {
   from {
-    opacity: 0.72;
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nv-fade-swap {
+  animation: nvFadeIn 260ms var(--nv-ease-out) both;
+}
+
+@keyframes nvRouteGlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.nv-route-glide {
+  animation: nvRouteGlide 950ms var(--nv-ease-out) infinite;
+}
+
+@keyframes nvPageEnter {
+  from {
+    opacity: 0.92;
   }
   to {
     opacity: 1;
   }
 }
 
-.nv-fade-swap {
-  animation: nvFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.nv-page-enter {
+  animation: nvPageEnter 220ms var(--nv-ease-out) both;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { LogoLockup } from "@/components/brand/LogoLockup";
+import { BackToTopButton } from "@/components/layout/BackToTopButton";
 import { formatPhoneHref } from "@/lib/utils";
 import type { ServiceRecord, WebsiteSettings } from "@/types/database";
 
@@ -44,32 +45,32 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
-                <Link href="/" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/about" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/about/ajay-gaurh" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/about/ajay-gaurh" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   Founder
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/products" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   Products
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/courses" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   Learning
                 </Link>
               </li>
               <li>
-                <Link href="/insights" className="text-[#E9EFEF] hover:text-white">
+                <Link href="/insights" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
                   Insights
                 </Link>
               </li>
@@ -86,7 +87,7 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                 <li key={svc.id}>
                   <Link
                     href={`/services/${svc.slug}`}
-                    className="text-[#E9EFEF] hover:text-white"
+                    className="text-[#E9EFEF] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
                   >
                     {svc.title}
                   </Link>
@@ -168,19 +169,23 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
           <p>
             &copy; {currentYear} {settings.company_name}. All Rights Reserved.
           </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1.5">
-            <Link href="/faq" className="hover:text-white">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <Link href="/faq" className="underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
               FAQs
             </Link>
-            <Link href="/privacy-policy" className="hover:text-white">
+            <Link href="/privacy-policy" className="underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-white">
+            <Link href="/terms-and-conditions" className="underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
               Terms &amp; Conditions
             </Link>
-            <Link href="/disclaimer" className="hover:text-white">
+            <Link href="/disclaimer" className="underline-offset-4 transition-colors duration-200 hover:text-white hover:underline">
               Disclaimer
             </Link>
+            <span className="hidden text-white/30 sm:inline" aria-hidden="true">
+              |
+            </span>
+            <BackToTopButton />
           </div>
         </div>
       </div>

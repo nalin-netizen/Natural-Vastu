@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { RouteProgress } from "@/components/ui/RouteProgress";
 import { getWebsiteSettings, listServices } from "@/data/static-site";
 
@@ -51,7 +52,7 @@ export default function PublicLayout({
       <JsonLd data={orgSchema} />
       <SiteHeader settings={settings} services={services} />
       <main id="main-content" className="flex-1">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter settings={settings} services={services} />
     </div>

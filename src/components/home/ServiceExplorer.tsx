@@ -29,6 +29,12 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
       setActiveIdx((idx - 1 + items.length) % items.length);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActiveIdx(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActiveIdx(items.length - 1);
     }
   };
 
@@ -47,10 +53,17 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
               <div
                 key={item.num}
                 className={cn(
-                  "border-b border-[#D9DEDA] transition-colors duration-200",
+                  "relative border-b border-[#D9DEDA] transition-colors duration-250 ease-out",
                   isSelected ? "bg-[#F8F7F4]" : "bg-white hover:bg-[#F8F7F4]/60"
                 )}
               >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute top-0 bottom-0 left-0 w-[2px] bg-[#125D60] transition-transform duration-250 ease-out origin-top",
+                    isSelected ? "scale-y-100" : "scale-y-0"
+                  )}
+                />
                 <button
                   type="button"
                   role="tab"
@@ -59,12 +72,12 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
                   aria-controls={`service-panel-${item.num}`}
                   onClick={() => setActiveIdx(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className="flex w-full items-baseline justify-between gap-6 px-4 py-5 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]"
+                  className="flex w-full items-baseline justify-between gap-6 px-5 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]"
                 >
                   <div className="flex items-baseline gap-5">
                     <span
                       className={cn(
-                        "text-[13px] font-semibold tabular-nums transition-colors",
+                        "text-[13px] font-semibold tabular-nums transition-colors duration-200",
                         isSelected ? "text-[#125D60]" : "text-[#626A65]"
                       )}
                     >
@@ -72,7 +85,7 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
                     </span>
                     <span
                       className={cn(
-                        "text-[20px] tracking-[-0.015em] transition-colors",
+                        "text-[20px] tracking-[-0.015em] transition-colors duration-200",
                         isSelected
                           ? "font-semibold text-[#202422]"
                           : "font-medium text-[#202422]/85"
@@ -84,7 +97,7 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
 
                   <span
                     className={cn(
-                      "text-[12px] font-medium tracking-wider uppercase transition-opacity",
+                      "text-[12px] font-medium tracking-wider uppercase transition-all duration-200",
                       isSelected ? "text-[#125D60] opacity-100" : "text-[#626A65] opacity-70"
                     )}
                   >
@@ -97,7 +110,7 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
                     id={`service-panel-${item.num}`}
                     role="tabpanel"
                     aria-labelledby={`service-tab-${item.num}`}
-                    className="nv-fade-swap px-4 pt-0 pb-6 pl-[calc(1rem+2.5rem)]"
+                    className="nv-fade-swap px-5 pt-0 pb-6 pl-[calc(1.25rem+2.5rem)]"
                   >
                     <p className="max-w-lg text-[15px] leading-relaxed text-[#626A65]">
                       {item.shortDesc}
@@ -120,30 +133,41 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
 
         <div className="col-span-5">
           <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4]">
-            {items.map((item, idx) => (
-              <Image
-                key={item.num}
-                src={item.imageUrl}
-                alt={item.imageAlt}
-                fill
-                loading="eager"
-                className={cn(
-                  "object-cover transition-opacity duration-400 ease-out",
-                  idx === activeIdx ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-                )}
-                sizes="38vw"
-              />
-            ))}
+            {items.map((item, idx) => {
+              const isSelected = idx === activeIdx;
+              return (
+                <Image
+                  key={item.num}
+                  src={item.imageUrl}
+                  alt={item.imageAlt}
+                  fill
+                  loading="eager"
+                  className={cn(
+                    "object-cover transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isSelected
+                      ? "z-10 scale-100 opacity-100"
+                      : "pointer-events-none z-0 scale-[1.025] opacity-0"
+                  )}
+                  sizes="38vw"
+                />
+              );
+            })}
           </div>
           <div className="mt-3 flex items-center justify-between text-[13px] text-[#626A65]">
-            <span>
+            <span key={active.num} className="nv-fade-swap">
               {active.num} — {active.title}
             </span>
             <Link
               href={active.href}
-              className="font-medium text-[#125D60] hover:text-[#173C3B]"
+              className="group inline-flex items-center gap-1 font-medium text-[#125D60] transition-colors duration-150 hover:text-[#173C3B]"
             >
-              Service details &rarr;
+              <span>Service details</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                &rarr;
+              </span>
             </Link>
           </div>
         </div>
@@ -159,13 +183,18 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setActiveIdx(idx)}
-                className="flex w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-[#125D60]"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#125D60]"
               >
                 <div className="flex items-baseline gap-4">
                   <span className="text-[13px] font-semibold text-[#125D60] tabular-nums">
                     {item.num}
                   </span>
-                  <span className="text-[18px] font-medium text-[#202422]">
+                  <span
+                    className={cn(
+                      "text-[18px] transition-colors",
+                      isOpen ? "font-semibold text-[#202422]" : "font-medium text-[#202422]"
+                    )}
+                  >
                     {item.title}
                   </span>
                 </div>
@@ -176,29 +205,40 @@ export function ServiceExplorer({ items }: { items: ServiceExplorerItem[] }) {
                 )}
               </button>
 
-              {isOpen && (
-                <div className="nv-fade-swap pb-5">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4]">
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.imageAlt}
-                      fill
-                      loading="eager"
-                      className="object-cover"
-                      sizes="92vw"
-                    />
-                  </div>
-                  <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#626A65]">
-                    {item.shortDesc}
-                  </p>
-                  <div className="mt-3">
-                    <Link href={item.href} className="group nv-link">
-                      <span>Explore {item.title}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+              <div
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-250 ease-out",
+                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                )}
+              >
+                <div className="overflow-hidden">
+                  <div className="pb-5">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4]">
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.imageAlt}
+                        fill
+                        loading="eager"
+                        className="object-cover"
+                        sizes="92vw"
+                      />
+                    </div>
+                    <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#626A65]">
+                      {item.shortDesc}
+                    </p>
+                    <div className="mt-3">
+                      <Link
+                        href={item.href}
+                        tabIndex={isOpen ? 0 : -1}
+                        className="group nv-link"
+                      >
+                        <span>Explore {item.title}</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}

@@ -137,7 +137,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
 
           <div className="border border-[#D9DEDA] bg-white p-6 sm:p-8 lg:col-span-7 lg:p-10">
             {referenceCode ? (
-              <div>
+              <div className="nv-fade-swap">
                 <CheckCircle2
                   className="h-7 w-7 text-[#125D60]"
                   aria-hidden="true"
