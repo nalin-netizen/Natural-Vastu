@@ -113,25 +113,28 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Section 01 — Fresh Architectural Editorial Hero + Wide Panoramic Photograph */}
-      <section className="w-full border-b border-[#D9DEDA] bg-white">
-        <div className="nv-container pt-8 pb-8 lg:pt-12 lg:pb-10">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <h1 className="nv-hero-heading text-[#202422]">
+      {/* Section 01 — 50/50 Half Content, Half Architectural Image Hero */}
+      <section className="w-full border-b border-[#D9DEDA] bg-[#F8F7F4]">
+        <div className="grid w-full grid-cols-1 lg:min-h-[600px] lg:grid-cols-2">
+          {/* Left Half — Editorial Content */}
+          <div className="flex flex-col justify-between px-[18px] py-10 sm:px-8 sm:py-12 lg:py-14 lg:pr-12 lg:pl-[max(56px,calc((100vw-1360px)/2+56px))] xl:pr-16">
+            <div>
+              <p className="nv-eyebrow">
+                Vastu &amp; Astrology Consultancy · Since {settings.journey_start_year}
+              </p>
+
+              <h1 className="nv-hero-heading mt-5 text-[#202422]">
                 Better spaces.
                 <br />
                 Balanced living.
               </h1>
-            </div>
 
-            <div className="lg:col-span-5">
-              <p className="max-w-md text-[15.5px] leading-relaxed text-[#626A65] sm:text-[16px]">
+              <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#626A65] sm:text-[16.5px]">
                 Personalized Vastu and Astrology consultancy for homes, businesses
                 and industrial spaces.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <LinkButton href="/book-consultation" variant="primary" arrow="up-right">
                   Book a consultation
                 </LinkButton>
@@ -140,17 +143,20 @@ export default function HomePage() {
                 </LinkButton>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="nv-container pb-10 lg:pb-14">
-          <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#F8F7F4] sm:aspect-[16/9] lg:aspect-[21/9]">
+            <div className="mt-10 border-t border-[#D9DEDA] pt-4 text-[13px] text-[#626A65]">
+              Residential · Commercial · Industrial · Plot &amp; Property
+            </div>
+          </div>
+
+          {/* Right Half — Full-Bleed Architectural Photograph */}
+          <div className="relative min-h-[300px] w-full overflow-hidden border-t border-[#D9DEDA] bg-[#E8E5DE] sm:min-h-[400px] lg:min-h-full lg:border-t-0 lg:border-l">
             <Image
               src={settings.hero_image_url || "/images/hero-indian-home.jpg"}
               alt="Contemporary Indian residence in natural sandstone, timber louvers, and sunlit greenery"
               fill
               className="nv-hero-reveal object-cover object-center"
-              sizes="(max-width: 768px) 94vw, (max-width: 1360px) 92vw, 1248px"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               priority
             />
           </div>
