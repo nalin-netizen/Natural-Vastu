@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { LogoLockup } from "@/components/brand/LogoLockup";
 import { formatPhoneHref } from "@/lib/utils";
 import type { ServiceRecord, WebsiteSettings } from "@/types/database";
@@ -27,7 +28,11 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
               }
               variant="dark"
             />
-            <p className="mt-4 text-[13.5px] leading-relaxed text-[#C9D6D2]">
+            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-[#C9D6D2]">
+              Personalized Vastu &amp; Astrology consultancy for residential,
+              commercial, and industrial spaces.
+            </p>
+            <p className="mt-2 text-[12.5px] text-[#B6C7C2]">
               {settings.city}, {settings.state} · Since {settings.journey_start_year}
             </p>
           </div>
@@ -96,21 +101,27 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
               Contact
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[#E9EFEF]">
-              <li>
-                {settings.address_line}, {settings.city}, {settings.state} –{" "}
-                {settings.postal_code}.
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
+                <span>
+                  {settings.address_line}, {settings.city}, {settings.state} –{" "}
+                  {settings.postal_code}.
+                </span>
               </li>
-              <li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
                 <a href={formatPhoneHref(settings.phone_primary)} className="hover:text-white">
                   {settings.phone_primary}
                 </a>
               </li>
-              <li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
                 <a href={formatPhoneHref(settings.phone_secondary)} className="hover:text-white">
                   {settings.phone_secondary}
                 </a>
               </li>
-              <li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
                 <a href={`mailto:${settings.email_official}`} className="break-all hover:text-white">
                   {settings.email_official}
                 </a>

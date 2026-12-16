@@ -46,7 +46,7 @@ export function ProductsCatalogueClient({
           <button
             type="button"
             onClick={() => setActiveCategory("")}
-            className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+            className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
               !activeCategory
                 ? "border-[#125D60] bg-[#125D60] text-white"
                 : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
@@ -59,7 +59,7 @@ export function ProductsCatalogueClient({
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.slug)}
-              className={`rounded-[4px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+              className={`rounded-[2px] border px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
                 activeCategory === cat.slug
                   ? "border-[#125D60] bg-[#125D60] text-white"
                   : "border-[#D9DEDA] bg-white text-[#1D211F] hover:border-[#125D60]"
@@ -81,7 +81,7 @@ export function ProductsCatalogueClient({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
             aria-label="Search Vastu products"
-            className="w-64 rounded-[4px] border border-[#D9DEDA] bg-[#F7F6F2] py-2 pr-3 pl-9 text-[14px] text-[#1D211F] focus:border-[#125D60] focus:bg-white focus:outline-none"
+            className="w-64 rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] py-2 pr-3 pl-9 text-[14px] text-[#1D211F] focus:border-[#125D60] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -115,30 +115,30 @@ export function ProductsCatalogueClient({
           </div>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
             <article
               key={product.id}
-              className="flex flex-col justify-between rounded-[2px] border border-[#D9DEDA] bg-white p-5"
+              className="group flex flex-col justify-between border-b border-[#D9DEDA] pb-6"
             >
               <div>
                 <Link href={`/products/${product.slug}`} className="block">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F2]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
                     <Image
                       src={product.image_url}
                       alt={product.name}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       sizes="(max-width: 768px) 100vw, 31vw"
                     />
                   </div>
                 </Link>
                 {product.category_name && (
-                  <p className="mt-4 text-[12.5px] font-medium text-[#125D60]">
+                  <p className="nv-eyebrow mt-4 text-[#125D60]">
                     {product.category_name}
                   </p>
                 )}
-                <h2 className="nv-h4 mt-1 text-[#1D211F]">
+                <h2 className="nv-h4 mt-1.5 text-[#1D211F]">
                   <Link href={`/products/${product.slug}`} className="hover:text-[#125D60]">
                     {product.name}
                   </Link>
@@ -153,7 +153,7 @@ export function ProductsCatalogueClient({
                 )}
               </div>
 
-              <div className="mt-5 border-t border-[#D9DEDA] pt-4">
+              <div className="mt-5 pt-2">
                 <Link href={`/products/${product.slug}`} className="nv-link text-[14px]">
                   <span>
                     {product.show_price && product.optional_price !== null

@@ -14,18 +14,18 @@ export function ConsultationCtaBanner({
   primaryHref = "/book-consultation",
   primaryLabel = "Book a consultation",
   secondaryHref = "/contact",
-  secondaryLabel = "Contact us",
+  secondaryLabel = "Or contact our Kanpur desk",
 }: ConsultationCtaBannerProps) {
   return (
-    <section className="border-t border-[#D9DEDA] bg-[#173C3B] py-14 text-white lg:py-16">
+    <section className="border-t border-[#D9DEDA] bg-[#173C3B] py-14 text-white lg:py-18">
       <div className="nv-container">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <h2 className="nv-h2 max-w-xl text-white">{heading}</h2>
+          <h2 className="nv-editorial-h2 max-w-xl text-white">{heading}</h2>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-6">
             <Link
               href={primaryHref}
-              className="group inline-flex h-[48px] items-center gap-2 rounded-[4px] bg-white px-6 text-[14px] font-medium whitespace-nowrap text-[#173C3B] transition-colors duration-200 hover:bg-[#F7F6F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group inline-flex h-[48px] items-center gap-2 rounded-[2px] bg-white px-6 text-[14px] font-medium whitespace-nowrap text-[#173C3B] transition-colors duration-200 hover:bg-[#F7F6F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>{primaryLabel}</span>
               <ArrowUpRight
@@ -35,7 +35,7 @@ export function ConsultationCtaBanner({
             </Link>
             <Link
               href={secondaryHref}
-              className="inline-flex h-[48px] items-center justify-center rounded-[4px] border border-white/30 px-6 text-[14px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="border-b border-white/40 pb-0.5 text-[14px] font-medium whitespace-nowrap text-white/90 transition-colors duration-200 hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {secondaryLabel}
             </Link>

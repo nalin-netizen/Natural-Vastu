@@ -25,7 +25,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseStyles =
-  "group inline-flex items-center justify-center gap-2 rounded-[4px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
+  "group inline-flex items-center justify-center gap-2 rounded-[2px] font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
 
 function ArrowIcon({ arrow }: { arrow: ButtonArrow }) {
   if (arrow === "up-right") {

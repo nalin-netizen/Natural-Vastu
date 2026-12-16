@@ -4,15 +4,16 @@
   --nv-teal-primary: #125D60;
   --nv-teal-deep: #173C3B;
   --nv-warm-ivory: #F7F6F2;
+  --nv-soft-stone: #E8E5DE;
   --nv-white: #FFFFFF;
   --nv-text-primary: #1D211F;
   --nv-text-secondary: #626A65;
   --nv-border: #D9DEDA;
   --nv-border-dark: rgba(255, 255, 255, 0.18);
 
-  --nv-container-max: 1360px;
-  --nv-transition: 200ms ease;
-  --nv-transition-img: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-container-max: 1440px;
+  --nv-transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-transition-img: 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -36,7 +37,7 @@
   }
 
   body {
-    font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--nv-text-primary);
     background-color: var(--nv-white);
     line-height: 1.62;
@@ -55,8 +56,8 @@
   max-width: var(--nv-container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 @media (min-width: 768px) {
@@ -74,76 +75,98 @@
 }
 
 .font-editorial {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-instrument), Georgia, serif;
 }
 
 .nv-eyebrow {
-  font-size: 0.75rem; /* 12px */
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--nv-teal-primary);
+  color: var(--nv-text-secondary);
 }
 
-/* V4.0 Editorial Scale: Cormorant Garamond selectively + Plus Jakarta Sans UI */
+/* V7.0 Editorial Scale: Instrument Serif for Hero & select major anchors; DM Sans for UI & readability */
 .nv-hero-heading {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2.75rem, 1.8rem + 2.75vw, 5.125rem); /* 44px -> 82px */
-  line-height: 0.98;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2.375rem, 1.65rem + 2.8vw, 5.125rem); /* 38px -> 82px */
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.nv-h1 {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2.125rem, 1.5rem + 2vw, 3.875rem); /* 34px -> 62px */
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.nv-editorial-h2 {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-size: clamp(2rem, 1.45rem + 1.5vw, 3rem); /* 32px -> 48px */
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.nv-h2 {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.625rem); /* 28px -> 42px */
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.nv-h3 {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: clamp(1.25rem, 1.15rem + 0.32vw, 1.5625rem); /* 20px -> 25px */
+  line-height: 1.28;
   letter-spacing: -0.015em;
   font-weight: 500;
 }
 
-.nv-h1 {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2.25rem, 1.65rem + 2vw, 4rem); /* 36px -> 64px */
-  line-height: 1.04;
-  letter-spacing: -0.012em;
-  font-weight: 500;
-}
-
-.nv-h2 {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(1.875rem, 1.5rem + 1.15vw, 2.875rem); /* 30px -> 46px */
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-
-.nv-h3 {
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5625rem); /* 20px -> 25px */
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-
 .nv-h4 {
-  font-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.25rem); /* 17px -> 20px */
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: clamp(1.0625rem, 1.02rem + 0.18vw, 1.1875rem); /* 17px -> 19px */
   line-height: 1.35;
+  letter-spacing: -0.01em;
   font-weight: 500;
 }
 
 .nv-prose {
-  max-width: 60ch;
+  max-width: 58ch;
   color: var(--nv-text-secondary);
-  font-size: clamp(0.9375rem, 0.92rem + 0.12vw, 1.0625rem); /* 15px -> 17px */
-  line-height: 1.65;
+  font-size: clamp(0.9375rem, 0.92rem + 0.12vw, 1.03125rem); /* 15px -> 16.5px */
+  line-height: 1.66;
 }
 
 .nv-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--nv-teal-primary);
-  font-size: 0.9375rem;
+  color: var(--nv-text-primary);
+  font-size: 0.875rem;
   font-weight: 500;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
+  border-bottom: 1px solid var(--nv-border);
+  padding-bottom: 3px;
   transition: color var(--nv-transition), border-color var(--nv-transition);
 }
 
 .nv-link:hover {
-  color: var(--nv-teal-deep);
+  color: var(--nv-teal-primary);
+  border-color: var(--nv-teal-primary);
+}
+
+.nv-link:focus-visible {
+  outline: 2px solid var(--nv-teal-primary);
+  outline-offset: 4px;
 }
 
 .nv-btn-primary {
@@ -152,18 +175,27 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 4px;
+  border-radius: 2px;
   background-color: var(--nv-teal-primary);
   padding: 0 1.5rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--nv-white);
   white-space: nowrap;
-  transition: background-color var(--nv-transition);
+  transition: background-color var(--nv-transition), transform var(--nv-transition);
 }
 
 .nv-btn-primary:hover {
   background-color: var(--nv-teal-deep);
+}
+
+.nv-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.nv-btn-primary:focus-visible {
+  outline: 2px solid var(--nv-teal-primary);
+  outline-offset: 3px;
 }
 
 .nv-btn-secondary {
@@ -172,15 +204,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 4px;
-  border: 1px solid var(--nv-text-primary);
-  background-color: transparent;
-  padding: 0 1.5rem;
+  border-radius: 2px;
+  border: 1px solid var(--nv-border);
+  background-color: var(--nv-white);
+  padding: 0 1.4rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--nv-text-primary);
   white-space: nowrap;
-  transition: background-color var(--nv-transition), border-color var(--nv-transition), color var(--nv-transition);
+  transition: border-color var(--nv-transition), color var(--nv-transition), background-color var(--nv-transition);
 }
 
 .nv-btn-secondary:hover {
@@ -188,10 +220,15 @@
   color: var(--nv-teal-primary);
 }
 
+.nv-btn-secondary:focus-visible {
+  outline: 2px solid var(--nv-teal-primary);
+  outline-offset: 3px;
+}
+
 @keyframes nvHeroReveal {
   from {
     opacity: 0.92;
-    transform: scale(1.014);
+    transform: scale(1.018);
   }
   to {
     opacity: 1;
@@ -200,5 +237,18 @@
 }
 
 .nv-hero-reveal {
-  animation: nvHeroReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nvHeroReveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nvFadeIn {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nv-fade-swap {
+  animation: nvFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

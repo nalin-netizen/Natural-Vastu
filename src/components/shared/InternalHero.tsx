@@ -21,10 +21,10 @@ export function InternalHero({
   asideSlot,
 }: InternalHeroProps) {
   return (
-    <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] py-12 lg:py-16">
+      <section className="border-b border-[#D9DEDA] bg-[#F7F6F2] pt-10 pb-12 lg:pt-14 lg:pb-16">
       <div className="nv-container">
         <Breadcrumbs items={breadcrumbs} />
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
           <div className={imageUrl || asideSlot ? "lg:col-span-7" : "lg:col-span-9"}>
             {eyebrow && (
               <p className="nv-eyebrow mb-3 text-[#125D60]">{eyebrow}</p>
@@ -35,7 +35,7 @@ export function InternalHero({
 
           {imageUrl ? (
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D9DEDA] bg-white">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDEEE9]">
                 <Image
                   src={imageUrl}
                   alt={imageAlt || title}

@@ -125,12 +125,12 @@ export default async function ProductDetailPage({
           {related.length > 0 && (
             <div className="mt-14 border-t border-[#D9DEDA] pt-10">
               <h2 className="nv-h3 text-[#1D211F]">Related Vastu products</h2>
-              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
                 {related.map((item) => (
                   <Link
                     key={item.id}
                     href={`/products/${item.slug}`}
-                    className="group rounded-[2px] border border-[#D9DEDA] p-5 hover:border-[#125D60]"
+                    className="group p-5 transition-colors hover:bg-[#F7F6F2]/70"
                   >
                     <h3 className="nv-h4 text-[#1D211F] group-hover:text-[#125D60]">
                       {item.name}

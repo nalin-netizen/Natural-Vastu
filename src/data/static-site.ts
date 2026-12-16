@@ -543,7 +543,7 @@ export const ARTICLES: ArticleRecord[] = [
       "Practical ways directional and spatial imbalances can be addressed in completed apartments and commercial spaces without structural changes.",
     content:
       "Many homeowners and business operators move into finished buildings where structural alterations are neither permitted nor practical. Modern Vastu consultancy recognizes this reality and focuses on non-demolition remedies.\n\nDepending on the property layout and directional findings, non-structural solutions may involve thoughtful room re-purposing, direction-aligned colour choices, lighting adjustments, elemental balancing, and carefully selected traditional Vastu products such as directional strips or pyramids.\n\nEvery space has unique constraints, which is why remedies are always customized after reviewing the specific floor plan.",
-    cover_image_url: "/images/service-dosh-nivaran.jpg",
+    cover_image_url: "/images/insight-remedies.jpg",
     author_name: "Ajay Gaurh",
     reading_time_minutes: 4,
     published_at: "2026-01-10T00:00:00.000Z",

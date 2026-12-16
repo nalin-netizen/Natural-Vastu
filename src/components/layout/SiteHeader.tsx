@@ -21,7 +21,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Expertise", href: "/services", hasDropdown: true },
+    { label: "Services", href: "/services", hasDropdown: true },
     { label: "Products", href: "/products" },
     { label: "Learning", href: "/courses" },
     { label: "Insights", href: "/insights" },
@@ -158,9 +158,9 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <Link
             href="/book-consultation"
-            className="group hidden h-[42px] items-center justify-center gap-1.5 rounded-[4px] bg-[#125D60] px-4.5 text-[13.5px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
+            className="group hidden h-[42px] items-center justify-center gap-1.5 rounded-[2px] bg-[#125D60] px-4.5 text-[13.5px] font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-[#173C3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
           >
-            <span>Book a consultation</span>
+            <span>Book a Consultation</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -169,7 +169,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#D9DEDA] text-[#1D211F] transition-colors hover:border-[#125D60] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#D9DEDA] text-[#1D211F] transition-colors hover:border-[#125D60] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -229,7 +229,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 onClick={() => setMobileOpen(false)}
                 className="nv-btn-primary w-full"
               >
-                <span>Book a consultation</span>
+                <span>Book a Consultation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

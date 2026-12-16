@@ -52,10 +52,10 @@ export default function CoursesPage() {
               {courses.map((course) => (
                 <article
                   key={course.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-[2px] border border-[#D9DEDA] bg-white"
+                  className="flex flex-col justify-between border-t border-b border-[#D9DEDA] bg-white pb-8 md:border md:pb-0"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full bg-[#F7F6F2]">
+                    <div className="relative aspect-[16/10] w-full bg-[#EDEEE9]">
                       <Image
                         src={course.image_url}
                         alt={course.title}
@@ -64,13 +64,13 @@ export default function CoursesPage() {
                         sizes="(max-width: 768px) 100vw, 48vw"
                       />
                     </div>
-                    <div className="p-7">
+                    <div className="py-6 md:p-7">
                       {course.mode_of_learning && (
-                        <p className="text-[13px] font-medium text-[#125D60]">
+                        <p className="nv-eyebrow text-[#125D60]">
                           {course.mode_of_learning}
                         </p>
                       )}
-                      <h2 className="nv-h3 mt-1.5 text-[#1D211F]">{course.title}</h2>
+                      <h2 className="nv-h3 mt-2 text-[#1D211F]">{course.title}</h2>
                       <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
                         {course.short_description}
                       </p>
@@ -104,10 +104,10 @@ export default function CoursesPage() {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#D9DEDA] bg-[#F7F6F2] px-7 py-4">
+                  <div className="pt-2 md:border-t md:border-[#D9DEDA] md:bg-[#F7F6F2] md:px-7 md:py-4">
                     <Link
                       href={`/courses/${course.slug}`}
-                      className="inline-flex items-center justify-center rounded-[2px] bg-[#125D60] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#173C3B]"
+                      className="nv-btn-primary"
                     >
                       View program &amp; enquire
                     </Link>

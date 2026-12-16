@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FounderVisual } from "@/components/shared/FounderVisual";
 import { InternalHero } from "@/components/shared/InternalHero";
@@ -51,28 +52,24 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 border-t border-l border-[#D9DEDA] md:grid-cols-2">
-            <div className="border-r border-b border-[#D9DEDA] bg-[#F7F6F2] p-8">
-              <p className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
-                Our vision
-              </p>
-              <h3 className="nv-h3 mt-2 text-[#1D211F]">
+          <div className="mt-16 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-2 md:divide-x md:divide-y-0">
+            <div className="py-8 md:pr-10">
+              <p className="nv-eyebrow text-[#125D60]">Our vision</p>
+              <h3 className="nv-editorial-h2 mt-2 text-[#1D211F]">
                 Accessible, balanced and harmonious spaces
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
+              <p className="nv-prose mt-3">
                 To make practical and effective Vastu solutions accessible to everyone
                 and help people create balanced, comfortable and harmonious spaces.
               </p>
             </div>
 
-            <div className="border-r border-b border-[#D9DEDA] bg-[#F7F6F2] p-8">
-              <p className="text-[12px] font-medium tracking-wider text-[#125D60] uppercase">
-                Our mission
-              </p>
-              <h3 className="nv-h3 mt-2 text-[#1D211F]">
+            <div className="py-8 md:pl-10">
+              <p className="nv-eyebrow text-[#125D60]">Our mission</p>
+              <h3 className="nv-editorial-h2 mt-2 text-[#1D211F]">
                 Personalized guidance and quality remedies
               </h3>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-[#626A65]">
+              <p className="nv-prose mt-3">
                 To provide professional Vastu consultancy, innovative remedies and
                 quality Vastu products through personalized guidance and
                 customer-focused services.
@@ -84,33 +81,60 @@ export default function AboutPage() {
 
       <section className="border-y border-[#D9DEDA] bg-[#F7F6F2] py-16 lg:py-22">
         <div className="nv-container">
-          <div className="flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-end">
-            <div>
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
               <h2 className="nv-h2 text-[#1D211F]">Areas of consultancy</h2>
-              <p className="nv-prose mt-2">
+              <p className="nv-prose mt-3">
                 Structured Vastu assessment and remedy services tailored to each
                 property.
               </p>
+              <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
+                <Image
+                  src="/images/about-detail.jpg"
+                  alt="Warm architectural timber joinery and calm natural stone surfaces"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 92vw, 38vw"
+                />
+              </div>
+              <div className="mt-6">
+                <Link href="/services" className="group nv-link">
+                  <span>Explore all services</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
-            <Link href="/services" className="nv-link shrink-0 text-[14.5px]">
-              <span>View all services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
 
-          <div className="mt-4 grid grid-cols-1 border-t border-l border-[#D9DEDA] bg-white md:grid-cols-2 lg:grid-cols-3">
-            {services.map((svc) => (
-              <Link
-                key={svc.id}
-                href={`/services/${svc.slug}`}
-                className="border-r border-b border-[#D9DEDA] p-6 transition-colors hover:bg-[#F7F6F2]/60"
-              >
-                <h3 className="nv-h4 text-[#1D211F]">{svc.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#626A65]">
-                  {svc.short_description}
-                </p>
-              </Link>
-            ))}
+            <div className="divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] bg-white lg:col-span-7">
+              {services.map((svc, idx) => (
+                <Link
+                  key={svc.id}
+                  href={`/services/${svc.slug}`}
+                  className="group flex items-baseline justify-between gap-6 px-5 py-5 transition-colors hover:bg-[#F7F6F2]/70 sm:px-7"
+                >
+                  <div className="flex items-baseline gap-5">
+                    <span className="font-editorial text-[19px] text-[#125D60] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-[18px] font-medium text-[#1D211F] group-hover:text-[#125D60]">
+                        {svc.title}
+                      </h3>
+                      <p className="mt-1 text-[14px] text-[#626A65]">
+                        {svc.short_description}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#626A65] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#125D60]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

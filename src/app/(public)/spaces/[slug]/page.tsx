@@ -85,15 +85,18 @@ export default async function PropertySegmentPage({
 
               <div className="border-t border-[#D9DEDA] pt-7">
                 <h2 className="nv-h4 text-[#1D211F]">Applicable services</h2>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-4 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
                   {services.map((svc) => (
                     <Link
                       key={svc.id}
                       href={`/services/${svc.slug}`}
-                      className="flex items-center justify-between rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] px-4 py-3 text-[15px] font-medium text-[#1D211F] hover:border-[#125D60] hover:text-[#125D60]"
+                      className="group flex items-center justify-between py-3.5 text-[15px] font-medium text-[#1D211F] transition-colors hover:text-[#125D60]"
                     >
                       <span>{svc.title}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-4 w-4 text-[#626A65] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#125D60]"
+                        aria-hidden="true"
+                      />
                     </Link>
                   ))}
                 </div>
@@ -101,7 +104,7 @@ export default async function PropertySegmentPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="rounded-[2px] border border-[#D9DEDA] bg-[#F7F6F2] p-7">
+              <div className="border-t border-b border-[#D9DEDA] bg-[#F7F6F2] p-7 lg:border">
                 <h3 className="nv-h4 text-[#1D211F]">
                   Request a {segment.short_title} consultation
                 </h3>
@@ -111,7 +114,7 @@ export default async function PropertySegmentPage({
                 </p>
                 <Link
                   href={`/book-consultation?propertyType=${encodeURIComponent(propertyTypeLabel)}`}
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-[2px] bg-[#125D60] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#173C3B]"
+                  className="nv-btn-primary mt-6 w-full"
                 >
                   Book a consultation
                 </Link>
@@ -122,14 +125,16 @@ export default async function PropertySegmentPage({
           {others.length > 0 && (
             <div className="mt-14 border-t border-[#D9DEDA] pt-10">
               <h2 className="nv-h3 text-[#1D211F]">Other property segments</h2>
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
                 {others.map((o) => (
                   <Link
                     key={o.id}
                     href={`/spaces/${o.slug}`}
-                    className="rounded-[2px] border border-[#D9DEDA] p-5 hover:border-[#125D60]"
+                    className="group p-5 transition-colors hover:bg-[#F7F6F2]/70"
                   >
-                    <h3 className="nv-h4 text-[#1D211F]">{o.title}</h3>
+                    <h3 className="nv-h4 text-[#1D211F] group-hover:text-[#125D60]">
+                      {o.title}
+                    </h3>
                     <p className="mt-2 text-[14.5px] text-[#626A65]">{o.summary}</p>
                   </Link>
                 ))}
