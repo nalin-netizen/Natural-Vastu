@@ -80,6 +80,36 @@ export const SERVICE_DEEP_DETAILS: Record<string, ServiceDeepDetail> = {
     pricingNote:
       "Scope and fee are shared transparently after reviewing your property layout and whether an on-site visit is required.",
   },
+  "vastu-products": {
+    traditionalConcepts: [
+      {
+        title: "Vastu yantras",
+        detail:
+          "Traditional geometric yantras prepared for directional and spatial balancing.",
+      },
+      {
+        title: "Pyramids and strips",
+        detail:
+          "Used as non-demolition remedy elements, without structural modification to floors or walls.",
+      },
+    ],
+    methodology: [
+      "Review the property layout and directional zones.",
+      "Consider practical room and object-placement changes before recommending products.",
+      "Advise on suitable products and where each should be placed.",
+    ],
+    whatToExpect: [
+      "Guidance on whether any traditional Vastu products are genuinely needed.",
+      "Placement advice specific to your floor plan.",
+    ],
+    requiredInformation: [
+      "Floor plan with compass north indicated, if available",
+      "Property type and city",
+      "The product or concern you are enquiring about",
+    ],
+    pricingNote:
+      "Products are supplied on enquiry. Availability and price are confirmed directly by our team.",
+  },
   "energy-vastu": {
     traditionalConcepts: [
       {
@@ -186,6 +216,6 @@ export const SERVICE_DEEP_DETAILS: Record<string, ServiceDeepDetail> = {
       "Optional birth details if combined Astro-Vastu correlation is requested",
     ],
     pricingNote:
-      "Scope is scoped individually after reviewing layout complexity; submit a consultation request for details.",
+      "Scope and fee are agreed individually after reviewing the complexity of your layout.",
   },
 };

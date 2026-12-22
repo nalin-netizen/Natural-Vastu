@@ -1,59 +1,50 @@
-# Natural Vastu — Production Website & Admin CMS
+# Natural Vastu website
 
-Complete Next.js App Router website, consultation enquiry pipeline, enquiry-first Vastu product & course catalogue, educational insights, and dynamic Admin Dashboard for **Natural Vastu** (led by Ajay Gaurh, MCA — Kanpur, Uttar Pradesh, India).
+Static marketing and enquiry site for Natural Vastu, Kanpur. Next.js 15 (App Router, static export), React 19, strict TypeScript, Tailwind CSS v4.
 
-## Technology Stack
+There is no server, database or admin in this codebase. The earlier Supabase and admin backend was removed in commit `6bf3c4b`; recover it from git history if it is needed again.
 
-- **Frontend:** Next.js 15 (App Router), React 19, TypeScript (Strict), Tailwind CSS v4, Radix UI, Lucide Icons
-- **Forms & Validation:** React Hook Form + Zod (client & server validation)
-- **Backend & Database:**
-  - **Production:** Supabase PostgreSQL (with Row Level Security), Supabase Auth, Supabase Storage
-  - **Local Development Fallback:** Server-side SQLite (`node:sqlite` at `./data/natural-vastu.db`) so every CRUD route, enquiry workflow, and admin page operates persistently out of the box when Supabase credentials are not yet configured.
-- **Transactional Email:** Resend (`RESEND_API_KEY`)
-- **Testing:** Vitest + Testing Library
+## Develop
 
-## Quick Start (Local Development)
+```bash
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy environment template:
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Run development server:
-   ```bash
-   npm run dev
-   ```
-   - Public site: `http://localhost:3000`
-   - Admin login: `http://localhost:3000/admin/login` (initial local credentials in `.env.example` — change immediately before any deployment).
-
-## Production Supabase Setup
-
-1. Create a Supabase project and run the SQL migrations in order inside the Supabase SQL Editor (or via Supabase CLI `supabase db push`):
-   - `supabase/migrations/0001_initial_schema.sql`
-   - `supabase/migrations/0002_seed_data.sql`
-   - `supabase/migrations/0003_storage_buckets.sql`
-2. Create the initial Super Admin user in **Supabase Auth -> Users**, then insert a matching row in `public.admin_profiles`:
-   ```sql
-   INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
-   VALUES ('<AUTH_USER_UUID>', 'admin@naturalvastu.com', 'Ajay Gaurh', 'super_admin', TRUE);
-   ```
-3. Set all environment variables in `.env.local` / Vercel Project Settings:
-   - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `ADMIN_SESSION_SECRET` (64+ random chars)
-   - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ADMIN_NOTIFICATION_EMAIL`
-4. Deploy to Vercel (`vercel --prod` or Git integration).
-
-## Verification Commands
+## Check and build
 
 ```bash
 npm run typecheck
 npm run lint
-npm run test
+npm test
 npm run build
 ```
+
+The build writes `out/`, which `wrangler.jsonc` serves as Cloudflare static assets.
+
+## Environment
+
+Both values are public and are fixed at build time.
+
+| Variable | Effect |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap and social previews. |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Where enquiry forms POST JSON. When empty, visitors finish by sending a prefilled WhatsApp or email message. The forms say "sent" only after a 2xx response. |
+
+## Edit content
+
+| What | Where |
+|---|---|
+| Contact details, services, products, FAQs, articles, testimonials | `src/data/static-site.ts` |
+| Service detail pages | `src/data/vastu-service-details.ts` |
+| Professional course fees and modules | `src/data/courses-curriculum.ts` |
+| Founder profile | `src/data/founder.ts` |
+| Colours, type sizes, motion | `src/app/globals.css` |
+
+**Photographs:** put a JPG in `public/images/`, run `npm run images` to create the WebP sizes, then reference `/images/name.jpg`. Record its source in `docs/IMAGE_ASSET_INVENTORY.md`.
+
+**Products** show without a photograph until `image_url` is set to a genuine product photo.
+
+**Testimonials** appear on the homepage as soon as an approved entry exists; until then the section is not rendered.
+
+The client's original flyers, course PDF and portrait are in `docs/client-source/`, outside the public site.

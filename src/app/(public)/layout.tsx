@@ -1,27 +1,19 @@
-import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PageTransition } from "@/components/motion/PageTransition";
-import { RouteProgress } from "@/components/ui/RouteProgress";
-import { getWebsiteSettings, listServices } from "@/data/static-site";
+import { getWebsiteSettings } from "@/data/static-site";
+import { contact } from "@/lib/contact";
+import { SITE_URL } from "@/lib/site";
 
-export default function PublicLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const settings = getWebsiteSettings();
-  const services = listServices();
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-  const orgSchema = {
+  const organization = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: settings.company_name,
     description: settings.default_seo_description,
-    url: siteUrl,
+    url: SITE_URL,
     telephone: [settings.phone_primary, settings.phone_secondary],
     email: settings.email_official,
     address: {
@@ -37,24 +29,23 @@ export default function PublicLayout({
       name: settings.founder_name,
       jobTitle: settings.founder_profession,
     },
-    sameAs: [
-      settings.facebook_url,
-      settings.instagram_url,
-      settings.twitter_url,
-    ].filter(Boolean),
+    sameAs: contact.social.map((item) => item.href),
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Suspense fallback={null}>
-        <RouteProgress />
-      </Suspense>
-      <JsonLd data={orgSchema} />
-      <SiteHeader settings={settings} services={services} />
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main-content"
+        className="sr-only z-50 bg-teal px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <JsonLd data={organization} />
+      <SiteHeader />
       <main id="main-content" className="flex-1">
-        <PageTransition>{children}</PageTransition>
+        {children}
       </main>
-      <SiteFooter settings={settings} services={services} />
+      <SiteFooter />
     </div>
   );
 }

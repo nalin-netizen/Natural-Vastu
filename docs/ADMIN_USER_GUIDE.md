@@ -1,3 +1,5 @@
+> **Not current.** The admin described here was removed in commit `6bf3c4b`. Content is now edited in `src/data/`; see the README.
+
 # Natural Vastu — Admin User Guide
 
 ## Accessing the Admin Console

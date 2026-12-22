@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 import {
   listArticles,
   listCaseStudies,
@@ -11,7 +12,6 @@ import {
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://natural-vastu.work-ccb.workers.dev";
 
   const staticRoutes = [
     "",
@@ -40,9 +40,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...listCaseStudies().map((c) => `/case-studies/${c.slug}`),
   ];
 
-  const now = new Date("2026-12-15T00:00:00.000Z");
+  const now = new Date("2026-12-22T00:00:00.000Z");
   return [...staticRoutes, ...dynamicPaths].map((route) => ({
-    url: `${siteUrl}${route || "/"}`,
+    url: `${SITE_URL}${route}/`,
     lastModified: now,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1.0 : 0.8,

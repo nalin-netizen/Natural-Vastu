@@ -120,14 +120,3 @@ export const DIRECTION_ZONES: readonly DirectionZone[] = [
     gridCell: [0, 0],
   },
 ] as const;
-
-export function computeShortestCompassDelta(
-  currentAngle: number,
-  targetDegrees: number
-): number {
-  const normalizedCurrent = ((currentAngle % 360) + 360) % 360;
-  let delta = targetDegrees - normalizedCurrent;
-  if (delta > 180) delta -= 360;
-  if (delta < -180) delta += 360;
-  return currentAngle + delta;
-}

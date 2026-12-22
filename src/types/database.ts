@@ -222,7 +222,7 @@ export interface ProductRecord {
   full_description: string;
   usage_guidance: string | null;
   material_details: string | null;
-  image_url: string;
+  image_url: string | null;
   gallery_urls: string[];
   optional_price: number | null;
   show_price: boolean;

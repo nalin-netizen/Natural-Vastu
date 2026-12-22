@@ -1,88 +1,94 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
-import { InternalHero } from "@/components/shared/InternalHero";
+import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { ConsultationCta } from "@/components/shared/ConsultationCta";
+import { TextLink } from "@/components/ui/Button";
+import { Section, SectionHeading } from "@/components/ui/Layout";
+import { Photo } from "@/components/ui/Photo";
 import { listCaseStudies, listPropertySegments } from "@/data/static-site";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Natural Vastu",
+  title: "Consultation Scope & Inspiration",
   description:
-    "Client-approved residential, commercial, and industrial Vastu consultation studies documented by Natural Vastu.",
+    "Natural Vastu publishes client case studies only with permission. Explore our spatial scope across residential, commercial, industrial and plot properties.",
   alternates: { canonical: "/case-studies" },
 };
 
 export default function CaseStudiesPage() {
-  const caseStudies = listCaseStudies();
+  const studies = listCaseStudies();
   const segments = listPropertySegments();
 
   return (
     <>
-      <InternalHero
-        eyebrow="Consultation case studies"
-        title="How Natural Vastu approaches spaces"
-        description="We publish property case studies only with explicit client permission. Where client studies are withheld for privacy, we share the scope we follow across property types."
-        breadcrumbs={[{ label: "Case Studies" }]}
+      <EditorialHero
+        eyebrow={studies.length ? "Case Studies" : "Spaces & Educational Scope"}
+        title={studies.length ? "Published case studies" : "Spaces and consultation scope"}
+        description={
+          studies.length
+            ? "Client-approved spatial studies documented with permission."
+            : "Client floor plans and property visits remain strictly confidential unless expressly permitted. Below is how each property category is evaluated."
+        }
+        breadcrumbs={[{ label: "Case studies" }]}
+        image={{
+          src: "/images/about-interior.jpg",
+          alt: "Calm residential space used to illustrate daylight and spatial circulation",
+        }}
+        caption={
+          studies.length
+            ? "Verified consultation studies."
+            : "Architectural reference imagery shown for educational illustration, never presented as completed client homes."
+        }
       />
 
-      <section className="bg-white py-16 lg:py-22">
-        <div className="nv-container">
-          {caseStudies.length === 0 ? (
-            <div className="space-y-8">
-              <div className="max-w-2xl">
-                <h2 className="nv-h2 text-[#202422]">
-                  Consultancy scope across property types
-                </h2>
-                <p className="nv-prose mt-3">
-                  Client floor plans and property assessments are kept confidential.
-                  Explore our assessment scope across residential, commercial,
-                  industrial, and plot properties below, or book a consultation to
-                  discuss your specific layout.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-2 md:divide-x md:divide-y-0">
-                {segments.map((seg) => (
-                  <Link
-                    key={seg.id}
-                    href={`/spaces/${seg.slug}`}
-                    className="bg-[#F8F7F4] p-7 transition-colors hover:bg-white"
-                  >
-                    <h3 className="nv-h4 text-[#202422]">{seg.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#626A65]">
-                      {seg.consultation_scope}
-                    </p>
+      {studies.length > 0 ? (
+        <Section tone="white">
+          <ul className="border-t border-line">
+            {studies.map((s) => (
+              <li
+                key={s.id}
+                className="grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-[2fr_3fr]"
+              >
+                <h2 className="type-sub">{s.title}</h2>
+                <p className="max-w-[60ch] text-muted">{s.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : (
+        <Section tone="white">
+          <SectionHeading
+            eyebrow="Confidential Practice"
+            title="Educational overview by property category"
+            description="Select any property category to review what Ajay Gaurh evaluates during an assessment."
+          />
+          <div className="grid gap-8 md:grid-cols-2">
+            {segments.map((segment) => (
+              <article
+                key={segment.id}
+                className="flex flex-col border border-line bg-ivory p-6"
+              >
+                <Photo
+                  src={segment.image_url}
+                  alt={segment.title}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="aspect-[16/9] border border-line"
+                />
+                <h2 className="type-sub mt-5">
+                  <Link href={`/spaces/${segment.slug}`} className="hover:text-teal">
+                    {segment.title}
                   </Link>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {caseStudies.map((cs) => (
-                <Link
-                  key={cs.id}
-                  href={`/case-studies/${cs.slug}`}
-                  className="group border border-[#D9DEDA] bg-white p-6 transition-colors hover:border-[#125D60]"
-                >
-                  <p className="text-[12.5px] font-medium text-[#125D60]">
-                    {cs.property_segment}
-                  </p>
-                  <h2 className="nv-h4 mt-1.5 text-[#202422] group-hover:text-[#125D60]">
-                    {cs.title}
-                  </h2>
-                  {cs.location && (
-                    <p className="mt-1 text-[13.5px] text-[#626A65]">{cs.location}</p>
-                  )}
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#626A65]">
-                    {cs.summary}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+                </h2>
+                <p className="type-small mt-2 flex-1 text-muted">{segment.consultation_scope}</p>
+                <TextLink href={`/spaces/${segment.slug}`} className="mt-5">
+                  {`Explore ${segment.title}`}
+                </TextLink>
+              </article>
+            ))}
+          </div>
+        </Section>
+      )}
 
-      <ConsultationCtaBanner />
+      <ConsultationCta />
     </>
   );
 }

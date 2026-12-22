@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { InternalHero } from "@/components/shared/InternalHero";
+import { LegalPage } from "@/components/shared/LegalPage";
 import { getWebsiteSettings } from "@/data/static-site";
+import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Natural Vastu",
-  description:
-    "How Natural Vastu collects, protects, and uses customer enquiry details and property documents.",
+  title: "Privacy policy",
+  description: "How Natural Vastu collects, protects, and uses enquiry details and property documents.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -13,53 +13,35 @@ export default function PrivacyPolicyPage() {
   const settings = getWebsiteSettings();
 
   return (
-    <>
-      <InternalHero
-        eyebrow="Legal"
-        title="Privacy Policy"
-        description="How Natural Vastu handles your personal contact information and uploaded property floor plans or photographs."
-        breadcrumbs={[{ label: "Privacy Policy" }]}
-      />
-
-      <section className="bg-white py-16 lg:py-24">
-        <div className="nv-container max-w-4xl space-y-8 text-[16px] leading-relaxed text-[#626A65]">
-          <div>
-            <h2 className="nv-h4 text-[#202422]">1. Information We Collect</h2>
-            <p className="mt-2">
-              When you submit a consultation, product, course, or contact enquiry on{" "}
-              {settings.company_name}, we collect the information you voluntarily provide,
-              such as your full name, phone number, email address, city, property type,
-              enquiry notes, and any floor plans or property photographs you upload.
-            </p>
-          </div>
-          <div>
-            <h2 className="nv-h4 text-[#202422]">2. Purpose of Use</h2>
-            <p className="mt-2">
-              Your details and property documents are used strictly to evaluate your
-              enquiry, communicate with you regarding consultation scheduling or
-              product/course requests, and maintain internal consultancy records. We do
-              not sell or rent personal data or property layouts to third parties.
-            </p>
-          </div>
-          <div>
-            <h2 className="nv-h4 text-[#202422]">3. Document Confidentiality</h2>
-            <p className="mt-2">
-              Floor plans and property photographs uploaded via our booking form are
-              stored in private access-controlled storage accessible only to authorized
-              administrators of {settings.company_name}. Client testimonials, names, or
-              property images are never published without explicit consent.
-            </p>
-          </div>
-          <div>
-            <h2 className="nv-h4 text-[#202422]">4. Contact &amp; Data Requests</h2>
-            <p className="mt-2">
-              To request correction or deletion of your enquiry information, contact us
-              at {settings.email_official} or write to {settings.address_line},{" "}
-              {settings.city}, {settings.state} – {settings.postal_code}.
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
+    <LegalPage
+      title="Privacy policy"
+      description="How we handle your contact details and any property documents you share with us."
+      sections={[
+        {
+          heading: "1. Information we collect",
+          body: `When you send ${settings.company_name} a consultation, product, course, or contact enquiry, we receive the information you voluntarily provide, such as your full name, phone number, email address, city, property type, enquiry notes, and any floor plans or property photographs you choose to share by email or WhatsApp.`,
+        },
+        {
+          heading: "2. Purpose of use",
+          body: "Your details and property documents are used strictly to evaluate your enquiry, communicate with you regarding consultation scheduling or product and course requests, and maintain internal consultancy records. We do not sell or rent personal data or property layouts to third parties.",
+        },
+        {
+          heading: "3. Document confidentiality",
+          body: `Floor plans and property photographs are used only by ${settings.company_name} for your enquiry. Client testimonials, names, or property images are never published without explicit consent.`,
+        },
+        {
+          heading: "4. Contact and data requests",
+          body: (
+            <>
+              To request correction or deletion of your enquiry information, contact us at{" "}
+              <a href={contact.emailHref} className="text-teal underline underline-offset-4">
+                {settings.email_official}
+              </a>{" "}
+              or write to {contact.address}.
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

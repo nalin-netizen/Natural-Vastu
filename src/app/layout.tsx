@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { getWebsiteSettings } from "@/data/static-site";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const manrope = Manrope({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 export function generateMetadata(): Metadata {
   const settings = getWebsiteSettings();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: settings.default_seo_title,
       template: `%s | ${settings.company_name}`,
     },
     description: settings.default_seo_description,
     icons: {
-      icon: settings.favicon_url || "/images/natural-vastu-logo.png",
+      icon: settings.favicon_url,
     },
     openGraph: {
       type: "website",
@@ -51,10 +50,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={manrope.variable}>
-      <body className="min-h-screen bg-[#F8F6F0] text-[#202622] antialiased">
-        {children}
-      </body>
+    <html lang="en" className={dmSans.variable}>
+      <body className="min-h-screen bg-ivory text-ink antialiased">{children}</body>
     </html>
   );
 }
