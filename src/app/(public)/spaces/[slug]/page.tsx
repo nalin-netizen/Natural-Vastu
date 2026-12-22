@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const segment = getPropertySegmentBySlug(slug);
-  if (!segment) return { title: "Space Not Found" };
+  if (!segment) return { title: "Consultation Scope Not Found" };
   return {
     title: `${segment.title} | Natural Vastu`,
     description: segment.summary,
@@ -56,15 +56,15 @@ export default async function PropertySegmentPage({
   return (
     <>
       <InternalHero
-        eyebrow={`${propertyTypeLabel} · Spaces We Serve`}
+        eyebrow={`${propertyTypeLabel} · Vastu Consultation Scope`}
         title={segment.title}
         description={segment.summary}
         breadcrumbs={[
-          { label: "Expertise", href: "/services" },
+          { label: "Vastu Services", href: "/services" },
           { label: segment.title },
         ]}
-        imageUrl={segment.image_url}
-        imageAlt={segment.title}
+        imageUrl="/images/service-vastu-visit.jpg"
+        imageAlt={`Directional floor plan assessment for ${segment.title}`}
       />
 
       <section className="bg-white py-16 lg:py-22">
@@ -72,29 +72,29 @@ export default async function PropertySegmentPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-8">
               <div>
-                <h2 className="nv-h3 text-[#202422]">
-                  Key considerations for {segment.title}
+                <h2 className="nv-h3 text-[#202622]">
+                  Key Vastu considerations for {segment.title}
                 </h2>
                 <p className="nv-prose mt-3">{segment.requirements_overview}</p>
               </div>
 
-              <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h3 text-[#202422]">Consultation scope</h2>
+              <div className="border-t border-[#DDDCD4] pt-7">
+                <h2 className="nv-h3 text-[#202622]">Consultation scope</h2>
                 <p className="nv-prose mt-3">{segment.consultation_scope}</p>
               </div>
 
-              <div className="border-t border-[#D9DEDA] pt-7">
-                <h2 className="nv-h4 text-[#202422]">Applicable services</h2>
-                <div className="mt-4 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+              <div className="border-t border-[#DDDCD4] pt-7">
+                <h2 className="nv-h4 text-[#202622]">Applicable services</h2>
+                <div className="mt-4 divide-y divide-[#DDDCD4] border-t border-b border-[#DDDCD4]">
                   {services.map((svc) => (
                     <Link
                       key={svc.id}
                       href={`/services/${svc.slug}`}
-                      className="group flex items-center justify-between py-3.5 text-[15px] font-medium text-[#202422] transition-colors hover:text-[#125D60]"
+                      className="group flex items-center justify-between py-3.5 text-[15px] font-medium text-[#202622] transition-colors hover:text-[#125D60]"
                     >
                       <span>{svc.title}</span>
                       <ArrowRight
-                        className="h-4 w-4 text-[#626A65] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#125D60]"
+                        className="h-4 w-4 text-[#646B65] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#125D60]"
                         aria-hidden="true"
                       />
                     </Link>
@@ -104,11 +104,11 @@ export default async function PropertySegmentPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="border-t border-b border-[#D9DEDA] bg-[#F8F7F4] p-7 lg:border">
-                <h3 className="nv-h4 text-[#202422]">
+              <div className="border border-[#DDDCD4] bg-[#F8F6F0] p-7">
+                <h3 className="nv-h4 text-[#202622]">
                   Request a {segment.short_title} consultation
                 </h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-[#626A65]">
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[#646B65]">
                   Share your floor plan or site details for a personalized
                   consultation.
                 </p>
@@ -116,26 +116,26 @@ export default async function PropertySegmentPage({
                   href={`/book-consultation?propertyType=${encodeURIComponent(propertyTypeLabel)}`}
                   className="nv-btn-primary mt-6 w-full"
                 >
-                  Book a consultation
+                  Book a Consultation
                 </Link>
               </div>
             </aside>
           </div>
 
           {others.length > 0 && (
-            <div className="mt-14 border-t border-[#D9DEDA] pt-10">
-              <h2 className="nv-h3 text-[#202422]">Other property segments</h2>
-              <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="mt-14 border-t border-[#DDDCD4] pt-10">
+              <h2 className="nv-h3 text-[#202622]">Other consultation categories</h2>
+              <div className="mt-6 grid grid-cols-1 divide-y divide-[#DDDCD4] border-t border-b border-[#DDDCD4] md:grid-cols-3 md:divide-x md:divide-y-0">
                 {others.map((o) => (
                   <Link
                     key={o.id}
                     href={`/spaces/${o.slug}`}
-                    className="group p-5 transition-colors hover:bg-[#F8F7F4]/70"
+                    className="group p-5 transition-colors hover:bg-[#F8F6F0]"
                   >
-                    <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">
+                    <h3 className="nv-h4 text-[#202622] group-hover:text-[#125D60]">
                       {o.title}
                     </h3>
-                    <p className="mt-2 text-[14.5px] text-[#626A65]">{o.summary}</p>
+                    <p className="mt-2 text-[14.5px] text-[#646B65]">{o.summary}</p>
                   </Link>
                 ))}
               </div>

@@ -97,6 +97,16 @@ export default function BookConsultationPage() {
                       {settings.email_official}
                     </a>
                   </li>
+                  <li className="pt-2">
+                    <a
+                      href={`https://wa.me/${settings.phone_primary.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Natural Vastu, I would like to book a Vastu consultation.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#125D60] underline underline-offset-4 hover:text-[#173C3B]"
+                    >
+                      <span>Message on WhatsApp</span>
+                    </a>
+                  </li>
                 </ul>
               </div>
             </aside>

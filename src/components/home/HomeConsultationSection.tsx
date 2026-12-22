@@ -25,12 +25,10 @@ const PROPERTY_OPTIONS = [
 ] as const;
 
 const inputClass =
-  "mt-1.5 h-12 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none";
+  "mt-1.5 h-12 w-full rounded-[3px] border border-[#DDDCD4] bg-white px-3.5 text-[15px] text-[#202622] transition-colors duration-160 focus:border-[#125D60] focus:outline-none";
 
 /**
- * V12 Section 22 — Interactive Deep-Teal Consultation Section:
- * "Let's understand your space."
- * Preserves dispatchStaticEnquiry, mailto fallback, and Zod validation.
+ * V13.0 Deep Forest Teal Final Consultation Section & Enquiry Form.
  */
 export function HomeConsultationSection({ services }: { services: string[] }) {
   const [serverError, setServerError] = useState<string | null>(null);
@@ -109,24 +107,52 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
   return (
     <section
       id="consultation-enquiry"
-      className="border-t border-white/18 bg-[#173C3B] py-16 text-white lg:py-24"
+      className="relative overflow-hidden border-t border-[#A68A55]/45 bg-[#173C3B] py-16 text-white lg:py-24"
     >
-      <div className="nv-container">
+      {/* Subtle geometric directional motif */}
+      <svg
+        viewBox="0 0 260 260"
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -left-16 hidden h-80 w-80 opacity-12 lg:block"
+      >
+        <circle cx="130" cy="130" r="110" fill="none" stroke="#A68A55" strokeWidth="1" />
+        <circle cx="130" cy="130" r="76" fill="none" stroke="#FFFFFF" strokeWidth="0.75" strokeDasharray="3 4" />
+        <line x1="130" y1="10" x2="130" y2="250" stroke="#FFFFFF" strokeWidth="0.75" />
+        <line x1="10" y1="130" x2="250" y2="130" stroke="#FFFFFF" strokeWidth="0.75" />
+      </svg>
+
+      <div className="nv-container relative z-10">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <p className="text-[12px] font-medium tracking-[0.1em] text-[#A9D5D6] uppercase">
+            <p className="text-[12px] font-semibold tracking-[0.1em] text-[#E9E2D5] uppercase">
               Consultation
             </p>
             <h2 className="nv-h2 mt-2 text-white">
-              Let&apos;s understand your space.
+              A better understanding of your space begins with a conversation.
             </h2>
             <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#D7E4E1]">
-              Select your property context, required service, and contact details.
-              Consultation schedules are coordinated personally after reviewing your
-              layout and requirements.
+              Connect with Natural Vastu for personalized consultation and guidance.
+              Share your property category, required service, and contact details below.
             </p>
 
-            <div className="mt-8 space-y-2.5 border-t border-white/18 pt-6 text-[14px] text-[#C9D6D2]">
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/book-consultation"
+                className="inline-flex h-11 items-center gap-2 rounded-[3px] bg-white px-5 text-[14px] font-semibold text-[#173C3B] transition-colors hover:bg-[#F8F6F0]"
+              >
+                <span>Book Your Consultation</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
+                className="inline-flex h-11 items-center gap-2 rounded-[3px] border border-white/40 px-5 text-[14px] font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call Us</span>
+              </a>
+            </div>
+
+            <div className="mt-8 space-y-2 border-t border-white/18 pt-6 text-[14px] text-[#D7E4E1]">
               <p>
                 Direct telephone:{" "}
                 <a
@@ -134,6 +160,13 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   className="font-medium text-white underline-offset-4 hover:underline"
                 >
                   {WEBSITE_SETTINGS.phone_primary}
+                </a>{" "}
+                /{" "}
+                <a
+                  href={formatPhoneHref(WEBSITE_SETTINGS.phone_secondary)}
+                  className="font-medium text-white underline-offset-4 hover:underline"
+                >
+                  {WEBSITE_SETTINGS.phone_secondary}
                 </a>
               </p>
               <p>
@@ -145,29 +178,20 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   {WEBSITE_SETTINGS.email_official}
                 </a>
               </p>
-              <p className="pt-2">
-                Uploading a floor plan?{" "}
-                <Link
-                  href="/book-consultation"
-                  className="font-medium text-[#A9D5D6] underline underline-offset-4 hover:text-white"
-                >
-                  Open full consultation form
-                </Link>
-              </p>
             </div>
           </div>
 
-          <div className="border border-[#D9DEDA] bg-[#F8F7F4] p-6 text-[#202422] sm:p-8 lg:col-span-7 lg:p-10">
+          <div className="border border-[#DDDCD4] bg-[#F8F6F0] p-6 text-[#202622] sm:p-8 lg:col-span-7 lg:p-10">
             {referenceCode ? (
               <div className="nv-fade-swap">
                 <CheckCircle2
                   className="h-7 w-7 text-[#125D60]"
                   aria-hidden="true"
                 />
-                <h3 className="nv-h3 mt-4 text-[#202422]">
+                <h3 className="nv-h3 mt-4 text-[#202622]">
                   Consultation summary prepared
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#626A65]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#646B65]">
                   Your reference number is{" "}
                   <strong className="text-[#125D60]">{referenceCode}</strong>. Send it
                   directly via your email client or reach our Kanpur desk by phone.
@@ -192,7 +216,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                       setReferenceCode(null);
                       setMailtoHref(null);
                     }}
-                    className="px-3 py-2 text-[13.5px] font-medium text-[#626A65] transition-colors duration-160 hover:text-[#202422]"
+                    className="px-3 py-2 text-[13.5px] font-medium text-[#646B65] transition-colors duration-160 hover:text-[#202622]"
                   >
                     Submit another enquiry
                   </button>
@@ -221,14 +245,13 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   </div>
                 )}
 
-                {/* Interactive Property Type Chips */}
                 <div>
-                  <span className="block text-[13.5px] font-medium text-[#202422]">
-                    Property Type <span className="text-[#125D60]">*</span>
+                  <span className="block text-[13.5px] font-medium text-[#202622]">
+                    Property Category <span className="text-[#125D60]">*</span>
                   </span>
                   <div
                     role="radiogroup"
-                    aria-label="Property Type"
+                    aria-label="Property Category"
                     className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4"
                   >
                     {PROPERTY_OPTIONS.map((option) => {
@@ -243,10 +266,10 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                             setValue("property_type", option, { shouldValidate: true })
                           }
                           className={cn(
-                            "flex min-h-[44px] items-center justify-center rounded-[2px] border px-3 text-[13px] font-medium transition-colors duration-160 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
+                            "flex min-h-[44px] items-center justify-center rounded-[3px] border px-3 text-[13px] font-medium transition-colors duration-160 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
                             selected
                               ? "border-[#125D60] bg-[#125D60] text-white"
-                              : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
+                              : "border-[#DDDCD4] bg-white text-[#202622] hover:border-[#125D60]"
                           )}
                         >
                           {option}
@@ -271,7 +294,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                 <div>
                   <label
                     htmlFor="hc_service"
-                    className="block text-[13.5px] font-medium text-[#202422]"
+                    className="block text-[13.5px] font-medium text-[#202622]"
                   >
                     Required Service <span className="text-[#125D60]">*</span>
                   </label>
@@ -285,6 +308,9 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                         {s}
                       </option>
                     ))}
+                    <option value="Astrology Consultancy">
+                      Astrology Consultancy
+                    </option>
                     <option value="General Vastu Consultation">
                       General Vastu Consultation
                     </option>
@@ -295,7 +321,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   <div>
                     <label
                       htmlFor="hc_name"
-                      className="block text-[13.5px] font-medium text-[#202422]"
+                      className="block text-[13.5px] font-medium text-[#202622]"
                     >
                       Full Name <span className="text-[#125D60]">*</span>
                     </label>
@@ -317,7 +343,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   <div>
                     <label
                       htmlFor="hc_phone"
-                      className="block text-[13.5px] font-medium text-[#202422]"
+                      className="block text-[13.5px] font-medium text-[#202622]"
                     >
                       Phone <span className="text-[#125D60]">*</span>
                     </label>
@@ -341,7 +367,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   <div>
                     <label
                       htmlFor="hc_email"
-                      className="block text-[13.5px] font-medium text-[#202422]"
+                      className="block text-[13.5px] font-medium text-[#202622]"
                     >
                       Email
                     </label>
@@ -363,7 +389,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   <div>
                     <label
                       htmlFor="hc_city"
-                      className="block text-[13.5px] font-medium text-[#202422]"
+                      className="block text-[13.5px] font-medium text-[#202622]"
                     >
                       City <span className="text-[#125D60]">*</span>
                     </label>
@@ -387,17 +413,17 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                 <div>
                   <label
                     htmlFor="hc_message"
-                    className="block text-[13.5px] font-medium text-[#202422]"
+                    className="block text-[13.5px] font-medium text-[#202622]"
                   >
                     Message <span className="text-[#125D60]">*</span>
                   </label>
                   <textarea
                     id="hc_message"
                     rows={4}
-                    placeholder="Share property status (under construction / ready), approximate size, and requirements."
+                    placeholder="Share property status, approximate area, and what guidance you are seeking."
                     aria-invalid={Boolean(errors.description)}
                     aria-describedby={errors.description ? "hc_message_err" : undefined}
-                    className="mt-1.5 min-h-[124px] w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-3 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
+                    className="mt-1.5 min-h-[124px] w-full rounded-[3px] border border-[#DDDCD4] bg-white px-3.5 py-3 text-[15px] text-[#202622] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
                     {...register("description")}
                   />
                   {errors.description && (
@@ -407,10 +433,10 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   )}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-[13.5px] text-[#626A65]">
+                <label className="flex items-start gap-2.5 text-[13.5px] text-[#646B65]">
                   <input
                     type="checkbox"
-                    className="mt-1 h-4 w-4 rounded-[2px] border-[#D9DEDA] accent-[#125D60]"
+                    className="mt-1 h-4 w-4 rounded-[2px] border-[#DDDCD4] accent-[#125D60]"
                     {...register("privacy_consent")}
                   />
                   <span>
@@ -445,7 +471,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                     </>
                   ) : (
                     <>
-                      <span>Book a Consultation</span>
+                      <span>Book Consultation</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}

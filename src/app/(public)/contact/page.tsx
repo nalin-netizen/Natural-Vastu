@@ -17,6 +17,8 @@ export default function ContactPage() {
   const settings = getWebsiteSettings();
   const fullAddress = `${settings.address_line}, ${settings.city}, ${settings.state} ${settings.postal_code}, ${settings.country}`;
   const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+  const whatsappDigits = settings.phone_primary.replace(/[^0-9]/g, "");
+  const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent("Hello Natural Vastu, I would like to enquire about a Vastu consultation.")}`;
 
   return (
     <>
@@ -87,7 +89,16 @@ export default function ContactPage() {
                   </li>
                 </ul>
 
-                <div className="mt-7 flex flex-wrap gap-4 border-t border-[#D9DEDA] pt-5 text-[14px] font-semibold">
+                <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-[#DDDCD4] pt-5 text-[14px] font-semibold">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#125D60] px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#173C3B]"
+                  >
+                    <span>WhatsApp Desk</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                   {settings.facebook_url && (
                     <a
                       href={settings.facebook_url}

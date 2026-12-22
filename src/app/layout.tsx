@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
       description: settings.default_seo_description,
       images: [
         {
-          url: settings.hero_image_url || "/images/hero-indian-home.jpg",
+          url: "/images/service-vastu-visit.jpg",
           alt: `${settings.company_name} | ${settings.company_tagline}`,
         },
       ],
@@ -52,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={manrope.variable}>
-      <body className="min-h-screen bg-white text-[#202422] antialiased">
+      <body className="min-h-screen bg-[#F8F6F0] text-[#202622] antialiased">
         {children}
       </body>
     </html>

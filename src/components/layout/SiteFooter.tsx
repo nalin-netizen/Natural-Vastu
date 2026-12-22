@@ -14,7 +14,7 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/18 bg-[#173C3B] text-white">
+    <footer className="border-t border-[#A68A55]/45 bg-[#173C3B] text-white">
       <div className="nv-container">
         <div className="grid grid-cols-1 divide-y divide-white/18 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           {/* Brand */}
@@ -29,18 +29,18 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
               }
               variant="dark"
             />
-            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-[#C9D6D2]">
-              Personalized Vastu &amp; Astrology consultancy for residential,
-              commercial, and industrial spaces.
+            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-[#D7E4E1]">
+              Personalized Vastu Shastra &amp; Vedic Astrology consultancy for homes,
+              workplaces, industrial premises, and students.
             </p>
-            <p className="mt-2 text-[12.5px] text-[#B6C7C2]">
-              {settings.city}, {settings.state} · Since {settings.journey_start_year}
+            <p className="mt-2.5 text-[12.5px] text-[#B6C7C2]">
+              {settings.city}, {settings.state} · Practising Since {settings.journey_start_year}
             </p>
           </div>
 
-          {/* Navigation */}
+          {/* Main Navigation */}
           <div className="py-8 md:px-6 lg:col-span-2 lg:py-12">
-            <h2 className="text-[12px] font-medium tracking-wider text-[#B6C7C2] uppercase">
+            <h2 className="text-[12px] font-semibold tracking-wider text-[#A9D5D6] uppercase">
               Navigation
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14px]">
@@ -74,13 +74,18 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                   Insights
                 </Link>
               </li>
+              <li>
+                <Link href="/contact" className="text-[#E9EFEF] underline-offset-4 transition-colors duration-180 hover:text-white hover:underline">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Expertise / Services */}
+          {/* Vastu & Astrology Services */}
           <div className="py-8 md:pr-6 md:pl-0 lg:col-span-3 lg:px-6 lg:py-12">
-            <h2 className="text-[12px] font-medium tracking-wider text-[#B6C7C2] uppercase">
-              Expertise
+            <h2 className="text-[12px] font-semibold tracking-wider text-[#A9D5D6] uppercase">
+              Vastu Services
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               {services.map((svc) => (
@@ -93,43 +98,59 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/products"
+                  className="text-[#E9EFEF] underline-offset-4 transition-colors duration-180 hover:text-white hover:underline"
+                >
+                  Vastu Products
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/astrology"
+                  className="text-[#E9EFEF] underline-offset-4 transition-colors duration-180 hover:text-white hover:underline"
+                >
+                  Astrology Consultancy
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div className="py-8 md:pl-6 lg:col-span-3 lg:py-12">
-            <h2 className="text-[12px] font-medium tracking-wider text-[#B6C7C2] uppercase">
+            <h2 className="text-[12px] font-semibold tracking-wider text-[#A9D5D6] uppercase">
               Contact
             </h2>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[#E9EFEF]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A9D5D6]" aria-hidden="true" />
                 <span>
                   {settings.address_line}, {settings.city}, {settings.state} ·{" "}
                   {settings.postal_code}.
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#A9D5D6]" aria-hidden="true" />
                 <a href={formatPhoneHref(settings.phone_primary)} className="transition-colors duration-180 hover:text-white">
                   {settings.phone_primary}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#A9D5D6]" aria-hidden="true" />
                 <a href={formatPhoneHref(settings.phone_secondary)} className="transition-colors duration-180 hover:text-white">
                   {settings.phone_secondary}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#B6C7C2]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#A9D5D6]" aria-hidden="true" />
                 <a href={`mailto:${settings.email_official}`} className="break-all transition-colors duration-180 hover:text-white">
                   {settings.email_official}
                 </a>
               </li>
             </ul>
 
-            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-[#C9D6D2]">
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-[#D7E4E1]">
               {settings.facebook_url && (
                 <a
                   href={settings.facebook_url}
@@ -165,7 +186,7 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
         </div>
 
         {/* Bottom Legal & Copyright */}
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/18 py-6 text-[13px] text-[#C9D6D2] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/18 py-6 text-[13px] text-[#D7E4E1] sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {settings.company_name}. All Rights Reserved.
           </p>

@@ -3,21 +3,21 @@
 :root {
   --nv-teal-primary: #125D60;
   --nv-teal-deep: #173C3B;
-  --nv-bg-warm: #F8F7F4;
-  --nv-bg-stone: #EAE8E2;
+  --nv-bg-warm: #F8F6F0;
+  --nv-bg-sand: #E9E2D5;
+  --nv-brass: #A68A55;
   --nv-white: #FFFFFF;
-  --nv-text-primary: #202422;
-  --nv-text-secondary: #626A65;
-  --nv-border: #D9DEDA;
+  --nv-text-primary: #202622;
+  --nv-text-secondary: #646B65;
+  --nv-border: #DDDCD4;
   --nv-border-dark: rgba(255, 255, 255, 0.18);
 
-  --nv-container-max: 1440px;
+  --nv-container-max: 1360px;
   --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --nv-ease-hero: cubic-bezier(0.16, 1, 0.3, 1);
   --nv-transition-fast: 160ms var(--nv-ease-out);
-  --nv-transition: 200ms var(--nv-ease-out);
+  --nv-transition: 220ms var(--nv-ease-out);
   --nv-transition-img: 480ms var(--nv-ease-out);
-  --nv-transition-reveal: 720ms var(--nv-ease-out);
+  --nv-transition-reveal: 560ms var(--nv-ease-out);
 }
 
 @layer base {
@@ -82,54 +82,54 @@
 .nv-eyebrow {
   font-family: var(--font-manrope), sans-serif;
   font-size: 0.75rem; /* 12px */
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--nv-teal-primary);
 }
 
-/* V12 Global Manrope Hierarchy */
+/* V13 Global Manrope Hierarchy */
 .nv-hero-heading {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2.375rem, 1.35rem + 3.2vw, 5.25rem); /* 38px mobile -> ~67px @1440 -> 84px @1920 */
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.nv-h1 {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2rem, 1.35rem + 1.9vw, 4rem); /* 32px mobile -> ~54px @1440 -> 64px @1920 */
+  font-size: clamp(2.25rem, 1.55rem + 2.2vw, 4.375rem); /* 36px mobile -> ~64px @1440 -> 70px @1920 */
   line-height: 1.06;
   letter-spacing: -0.028em;
   font-weight: 600;
   text-wrap: balance;
 }
 
+.nv-h1 {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(2rem, 1.45rem + 1.5vw, 3.375rem); /* 32px mobile -> ~50-54px desktop */
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 .nv-h2 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 3rem); /* 28px mobile -> 48px desktop */
-  line-height: 1.12;
-  letter-spacing: -0.024em;
+  font-size: clamp(1.75rem, 1.35rem + 1.1vw, 2.75rem); /* 28px mobile -> 44px desktop */
+  line-height: 1.14;
+  letter-spacing: -0.022em;
   font-weight: 600;
   text-wrap: balance;
 }
 
 .nv-h3 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.375rem, 1.2rem + 0.45vw, 1.75rem); /* 22px -> 28px */
-  line-height: 1.24;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.375rem, 1.2rem + 0.4vw, 1.75rem); /* 22px -> 28px */
+  line-height: 1.25;
+  letter-spacing: -0.016em;
   font-weight: 600;
 }
 
 .nv-h4 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.3125rem); /* 18px -> 21px */
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem); /* 18px -> 22px */
   line-height: 1.34;
   letter-spacing: -0.012em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nv-prose {
@@ -139,14 +139,13 @@
   line-height: 1.68;
 }
 
-/* Minimal text-link button style */
 .nv-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   color: var(--nv-teal-primary);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
   transition: color var(--nv-transition), border-color var(--nv-transition);
@@ -161,16 +160,15 @@
   outline-offset: 4px;
 }
 
-/* Primary filled button */
 .nv-btn-primary {
   display: inline-flex;
-  height: 48px;
+  height: 46px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: 3px;
   background-color: var(--nv-teal-primary);
-  padding: 0 1.45rem;
+  padding: 0 1.4rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--nv-white);
@@ -196,19 +194,18 @@
   outline-offset: 3px;
 }
 
-/* Secondary outlined button */
 .nv-btn-secondary {
   display: inline-flex;
-  height: 48px;
+  height: 46px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 2px;
+  border-radius: 3px;
   border: 1px solid var(--nv-border);
   background-color: var(--nv-white);
-  padding: 0 1.4rem;
+  padding: 0 1.35rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--nv-text-primary);
   white-space: nowrap;
   transition: border-color var(--nv-transition), color var(--nv-transition), background-color var(--nv-transition);
@@ -233,11 +230,10 @@
   outline-offset: 3px;
 }
 
-/* V12 Hero Entrance Choreography */
 @keyframes nvHeroPhotoSettle {
   from {
     opacity: 0.85;
-    transform: scale(1.045);
+    transform: scale(1.03);
   }
   to {
     opacity: 1;
@@ -248,7 +244,7 @@
 @keyframes nvHeroHeadlineClip {
   from {
     clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     clip-path: inset(0 0 0% 0);
@@ -259,7 +255,7 @@
 @keyframes nvHeroBodyStep {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -270,7 +266,7 @@
 @keyframes nvHeroActionStep {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -279,34 +275,34 @@
 }
 
 .nv-hero-reveal {
-  animation: nvHeroPhotoSettle 950ms var(--nv-ease-out) 0ms both;
+  animation: nvHeroPhotoSettle 600ms var(--nv-ease-out) 0ms both;
 }
 
 .nv-hero-step-1 {
-  animation: nvHeroActionStep 460ms var(--nv-ease-out) 40ms both;
+  animation: nvHeroActionStep 360ms var(--nv-ease-out) 20ms both;
 }
 
 .nv-hero-step-2 {
-  animation: nvHeroHeadlineClip 640ms var(--nv-ease-out) 80ms both;
+  animation: nvHeroHeadlineClip 480ms var(--nv-ease-out) 60ms both;
 }
 
 .nv-hero-step-3 {
-  animation: nvHeroBodyStep 520ms var(--nv-ease-out) 170ms both;
+  animation: nvHeroBodyStep 420ms var(--nv-ease-out) 120ms both;
 }
 
 .nv-hero-step-4 {
-  animation: nvHeroActionStep 460ms var(--nv-ease-out) 250ms both;
+  animation: nvHeroActionStep 380ms var(--nv-ease-out) 180ms both;
 }
 
 @media (max-width: 767px) {
   .nv-hero-reveal {
-    animation-duration: 560ms;
+    animation-duration: 420ms;
   }
   .nv-hero-step-1,
   .nv-hero-step-2,
   .nv-hero-step-3,
   .nv-hero-step-4 {
-    animation-duration: 440ms;
+    animation-duration: 340ms;
     animation-delay: 0ms;
   }
 }
@@ -323,7 +319,7 @@
 }
 
 .nv-fade-swap {
-  animation: nvFadeIn 260ms var(--nv-ease-out) both;
+  animation: nvFadeIn 240ms var(--nv-ease-out) both;
 }
 
 @keyframes nvRouteGlide {

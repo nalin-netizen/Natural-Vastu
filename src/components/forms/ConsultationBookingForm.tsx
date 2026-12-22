@@ -397,6 +397,7 @@ export function ConsultationBookingForm({
                 {s}
               </option>
             ))}
+            <option value="Astrology Consultancy">Astrology Consultancy</option>
             <option value="General Vastu Consultation">General Vastu Consultation</option>
           </select>
           {errors.required_service && (

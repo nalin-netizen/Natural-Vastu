@@ -46,6 +46,18 @@ export default async function ArticleDetailPage({
   }
 
   const related = all.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const paragraphs = article.content
+    .split(/\n\s*\n/)
+    .filter(Boolean);
+
+  const publishedDate = article.published_at
+    ? new Date(article.published_at).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : null;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -74,7 +86,7 @@ export default async function ArticleDetailPage({
             ]}
           />
 
-          <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#626A65]">
+          <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#646B65]">
             {article.category_name && (
               <span className="font-semibold tracking-wider text-[#125D60] uppercase">
                 {article.category_name}
@@ -82,16 +94,22 @@ export default async function ArticleDetailPage({
             )}
             <span>·</span>
             <span>By {article.author_name}</span>
+            {publishedDate && (
+              <>
+                <span>·</span>
+                <time dateTime={article.published_at || undefined}>{publishedDate}</time>
+              </>
+            )}
             <span>·</span>
             <span>{article.reading_time_minutes} min read</span>
           </div>
 
-          <h1 className="nv-h1 mt-4 text-[#202422]">{article.title}</h1>
-          <p className="mt-5 text-[18px] leading-relaxed text-[#626A65]">
+          <h1 className="nv-h1 mt-4 text-[#202622]">{article.title}</h1>
+          <p className="mt-5 text-[18px] leading-relaxed text-[#646B65]">
             {article.excerpt}
           </p>
 
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden bg-[#EDEEE9]">
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-[#DDDCD4] bg-[#E9E2D5]">
             <Image
               src={article.cover_image_url}
               alt={article.title}
@@ -102,17 +120,14 @@ export default async function ArticleDetailPage({
             />
           </div>
 
-          <div className="mx-auto mt-10 max-w-[66ch] space-y-6 text-[17.5px] leading-[1.82] text-[#202422]">
-            {article.content
-              .split(/\n\s*\n/)
-              .filter(Boolean)
-              .map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+          <div className="mx-auto mt-10 max-w-[62ch] space-y-6 text-[17px] leading-[1.82] text-[#202622]">
+            {paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
           </div>
 
-          <div className="mx-auto mt-12 max-w-[66ch] border-t border-b border-[#D9DEDA] bg-[#F8F7F4] p-6 text-[14px] text-[#626A65]">
-            <strong className="text-[#202422]">Editorial Note:</strong> Vastu Shastra
+          <div className="mx-auto mt-12 max-w-[62ch] border-t border-b border-[#DDDCD4] bg-[#F8F6F0] p-6 text-[14px] text-[#646B65]">
+            <strong className="text-[#202622]">Editorial Note:</strong> Vastu Shastra
             and Astrology are traditional practices. Articles are shared for general
             understanding and do not substitute for property-specific consultation or
             structural, architectural, legal, or medical advice.
@@ -121,20 +136,20 @@ export default async function ArticleDetailPage({
       </article>
 
       {related.length > 0 && (
-        <section className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16">
+        <section className="border-t border-[#DDDCD4] bg-[#F8F6F0] py-16">
           <div className="nv-container">
-            <h2 className="nv-h3 text-[#202422]">More from Natural Vastu Insights</h2>
-            <div className="mt-8 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
+            <h2 className="nv-h3 text-[#202622]">More from Natural Vastu Insights</h2>
+            <div className="mt-8 grid grid-cols-1 divide-y divide-[#DDDCD4] border-t border-b border-[#DDDCD4] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   href={`/insights/${r.slug}`}
-                  className="group p-6 transition-colors hover:bg-[#F8F7F4]/70"
+                  className="group p-6 transition-colors hover:bg-[#F8F6F0]"
                 >
-                  <h3 className="text-[18px] font-medium text-[#202422] group-hover:text-[#125D60]">
+                  <h3 className="text-[18px] font-medium text-[#202622] group-hover:text-[#125D60]">
                     {r.title}
                   </h3>
-                  <p className="mt-2 text-[14.5px] text-[#626A65]">{r.excerpt}</p>
+                  <p className="mt-2 text-[14.5px] text-[#646B65]">{r.excerpt}</p>
                 </Link>
               ))}
             </div>

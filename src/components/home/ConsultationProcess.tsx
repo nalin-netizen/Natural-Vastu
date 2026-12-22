@@ -10,40 +10,38 @@ const steps = [
     num: "01",
     threshold: 0.15,
     Icon: MessageSquare,
-    title: "Initial Discussion",
+    title: "Share your requirements",
     detail:
-      "Share your property type, city, and primary questions directly with our consultancy desk.",
+      "Tell us your property category, city, floor-plan availability, and primary questions.",
   },
   {
     num: "02",
     threshold: 0.38,
     Icon: Compass,
-    title: "Property Assessment",
+    title: "Consultation and assessment",
     detail:
-      "Directional alignment, floor plan zoning, natural light, and room usage are reviewed carefully.",
+      "True compass directions, functional zones, natural light, and spatial flow are reviewed carefully.",
   },
   {
     num: "03",
     threshold: 0.62,
     Icon: SlidersHorizontal,
-    title: "Personalized Recommendations",
+    title: "Personalized recommendations",
     detail:
-      "Practical layout adjustments, colour notes, or non-demolition remedies suited to your premises.",
+      "Practical layout adjustments, colour notes, or non-demolition remedies suited to your space.",
   },
   {
     num: "04",
     threshold: 0.85,
     Icon: CheckCircle2,
-    title: "Implementation Guidance",
+    title: "Follow-up guidance",
     detail:
-      "Clear priority steps and follow-up support so recommendations are applied thoughtfully.",
+      "Clear priority steps and implementation support where included in your consultation scope.",
   },
 ];
 
 /**
- * V12 Consultation Process Timeline:
- * - Architectural connecting line animates progressively on scroll (scaleX desktop, scaleY mobile)
- * - Each stage pairs number, minimal 1.5px line icon, short title, and concise description
+ * V13.0 Section 19 — Connected Consultation Process Timeline.
  */
 export function ConsultationProcess() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -98,7 +96,7 @@ export function ConsultationProcess() {
       <div className="hidden lg:block">
         <div
           aria-hidden="true"
-          className="relative h-[2px] w-full bg-[#D9DEDA]"
+          className="relative h-[2px] w-full bg-[#DDDCD4]"
         >
           <div
             className="h-full w-full origin-left bg-[#125D60] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -108,7 +106,7 @@ export function ConsultationProcess() {
           />
         </div>
 
-        <div className="grid grid-cols-4 divide-x divide-[#D9DEDA] border-b border-[#D9DEDA]">
+        <div className="grid grid-cols-4 divide-x divide-[#DDDCD4] border-b border-[#DDDCD4]">
           {steps.map((step, idx) => {
             const isActivated =
               manualActiveIdx !== null
@@ -126,7 +124,7 @@ export function ConsultationProcess() {
                 }
                 className={cn(
                   "group relative flex flex-col items-start px-6 py-7 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]",
-                  isFocused ? "bg-[#F8F7F4]" : "bg-white hover:bg-[#F8F7F4]/65"
+                  isFocused ? "bg-[#F8F6F0]" : "bg-white hover:bg-[#F8F6F0]/65"
                 )}
               >
                 <span
@@ -135,7 +133,7 @@ export function ConsultationProcess() {
                     "absolute -top-[5px] left-6 h-2 w-2 rounded-full border transition-colors duration-200",
                     isActivated
                       ? "border-[#125D60] bg-[#125D60]"
-                      : "border-[#D9DEDA] bg-white"
+                      : "border-[#DDDCD4] bg-white"
                   )}
                 />
 
@@ -143,7 +141,7 @@ export function ConsultationProcess() {
                   <span
                     className={cn(
                       "text-[13px] font-semibold tabular-nums transition-colors duration-200",
-                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                      isActivated ? "text-[#125D60]" : "text-[#646B65]"
                     )}
                   >
                     {step.num}
@@ -151,17 +149,17 @@ export function ConsultationProcess() {
                   <StepIcon
                     className={cn(
                       "h-4 w-4 stroke-[1.5] transition-colors duration-200",
-                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                      isActivated ? "text-[#125D60]" : "text-[#646B65]"
                     )}
                     aria-hidden="true"
                   />
                 </div>
 
-                <h3 className="mt-4 text-[18px] font-semibold text-[#202422]">
+                <h3 className="mt-4 text-[18px] font-semibold text-[#202622]">
                   {step.title}
                 </h3>
 
-                <p className="mt-2 text-[14px] leading-relaxed text-[#626A65]">
+                <p className="mt-2 text-[14px] leading-relaxed text-[#646B65]">
                   {step.detail}
                 </p>
               </button>
@@ -174,7 +172,7 @@ export function ConsultationProcess() {
       <div className="relative pl-6 lg:hidden">
         <div
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-1.5 w-[2px] bg-[#D9DEDA]"
+          className="absolute top-2 bottom-2 left-1.5 w-[2px] bg-[#DDDCD4]"
         >
           <div
             className="h-full w-full origin-top bg-[#125D60] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -184,7 +182,7 @@ export function ConsultationProcess() {
           />
         </div>
 
-        <div className="divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
+        <div className="divide-y divide-[#DDDCD4] border-t border-b border-[#DDDCD4]">
           {steps.map((step, idx) => {
             const isActivated =
               manualActiveIdx !== null
@@ -200,14 +198,14 @@ export function ConsultationProcess() {
                     "absolute top-6.5 -left-[22px] h-2.5 w-2.5 rounded-full border transition-colors duration-200",
                     isActivated
                       ? "border-[#125D60] bg-[#125D60]"
-                      : "border-[#D9DEDA] bg-white"
+                      : "border-[#DDDCD4] bg-white"
                   )}
                 />
                 <div className="flex items-center justify-between gap-3">
                   <span
                     className={cn(
                       "text-[12.5px] font-semibold tabular-nums",
-                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                      isActivated ? "text-[#125D60]" : "text-[#646B65]"
                     )}
                   >
                     {step.num}
@@ -215,15 +213,15 @@ export function ConsultationProcess() {
                   <StepIcon
                     className={cn(
                       "h-4 w-4 stroke-[1.5]",
-                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                      isActivated ? "text-[#125D60]" : "text-[#646B65]"
                     )}
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-1.5 text-[17px] font-semibold text-[#202422]">
+                <h3 className="mt-1.5 text-[17px] font-semibold text-[#202622]">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#626A65]">
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#646B65]">
                   {step.detail}
                 </p>
               </div>

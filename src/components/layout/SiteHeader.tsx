@@ -15,7 +15,6 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ settings, services }: SiteHeaderProps) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -26,7 +25,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY >= 24);
+      setScrolled(window.scrollY >= 20);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -101,19 +100,20 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Expertise", href: "/services", hasDropdown: true },
+    { label: "Vastu Services", href: "/services", hasDropdown: true },
     { label: "Products", href: "/products" },
     { label: "Learning", href: "/courses" },
     { label: "Insights", href: "/insights" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
+    if (href === "/services") {
+      return pathname.startsWith("/services") || pathname.startsWith("/astrology");
+    }
     return pathname.startsWith(href);
   };
-
-  // Transparent over full-bleed hero on homepage until scrolled or menu opened
-  const isTransparent = isHome && !scrolled && !mobileOpen;
 
   const logoSrc =
     settings.logo_transparent_url ||
@@ -123,32 +123,26 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        "z-40 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        isHome ? "fixed top-0 right-0 left-0" : "sticky top-0",
-        isTransparent
-          ? "border-white/15 bg-gradient-to-b from-[#111514]/70 via-[#111514]/38 to-transparent"
-          : "border-[#D9DEDA] bg-[#F8F7F4]/97 backdrop-blur-[10px]"
+        "sticky top-0 z-40 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        scrolled
+          ? "border-[#DDDCD4] bg-[#F8F6F0]/97 backdrop-blur-[10px]"
+          : "border-[#DDDCD4]/85 bg-white"
       )}
     >
       <div className="nv-container flex h-[64px] items-center justify-between gap-4 lg:h-[76px] lg:gap-6">
-        {/* Original transparent logo without duplicate text */}
+        {/* Original transparent logo directly on clean light surface — no duplicate text */}
         <Link
           href="/"
           aria-label={`${settings.company_name} Home`}
-          className={cn(
-            "inline-flex shrink-0 items-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4",
-            isTransparent
-              ? "rounded-[2px] bg-[#F8F7F4]/95 px-2 py-1 focus-visible:outline-white"
-              : "focus-visible:outline-[#125D60]"
-          )}
+          className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]"
         >
-          <div className="relative h-[40px] w-[124px] shrink-0 md:h-[44px] md:w-[140px] lg:h-[48px] lg:w-[156px]">
+          <div className="relative aspect-[1328/916] h-[44px] shrink-0 md:h-[48px] lg:h-[52px]">
             <Image
               src={logoSrc}
               alt={`${settings.company_name} logo`}
               fill
-              sizes="(max-width: 768px) 124px, (max-width: 1024px) 140px, 156px"
-              className="object-contain object-left"
+              sizes="(max-width: 768px) 64px, (max-width: 1024px) 70px, 76px"
+              className="object-contain"
               priority
             />
           </div>
@@ -156,7 +150,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
 
         {/* Center Desktop Navigation */}
         <nav
-          className="hidden items-center gap-5 lg:flex xl:gap-7"
+          className="hidden items-center gap-5 lg:flex xl:gap-6"
           aria-label="Primary Navigation"
         >
           {navItems.map((item) => {
@@ -178,12 +172,10 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                     aria-haspopup="true"
                     onClick={() => setServicesOpen((prev) => !prev)}
                     className={cn(
-                      "group relative inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-4",
-                      isTransparent
-                        ? "text-white/95 hover:text-white focus-visible:outline-white"
-                        : active
-                          ? "text-[#125D60] focus-visible:outline-[#125D60]"
-                          : "text-[#202422] hover:text-[#125D60] focus-visible:outline-[#125D60]"
+                      "group relative inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]",
+                      active
+                        ? "text-[#125D60]"
+                        : "text-[#202622] hover:text-[#125D60]"
                     )}
                   >
                     <span>{item.label}</span>
@@ -197,8 +189,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        isTransparent ? "bg-white" : "bg-[#125D60]",
+                        "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#125D60] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       )}
                     />
@@ -212,28 +203,48 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                         : "pointer-events-none translate-y-1.5 opacity-0"
                     )}
                   >
-                    <div className="border border-[#D9DEDA] bg-[#F8F7F4] p-1.5 shadow-[0_10px_28px_rgba(32,36,34,0.1)]">
+                    <div className="border border-[#DDDCD4] bg-[#F8F6F0] p-1.5 shadow-[0_10px_28px_rgba(32,38,34,0.08)]">
                       <Link
                         href="/services"
                         tabIndex={servicesOpen ? 0 : -1}
                         onClick={() => setServicesOpen(false)}
-                        className="block border-b border-[#D9DEDA] px-3 py-2 text-[13px] font-semibold text-[#125D60] transition-colors duration-150 hover:bg-white"
+                        className="block border-b border-[#DDDCD4] px-3 py-2 text-[13px] font-semibold text-[#125D60] transition-colors duration-150 hover:bg-white"
                       >
-                        All Vastu services
+                        All Vastu Services
                       </Link>
-                      <ul className="divide-y divide-[#D9DEDA]/60 py-1">
+                      <ul className="divide-y divide-[#DDDCD4]/60 py-1">
                         {services.map((svc) => (
                           <li key={svc.id}>
                             <Link
                               href={`/services/${svc.slug}`}
                               tabIndex={servicesOpen ? 0 : -1}
                               onClick={() => setServicesOpen(false)}
-                              className="block px-3 py-2 text-[13.5px] font-medium text-[#202422] transition-colors duration-150 hover:bg-white hover:text-[#125D60]"
+                              className="block px-3 py-2 text-[13.5px] font-medium text-[#202622] transition-colors duration-150 hover:bg-white hover:text-[#125D60]"
                             >
                               {svc.title}
                             </Link>
                           </li>
                         ))}
+                        <li>
+                          <Link
+                            href="/products"
+                            tabIndex={servicesOpen ? 0 : -1}
+                            onClick={() => setServicesOpen(false)}
+                            className="block px-3 py-2 text-[13.5px] font-medium text-[#202622] transition-colors duration-150 hover:bg-white hover:text-[#125D60]"
+                          >
+                            Vastu Products
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/astrology"
+                            tabIndex={servicesOpen ? 0 : -1}
+                            onClick={() => setServicesOpen(false)}
+                            className="block px-3 py-2 text-[13.5px] font-medium text-[#125D60] transition-colors duration-150 hover:bg-white"
+                          >
+                            Astrology Consultancy
+                          </Link>
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -246,22 +257,17 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group relative py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-4",
-                  isTransparent
-                    ? active
-                      ? "text-white focus-visible:outline-white"
-                      : "text-white/90 hover:text-white focus-visible:outline-white"
-                    : active
-                      ? "text-[#125D60] focus-visible:outline-[#125D60]"
-                      : "text-[#202422] hover:text-[#125D60] focus-visible:outline-[#125D60]"
+                  "group relative py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#125D60]",
+                  active
+                    ? "text-[#125D60]"
+                    : "text-[#202622] hover:text-[#125D60]"
                 )}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isTransparent ? "bg-white" : "bg-[#125D60]",
+                    "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[#125D60] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -270,42 +276,13 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-4">
-          <Link
-            href="/contact"
-            className={cn(
-              "group relative hidden py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-180 lg:inline-flex",
-              isTransparent
-                ? "text-white/90 hover:text-white"
-                : isActive("/contact")
-                  ? "text-[#125D60]"
-                  : "text-[#202422] hover:text-[#125D60]"
-            )}
-          >
-            <span>Contact</span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isTransparent ? "bg-white" : "bg-[#125D60]",
-                isActive("/contact")
-                  ? "scale-x-100"
-                  : "scale-x-0 group-hover:scale-x-100"
-              )}
-            />
-          </Link>
-
+        {/* Right Primary CTA & Mobile Trigger */}
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/book-consultation"
-            className={cn(
-              "group hidden h-[44px] items-center justify-center gap-1.5 rounded-[2px] px-4.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-180 active:translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex",
-              isTransparent
-                ? "border border-white/55 bg-[#125D60]/90 text-white hover:border-white hover:bg-[#125D60] focus-visible:outline-white"
-                : "bg-[#125D60] text-white hover:bg-[#173C3B] focus-visible:outline-[#125D60]"
-            )}
+            className="group hidden h-[44px] items-center justify-center gap-1.5 rounded-[3px] bg-[#125D60] px-4.5 text-[14px] font-semibold whitespace-nowrap text-white transition-colors duration-180 hover:bg-[#173C3B] active:translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] sm:inline-flex"
           >
-            <span>Book a Consultation</span>
+            <span>Book Consultation</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
               aria-hidden="true"
@@ -315,12 +292,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors duration-150 active:scale-[0.98] lg:hidden",
-              isTransparent
-                ? "border-white/40 bg-[#111514]/40 text-white hover:border-white"
-                : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
-            )}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[#DDDCD4] bg-white text-[#202622] transition-colors duration-150 hover:border-[#125D60] active:scale-[0.98] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
@@ -338,14 +310,14 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
         className={cn(
           "grid transition-[grid-template-rows,opacity] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden",
           mobileOpen
-            ? "max-h-[calc(100svh-64px)] grid-rows-[1fr] overflow-y-auto border-t border-[#D9DEDA] bg-[#F8F7F4] opacity-100"
+            ? "max-h-[calc(100svh-64px)] grid-rows-[1fr] overflow-y-auto border-t border-[#DDDCD4] bg-[#F8F6F0] opacity-100"
             : "pointer-events-none grid-rows-[0fr] opacity-0"
         )}
         aria-hidden={!mobileOpen}
       >
         <div className="overflow-hidden">
           <nav
-            className="nv-container flex flex-col divide-y divide-[#D9DEDA] py-3"
+            className="nv-container flex flex-col divide-y divide-[#DDDCD4] py-3"
             aria-label="Mobile Navigation"
           >
             {navItems.map((item) => (
@@ -356,43 +328,38 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "flex min-h-[44px] items-center py-2 text-[16px] font-medium transition-colors duration-150",
-                    isActive(item.href) ? "text-[#125D60]" : "text-[#202422]"
+                    isActive(item.href) ? "text-[#125D60]" : "text-[#202622]"
                   )}
                 >
                   {item.label}
                 </Link>
                 {item.hasDropdown && (
-                  <div className="mb-2 flex flex-col gap-0.5 border-l border-[#D9DEDA] pl-4">
+                  <div className="mb-2 flex flex-col gap-0.5 border-l border-[#DDDCD4] pl-4">
                     {services.map((svc) => (
                       <Link
                         key={svc.id}
                         href={`/services/${svc.slug}`}
                         tabIndex={mobileOpen ? 0 : -1}
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[38px] items-center text-[14px] text-[#626A65] transition-colors duration-150 hover:text-[#125D60]"
+                        className="flex min-h-[38px] items-center text-[14px] text-[#646B65] transition-colors duration-150 hover:text-[#125D60]"
                       >
                         {svc.title}
                       </Link>
                     ))}
+                    <Link
+                      href="/astrology"
+                      tabIndex={mobileOpen ? 0 : -1}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[38px] items-center text-[14px] font-medium text-[#125D60] transition-colors duration-150"
+                    >
+                      Astrology Consultancy
+                    </Link>
                   </div>
                 )}
               </div>
             ))}
-            <div className="py-1">
-              <Link
-                href="/contact"
-                tabIndex={mobileOpen ? 0 : -1}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "flex min-h-[44px] items-center py-2 text-[16px] font-medium transition-colors duration-150",
-                  isActive("/contact") ? "text-[#125D60]" : "text-[#202422]"
-                )}
-              >
-                Contact
-              </Link>
-            </div>
 
-            <div className="space-y-3 py-4 text-[13.5px] text-[#626A65]">
+            <div className="space-y-2.5 py-4 text-[13.5px] text-[#646B65]">
               <p className="nv-eyebrow">Consultancy Desk</p>
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#125D60]" aria-hidden="true" />
@@ -404,7 +371,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 <a
                   href={formatPhoneHref(settings.phone_primary)}
                   tabIndex={mobileOpen ? 0 : -1}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#202422]"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#202622]"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#125D60]" aria-hidden="true" />
                   <span>{settings.phone_primary}</span>
@@ -412,7 +379,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 <a
                   href={`mailto:${settings.email_official}`}
                   tabIndex={mobileOpen ? 0 : -1}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#202422]"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#202622]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#125D60]" aria-hidden="true" />
                   <span>{settings.email_official}</span>
@@ -427,7 +394,7 @@ export function SiteHeader({ settings, services }: SiteHeaderProps) {
                 onClick={() => setMobileOpen(false)}
                 className="nv-btn-primary w-full"
               >
-                <span>Book a Consultation</span>
+                <span>Book Consultation</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

@@ -42,7 +42,7 @@ export function FounderVisual({
           src={photoUrl}
           alt={`${founderName}, ${profession}`}
           fill
-          className="object-cover"
+          className="object-cover object-[50%_15%]"
           sizes="(max-width: 1024px) 100vw, 38vw"
         />
       </div>

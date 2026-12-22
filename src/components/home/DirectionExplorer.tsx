@@ -10,8 +10,8 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Signature V11 Interactive Feature: "Explore Your Space"
- * Architectural 8-Direction SVG Floor-Plan & Rotating Compass Explorer.
+ * V13.0 Section 14 — Signature Interactive Vastu Direction Explorer:
+ * "Every direction tells a different story."
  */
 export function DirectionExplorer() {
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -50,62 +50,58 @@ export function DirectionExplorer() {
   const origin = 42;
 
   return (
-    <div className="border border-[#D9DEDA] bg-white">
-      <div className="grid grid-cols-1 divide-y divide-[#D9DEDA] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-        {/* Left: Architectural Floor Plan & Rotating SVG Compass */}
-        <div className="flex flex-col items-center justify-between bg-[#F8F7F4] p-5 sm:p-8 lg:col-span-6 lg:p-10">
-          <div className="flex w-full items-center justify-between text-[12px] font-medium tracking-wider text-[#626A65] uppercase">
+    <div className="border border-[#DDDCD4] bg-white">
+      <div className="grid grid-cols-1 divide-y divide-[#DDDCD4] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        {/* Left: Interactive Vastu Floor-Plan Schematic & Rotating Compass */}
+        <div className="flex flex-col items-center justify-between bg-[#F8F6F0] p-5 sm:p-8 lg:col-span-6 lg:p-10">
+          <div className="flex w-full items-center justify-between text-[12px] font-semibold tracking-wider text-[#646B65] uppercase">
             <span className="inline-flex items-center gap-1.5 text-[#125D60]">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              Orientation schematic
+              Eight-Direction Mandala
             </span>
-            <span className="tabular-nums">
+            <span className="tabular-nums text-[#202622]">
               {selected.shortLabel} · {selected.degrees}&deg;
             </span>
           </div>
 
-          <div className="my-5 flex w-full max-w-[248px] items-center justify-center sm:my-6 sm:max-w-[330px]">
+          <div className="my-5 flex w-full max-w-[260px] items-center justify-center sm:my-6 sm:max-w-[330px]">
             <svg
               viewBox="0 0 312 312"
               className="h-auto w-full select-none"
               role="img"
-              aria-label={`Architectural Vastu floor plan schematic highlighting ${selected.label} at ${selected.degrees} degrees`}
+              aria-label={`Vastu directional grid highlighting ${selected.label} at ${selected.degrees} degrees`}
             >
-              {/* Outer property plot hairline */}
               <rect
                 x="14"
                 y="14"
                 width="284"
                 height="284"
                 fill="#FFFFFF"
-                stroke="#D9DEDA"
+                stroke="#DDDCD4"
                 strokeWidth="1"
               />
 
-              {/* Architectural corner registration marks */}
+              {/* Subtle muted brass corner registration marks */}
               <path
                 d="M14 26 V14 H26 M286 14 H298 V26 M298 286 V298 H286 M26 298 H14 V286"
                 fill="none"
-                stroke="#125D60"
-                strokeWidth="1.25"
-                opacity="0.5"
+                stroke="#A68A55"
+                strokeWidth="1.4"
               />
 
-              {/* Cardinal orientation markers */}
-              <text x="156" y="30" textAnchor="middle" fill="#626A65" fontSize="10" fontWeight="600">
+              <text x="156" y="30" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="600">
                 N
               </text>
-              <text x="291" y="160" textAnchor="middle" fill="#626A65" fontSize="10" fontWeight="600">
+              <text x="291" y="160" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="600">
                 E
               </text>
-              <text x="156" y="291" textAnchor="middle" fill="#626A65" fontSize="10" fontWeight="600">
+              <text x="156" y="291" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="600">
                 S
               </text>
-              <text x="23" y="160" textAnchor="middle" fill="#626A65" fontSize="10" fontWeight="600">
+              <text x="23" y="160" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="600">
                 W
               </text>
 
-              {/* 8 directional sectors */}
               {DIRECTION_ZONES.map((zone, idx) => {
                 const [col, row] = zone.gridCell;
                 const x = origin + col * cellSize;
@@ -123,8 +119,8 @@ export function DirectionExplorer() {
                       y={y}
                       width={cellSize}
                       height={cellSize}
-                      fill={isSelected ? "rgba(18, 93, 96, 0.14)" : "#F8F7F4"}
-                      stroke={isSelected ? "#125D60" : "#D9DEDA"}
+                      fill={isSelected ? "rgba(18, 93, 96, 0.14)" : "#F8F6F0"}
+                      stroke={isSelected ? "#125D60" : "#DDDCD4"}
                       strokeWidth={isSelected ? "1.6" : "1"}
                       style={{
                         transition:
@@ -135,9 +131,9 @@ export function DirectionExplorer() {
                       x={x + cellSize / 2}
                       y={y + cellSize / 2 + 4}
                       textAnchor="middle"
-                      fill={isSelected ? "#125D60" : "#626A65"}
+                      fill={isSelected ? "#125D60" : "#646B65"}
                       fontSize="11"
-                      fontWeight={isSelected ? "600" : "500"}
+                      fontWeight={isSelected ? "700" : "500"}
                       className="pointer-events-none"
                     >
                       {zone.shortLabel}
@@ -146,14 +142,14 @@ export function DirectionExplorer() {
                 );
               })}
 
-              {/* Center Brahmasthan Architectural Courtyard */}
+              {/* Center Brahmasthan */}
               <rect
                 x={origin + cellSize}
                 y={origin + cellSize}
                 width={cellSize}
                 height={cellSize}
                 fill="#FFFFFF"
-                stroke="#D9DEDA"
+                stroke="#DDDCD4"
                 strokeWidth="1"
               />
               <circle
@@ -161,12 +157,12 @@ export function DirectionExplorer() {
                 cy="156"
                 r="26"
                 fill="none"
-                stroke="#D9DEDA"
+                stroke="#A68A55"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
 
-              {/* Rotating Architectural Compass Indicator */}
+              {/* Rotating Compass Indicator */}
               <g
                 style={{
                   transform: `rotate(${compassAngle}deg)`,
@@ -189,7 +185,7 @@ export function DirectionExplorer() {
                   y1="156"
                   x2="156"
                   y2="174"
-                  stroke="#9BA49F"
+                  stroke="#A68A55"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -198,15 +194,16 @@ export function DirectionExplorer() {
             </svg>
           </div>
 
-          <p className="text-center text-[12.5px] text-[#626A65]">
-            Select any compass sector or direction tab to inspect architectural orientation notes.
+          <p className="text-center text-[12.5px] text-[#646B65]">
+            General educational Vastu associations. Select any sector or direction button
+            to inspect traditional spatial context.
           </p>
         </div>
 
-        {/* Right: 8 Direction Selectors (Chips on mobile, Grid on tablet/desktop) + Educational Panel */}
+        {/* Right: 8 Direction Selectors + Approved Traditional Information */}
         <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
           <div>
-            <p className="nv-eyebrow">Eight Vastu Zones</p>
+            <p className="nv-eyebrow">Eight Traditional Directions</p>
 
             {/* Mobile compact direction chips */}
             <div
@@ -230,7 +227,7 @@ export function DirectionExplorer() {
                       "inline-flex min-h-[40px] items-center justify-center rounded-[3px] border px-3.5 text-[13px] font-semibold tabular-nums transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
                       isSelected
                         ? "border-[#125D60] bg-[#125D60] text-white"
-                        : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
+                        : "border-[#DDDCD4] bg-white text-[#202622] hover:border-[#125D60]"
                     )}
                   >
                     {zone.shortLabel}
@@ -261,14 +258,14 @@ export function DirectionExplorer() {
                       "flex min-h-[44px] items-center justify-between rounded-[3px] border px-3 py-2 text-left text-[13.5px] font-medium transition-colors duration-180 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
                       isSelected
                         ? "border-[#125D60] bg-[#125D60] text-white"
-                        : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60] hover:text-[#125D60]"
+                        : "border-[#DDDCD4] bg-white text-[#202622] hover:border-[#125D60] hover:text-[#125D60]"
                     )}
                   >
                     <span className="truncate">{zone.label}</span>
                     <span
                       className={cn(
                         "ml-1.5 text-[11px] tabular-nums",
-                        isSelected ? "text-white/80" : "text-[#626A65]"
+                        isSelected ? "text-white/80" : "text-[#646B65]"
                       )}
                     >
                       {zone.shortLabel}
@@ -283,40 +280,40 @@ export function DirectionExplorer() {
               id={`dir-panel-${selected.id}`}
               role="tabpanel"
               aria-labelledby={`dir-tab-${selected.id}`}
-              className="nv-fade-swap mt-7 border-t border-[#D9DEDA] pt-6"
+              className="nv-fade-swap mt-7 border-t border-[#DDDCD4] pt-6"
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="nv-h3 text-[#202422]">{selected.label}</h3>
-                <span className="text-[12.5px] font-medium text-[#125D60] tabular-nums">
+                <h3 className="nv-h3 text-[#202622]">{selected.label}</h3>
+                <span className="text-[12.5px] font-semibold text-[#125D60] tabular-nums">
                   {selected.degrees}&deg; azimuth
                 </span>
               </div>
 
-              <p className="mt-2 text-[14.5px] font-medium text-[#125D60]">
+              <p className="mt-2 text-[14.5px] font-semibold text-[#125D60]">
                 {selected.traditionalFocus}
               </p>
 
-              <p className="mt-3 text-[15px] leading-relaxed text-[#626A65]">
+              <p className="mt-3 text-[15px] leading-relaxed text-[#646B65]">
                 {selected.spatialGuidance}
               </p>
 
-              <p className="mt-3 border-l-2 border-[#125D60] pl-3.5 text-[13.5px] text-[#202422]">
+              <p className="mt-3 border-l-2 border-[#A68A55] pl-3.5 text-[13.5px] text-[#202622]">
                 {selected.architecturalNote}
               </p>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9DEDA] pt-5">
-            <p className="text-[13px] text-[#626A65]">
-              Recommendations depend on complete plan measurement.
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDDCD4] pt-5">
+            <p className="text-[13px] text-[#646B65]">
+              Personalized guidance requires complete floor-plan measurement.
             </p>
             <Link
               href={`/book-consultation?direction=${encodeURIComponent(selected.label)}`}
               className="group nv-link"
             >
-              <span>Assess your floor plan</span>
+              <span>Request Direction Review</span>
               <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-4 w-4 transition-transform duration-180 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]"
                 aria-hidden="true"
               />
             </Link>

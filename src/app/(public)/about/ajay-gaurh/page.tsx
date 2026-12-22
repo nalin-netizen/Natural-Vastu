@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const expertiseAreas = [
   "Parashari Astrology",
-  "Bhrigu Nandi Nadi",
+  "Bhrigu Nandi Nadi (BNN)",
   "Nakshatra Nadi",
   "Vedic Vastu",
   "Advanced Vastu",
@@ -85,9 +85,10 @@ export default function FounderProfilePage() {
                   and land assessments.
                 </p>
                 <p>
-                  Alongside active consultancy at {settings.company_name}, he teaches
-                  and mentors students and aspiring practitioners in classical
-                  astrological systems and traditional Vastu methodology.
+                  Alongside active consultancy at {settings.company_name}, he brings
+                  over 8 years of teaching experience across both offline and online
+                  classes, mentoring students and aspiring practitioners in classical
+                  astrological frameworks and structured Vastu methodology.
                 </p>
               </div>
 

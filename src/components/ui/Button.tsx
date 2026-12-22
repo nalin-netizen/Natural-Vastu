@@ -3,13 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * V12 4-Variant Button & Icon System:
- * 1. primary        -> Filled teal action
- * 2. secondary      -> Outlined dark-on-light (or secondary-light on dark surfaces)
- * 3. link           -> Minimal architectural text-link with 4px arrow glide
- * 4. icon           -> 44x44 accessible icon-only control
- */
 export type ButtonVariant =
   | "primary"
   | "secondary"
@@ -25,15 +18,15 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     "bg-[#125D60] text-white border border-transparent hover:bg-[#173C3B] active:translate-y-[1px]",
   secondary:
-    "bg-white text-[#202422] border border-[#202422] hover:border-[#125D60] hover:text-[#125D60] active:translate-y-[1px]",
+    "bg-white text-[#202622] border border-[#DDDCD4] hover:border-[#125D60] hover:text-[#125D60] active:translate-y-[1px]",
   "secondary-light":
     "bg-transparent text-white border border-white/45 hover:border-white hover:bg-white/10 active:translate-y-[1px]",
   link:
     "bg-transparent text-[#125D60] border-b border-current rounded-none px-0 h-auto pb-0.5 hover:text-[#173C3B]",
   icon:
-    "bg-white/95 text-[#202422] border border-[#D9DEDA] hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97] p-0",
+    "bg-white text-[#202622] border border-[#DDDCD4] hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97] p-0",
   ghost:
-    "bg-transparent text-[#125D60] border border-transparent hover:bg-[#F8F7F4] hover:text-[#173C3B]",
+    "bg-transparent text-[#125D60] border border-transparent hover:bg-[#E9E2D5]/50 hover:text-[#173C3B]",
   danger:
     "bg-[#991B1B] text-white border border-transparent hover:bg-[#7F1D1D]",
 };
@@ -41,11 +34,11 @@ const variantStyles: Record<ButtonVariant, string> = {
 const sizeStyles: Record<ButtonSize, string> = {
   sm: "h-10 px-3.5 text-[13px]",
   md: "h-11 px-5 text-[14px]",
-  lg: "h-12 px-6 text-[14.5px]",
+  lg: "h-[46px] px-6 text-[14.5px]",
 };
 
 const baseStyles =
-  "group inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
+  "group inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60] disabled:pointer-events-none disabled:opacity-55";
 
 function ArrowIcon({ arrow }: { arrow: ButtonArrow }) {
   if (arrow === "up-right") {

@@ -111,9 +111,13 @@ export default async function ProductDetailPage({
                 )}
                 <h1 className="nv-h2 mt-1.5 text-[#202422]">{product.name}</h1>
                 <p className="nv-prose mt-3">{product.short_description}</p>
-                {product.show_price && product.optional_price !== null && (
+                {product.show_price && product.optional_price !== null ? (
                   <p className="mt-4 text-[20px] font-medium text-[#125D60]">
                     INR {product.optional_price.toLocaleString("en-IN")}
+                  </p>
+                ) : (
+                  <p className="mt-4 inline-block border border-[#DDDCD4] bg-[#F8F6F0] px-3 py-1.5 text-[13px] font-medium text-[#125D60]">
+                    Availability: Curated on Consultation / Enquiry Basis
                   </p>
                 )}
               </div>

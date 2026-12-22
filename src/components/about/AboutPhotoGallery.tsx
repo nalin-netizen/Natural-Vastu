@@ -6,84 +6,80 @@ import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { ParallaxMedia } from "@/components/motion/ParallaxMedia";
 import { useInViewOnce } from "@/lib/motion";
 
-interface GalleryItem {
+interface AboutGalleryItem {
   id: string;
   src: string;
   alt: string;
-  caption: string;
   category: string;
+  caption: string;
   aspect: string;
 }
 
-const LEFT_COLUMN_ITEMS: GalleryItem[] = [
+const LEFT_ITEMS: AboutGalleryItem[] = [
   {
-    id: "g-entry",
-    src: "/images/insight-remedies.jpg",
-    alt: "Fluted teakwood doorframe meeting sandstone plinth and brushed brass threshold strip",
-    caption: "Warm timber, honed sandstone, and flush brass detailing in natural side light.",
-    category: "Architectural Detail",
+    id: "ab-living",
+    src: "/images/insight-residential.jpg",
+    alt: "Warm brick and timber-beam residential living space in natural daylight",
+    category: "Residential Architecture",
+    caption: "Warm brick, timber ceiling structure, and calm daylight proportion.",
     aspect: "aspect-[16/10]",
   },
   {
-    id: "g-greenery",
-    src: "/images/service-energy-vastu.jpg",
-    alt: "Morning sunlight filtering across natural courtyard greenery",
-    caption: "Biophilic daylight and breathable interior transitions.",
-    category: "Daylight & Ventilation",
+    id: "ab-millwork",
+    src: "/images/about-detail.jpg",
+    alt: "Warm natural timber millwork and glazed cabinet joinery along an interior corridor",
+    category: "Interior Joinery",
+    caption: "Measured timber proportions and uncluttered residential movement.",
     aspect: "aspect-[4/5]",
   },
 ];
 
-const RIGHT_COLUMN_ITEMS: GalleryItem[] = [
+const RIGHT_ITEMS: AboutGalleryItem[] = [
   {
-    id: "g-corridor",
-    src: "/images/about-detail.jpg",
-    alt: "Timber architectural corridor with warm indoor daylight",
-    caption: "Measured timber proportions and calm residential circulation.",
-    category: "Spatial Proportion",
+    id: "ab-threshold",
+    src: "/images/insight-remedies.jpg",
+    alt: "Fluted teakwood doorframe meeting sandstone plinth and brushed brass strip",
+    category: "Non-Structural Detail",
+    caption: "Flush brass threshold detailing integrated without structural disruption.",
     aspect: "aspect-[4/5]",
   },
   {
-    id: "g-materials",
+    id: "ab-colour",
     src: "/images/service-colour-vastu.jpg",
-    alt: "Selected architectural interior colour swatches and natural tonal samples",
-    caption: "Room-wise colour palettes calibrated to natural orientation and light.",
-    category: "Colour & Finishes",
+    alt: "Architectural interior colour palette and tonal paint swatches",
+    category: "Colour Calibration",
+    caption: "Direction-aligned interior colour palettes calibrated to natural light.",
     aspect: "aspect-[16/10]",
   },
   {
-    id: "g-instrument",
+    id: "ab-instruments",
     src: "/images/service-advanced-remedies.jpg",
-    alt: "Precision brushed brass architectural measurement calipers on neutral stone",
-    caption: "Exact dimensional measurement and customized remedial balancing.",
-    category: "Studio Precision",
+    alt: "Precision brushed brass measurement dividers on clean neutral stone",
+    category: "Field Measurement",
+    caption: "Precision compass and dimensional measurement tools used during assessment.",
     aspect: "aspect-square",
   },
 ];
 
-const ALL_GALLERY_ITEMS: GalleryItem[] = [
-  ...LEFT_COLUMN_ITEMS,
-  ...RIGHT_COLUMN_ITEMS,
-];
+const ALL_ITEMS: AboutGalleryItem[] = [...LEFT_ITEMS, ...RIGHT_ITEMS];
 
 /**
- * V11 Spaces & Perspective Gallery:
- * - Asymmetric 2-column desktop grid mixing 4:5 portrait, 16:10 landscape, and 1:1 detail crops
- * - Subtle hover scale (1.018), soft overlay (max 0.16), caption arrow (+4px)
- * - Accessible Lightbox with Tab focus trap, Escape close, keyboard arrows, and touch swipe
+ * Asymmetric Editorial Gallery for About Us.
+ * Distinct photographs, varied proportions, 1px borders, accessible Lightbox & mobile touch swipe.
  */
-export function VisualGallery() {
+export function AboutPhotoGallery() {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
+
   const { ref: gridRef, isVisible: gridVisible, hydrated } =
     useInViewOnce<HTMLDivElement>();
   const shown = !hydrated || gridVisible;
 
-  const openLightbox = (itemId: string, trigger: HTMLButtonElement) => {
-    const idx = ALL_GALLERY_ITEMS.findIndex((item) => item.id === itemId);
+  const openLightbox = (id: string, trigger: HTMLButtonElement) => {
+    const idx = ALL_ITEMS.findIndex((item) => item.id === id);
     if (idx < 0) return;
     lastTriggerRef.current = trigger;
     setLightboxIdx(idx);
@@ -111,7 +107,7 @@ export function VisualGallery() {
       }
       if (e.key === "ArrowRight") {
         setLightboxIdx((prev) =>
-          prev === null ? 0 : (prev + 1) % ALL_GALLERY_ITEMS.length
+          prev === null ? 0 : (prev + 1) % ALL_ITEMS.length
         );
         return;
       }
@@ -119,7 +115,7 @@ export function VisualGallery() {
         setLightboxIdx((prev) =>
           prev === null
             ? 0
-            : (prev - 1 + ALL_GALLERY_ITEMS.length) % ALL_GALLERY_ITEMS.length
+            : (prev - 1 + ALL_ITEMS.length) % ALL_ITEMS.length
         );
         return;
       }
@@ -150,9 +146,9 @@ export function VisualGallery() {
   }, [lightboxIdx]);
 
   const activeItem =
-    lightboxIdx !== null ? (ALL_GALLERY_ITEMS[lightboxIdx] ?? null) : null;
+    lightboxIdx !== null ? (ALL_ITEMS[lightboxIdx] ?? null) : null;
 
-  const renderTile = (item: GalleryItem, displayNum: number, delayIdx: number) => (
+  const renderTile = (item: AboutGalleryItem, displayNum: number, delayIdx: number) => (
     <button
       key={item.id}
       type="button"
@@ -166,23 +162,22 @@ export function VisualGallery() {
       }}
     >
       <div
-        className={`relative w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2] transition-colors duration-220 group-hover:border-[#125D60]/60 ${item.aspect}`}
+        className={`relative w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2] transition-colors duration-220 group-hover:border-[#125D60]/65 ${item.aspect}`}
       >
         <Image
           src={item.src}
           alt={item.alt}
           fill
-          loading="eager"
           className="object-cover transition-transform duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.018] group-focus-visible:scale-[1.018]"
           sizes="(max-width: 768px) 100vw, 46vw"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#171B19] opacity-0 transition-opacity duration-400 group-hover:opacity-[0.14]"
+          className="pointer-events-none absolute inset-0 bg-[#171B19] opacity-0 transition-opacity duration-350 group-hover:opacity-[0.14]"
         />
         <span
           aria-hidden="true"
-          className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[3px] bg-white/95 text-[#202422] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-white/95 text-[#202422] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <Expand className="h-3.5 w-3.5" />
         </span>
@@ -212,18 +207,14 @@ export function VisualGallery() {
         ref={gridRef}
         className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 lg:gap-12"
       >
-        {/* Left Asymmetric Column */}
         <div className="space-y-8 md:col-span-7 lg:space-y-12">
-          {LEFT_COLUMN_ITEMS.map((item, idx) =>
-            renderTile(item, idx + 1, idx)
-          )}
+          {LEFT_ITEMS.map((item, idx) => renderTile(item, idx + 1, idx))}
         </div>
 
-        {/* Right Asymmetric Column with subtle max 18px desktop parallax */}
         <ParallaxMedia maxShiftPx={18} className="md:col-span-5">
           <div className="space-y-8 lg:space-y-12">
-            {RIGHT_COLUMN_ITEMS.map((item, idx) =>
-              renderTile(item, LEFT_COLUMN_ITEMS.length + idx + 1, idx + 1)
+            {RIGHT_ITEMS.map((item, idx) =>
+              renderTile(item, LEFT_ITEMS.length + idx + 1, idx + 1)
             )}
           </div>
         </ParallaxMedia>
@@ -255,9 +246,8 @@ export function VisualGallery() {
                   prev === null
                     ? 0
                     : diff > 0
-                      ? (prev + 1) % ALL_GALLERY_ITEMS.length
-                      : (prev - 1 + ALL_GALLERY_ITEMS.length) %
-                        ALL_GALLERY_ITEMS.length
+                      ? (prev + 1) % ALL_ITEMS.length
+                      : (prev - 1 + ALL_ITEMS.length) % ALL_ITEMS.length
                 );
               }
             }}
@@ -285,18 +275,17 @@ export function VisualGallery() {
 
               <div className="flex shrink-0 items-center gap-2">
                 <span className="mr-2 text-[14px] font-medium text-[#626A65] tabular-nums">
-                  0{lightboxIdx + 1} / 0{ALL_GALLERY_ITEMS.length}
+                  0{lightboxIdx + 1} / 0{ALL_ITEMS.length}
                 </span>
                 <button
                   type="button"
                   aria-label="Previous photograph"
                   onClick={() =>
                     setLightboxIdx(
-                      (lightboxIdx - 1 + ALL_GALLERY_ITEMS.length) %
-                        ALL_GALLERY_ITEMS.length
+                      (lightboxIdx - 1 + ALL_ITEMS.length) % ALL_ITEMS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[#D9DEDA] text-[#202422] transition-colors duration-150 hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#D9DEDA] text-[#202422] transition-colors duration-150 hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -304,9 +293,9 @@ export function VisualGallery() {
                   type="button"
                   aria-label="Next photograph"
                   onClick={() =>
-                    setLightboxIdx((lightboxIdx + 1) % ALL_GALLERY_ITEMS.length)
+                    setLightboxIdx((lightboxIdx + 1) % ALL_ITEMS.length)
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[#D9DEDA] text-[#202422] transition-colors duration-150 hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#D9DEDA] text-[#202422] transition-colors duration-150 hover:border-[#125D60] hover:text-[#125D60] active:scale-[0.97]"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -315,7 +304,7 @@ export function VisualGallery() {
                   type="button"
                   aria-label="Close photograph viewer"
                   onClick={closeLightbox}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] bg-[#125D60] text-white transition-colors duration-150 hover:bg-[#173C3B] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#125D60] text-white transition-colors duration-150 hover:bg-[#173C3B] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
