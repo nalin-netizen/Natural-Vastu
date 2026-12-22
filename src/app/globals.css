@@ -1,349 +1,176 @@
 @import "tailwindcss";
 
-:root {
-  --nv-teal-primary: #125D60;
-  --nv-teal-deep: #173C3B;
-  --nv-bg-warm: #F8F6F0;
-  --nv-bg-sand: #E9E2D5;
-  --nv-brass: #A68A55;
-  --nv-white: #FFFFFF;
-  --nv-text-primary: #202622;
-  --nv-text-secondary: #646B65;
-  --nv-border: #DDDCD4;
-  --nv-border-dark: rgba(255, 255, 255, 0.18);
+/* Natural Vastu V15 Design System. 4px/8px spacing rhythm, restrained editorial palette. */
+@theme {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
-  --nv-container-max: 1360px;
-  --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --nv-transition-fast: 160ms var(--nv-ease-out);
-  --nv-transition: 220ms var(--nv-ease-out);
-  --nv-transition-img: 480ms var(--nv-ease-out);
-  --nv-transition-reveal: 560ms var(--nv-ease-out);
+  --color-teal: #125d60;
+  --color-teal-deep: #173c3b;
+  --color-ivory: #f8f7f3;
+  --color-stone: #eae7df;
+  --color-ink: #202824;
+  --color-muted: #626a65;
+  --color-line: #e0e2dc;
+  --color-brass: #a68a55;
+  --color-field: #868e88;
+  --color-on-teal: #d5e2de;
+  --color-error: #a32b1e;
+
+  --radius-base: 3px;
+  --shadow-*: initial;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 220ms;
+  --default-transition-timing-function: var(--ease-standard);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    color: var(--nv-text-primary);
-    background-color: var(--nv-bg-warm);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    scroll-padding-top: 96px;
+    interpolate-size: allow-keywords;
   }
 
   body {
-    font-family: var(--font-manrope), sans-serif;
-    color: var(--nv-text-primary);
-    background-color: var(--nv-bg-warm);
-    font-size: 16px;
-    line-height: 1.62;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+    background: var(--color-ivory);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  .on-teal :focus-visible {
+    outline-color: #fff;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
   }
 
   ::selection {
-    background-color: var(--nv-teal-primary);
-    color: var(--nv-white);
+    color: #fff;
+    background: var(--color-teal);
   }
 }
 
-.nv-container {
-  width: 100%;
-  max-width: var(--nv-container-max);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 18px;
-  padding-right: 18px;
-}
-
-@media (min-width: 768px) {
-  .nv-container {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .nv-container {
-    padding-left: 56px;
-    padding-right: 56px;
-  }
-}
-
-.nv-eyebrow {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 0.75rem; /* 12px */
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--nv-teal-primary);
-}
-
-/* V13 Global Manrope Hierarchy */
-.nv-hero-heading {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2.25rem, 1.55rem + 2.2vw, 4.375rem); /* 36px mobile -> ~64px @1440 -> 70px @1920 */
-  line-height: 1.06;
-  letter-spacing: -0.028em;
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.nv-h1 {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2rem, 1.45rem + 1.5vw, 3.375rem); /* 32px mobile -> ~50-54px desktop */
+/* V15 clamp typography hierarchy */
+@utility type-hero {
+  font-size: clamp(2.25rem, 1.5rem + 2.3vw, 4.125rem);
   line-height: 1.08;
-  letter-spacing: -0.026em;
+  letter-spacing: -0.025em;
   font-weight: 600;
-  text-wrap: balance;
 }
 
-.nv-h2 {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.75rem, 1.35rem + 1.1vw, 2.75rem); /* 28px mobile -> 44px desktop */
-  line-height: 1.14;
+@utility type-page {
+  font-size: clamp(2rem, 1.45rem + 1.6vw, 3.25rem);
+  line-height: 1.12;
   letter-spacing: -0.022em;
   font-weight: 600;
-  text-wrap: balance;
 }
 
-.nv-h3 {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.375rem, 1.2rem + 0.4vw, 1.75rem); /* 22px -> 28px */
-  line-height: 1.25;
-  letter-spacing: -0.016em;
+@utility type-section {
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 
-.nv-h4 {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem); /* 18px -> 22px */
-  line-height: 1.34;
-  letter-spacing: -0.012em;
+@utility type-sub {
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.014em;
   font-weight: 600;
 }
 
-.nv-prose {
-  max-width: 62ch;
-  color: var(--nv-text-secondary);
-  font-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1.0625rem); /* 15px -> 17px */
-  line-height: 1.68;
-}
-
-.nv-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--nv-teal-primary);
-  font-size: 0.875rem;
+@utility type-item {
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   font-weight: 600;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
-  transition: color var(--nv-transition), border-color var(--nv-transition);
 }
 
-.nv-link:hover {
-  color: var(--nv-teal-deep);
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.nv-link:focus-visible {
-  outline: 2px solid var(--nv-teal-primary);
-  outline-offset: 4px;
+@utility type-caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-.nv-btn-primary {
-  display: inline-flex;
-  height: 46px;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 3px;
-  background-color: var(--nv-teal-primary);
-  padding: 0 1.4rem;
-  font-size: 0.875rem;
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   font-weight: 600;
-  color: var(--nv-white);
-  white-space: nowrap;
-  transition: background-color var(--nv-transition), transform var(--nv-transition);
 }
 
-.nv-btn-primary:hover {
-  background-color: var(--nv-teal-deep);
+/* Subtle architectural coordinate lines */
+.bg-vastu-grid {
+  background-image:
+    linear-gradient(to right, rgba(32, 40, 36, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 40, 36, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.nv-btn-primary:active {
-  transform: translateY(1px);
+.disclosure::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 260ms var(--ease-standard),
+    content-visibility 260ms allow-discrete;
 }
 
-.nv-btn-primary:disabled {
-  pointer-events: none;
-  opacity: 0.55;
+.disclosure[open]::details-content {
+  height: auto;
 }
 
-.nv-btn-primary:focus-visible {
-  outline: 2px solid var(--nv-teal-primary);
-  outline-offset: 3px;
-}
-
-.nv-btn-secondary {
-  display: inline-flex;
-  height: 46px;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 3px;
-  border: 1px solid var(--nv-border);
-  background-color: var(--nv-white);
-  padding: 0 1.35rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--nv-text-primary);
-  white-space: nowrap;
-  transition: border-color var(--nv-transition), color var(--nv-transition), background-color var(--nv-transition);
-}
-
-.nv-btn-secondary:hover {
-  border-color: var(--nv-teal-primary);
-  color: var(--nv-teal-primary);
-}
-
-.nv-btn-secondary:active {
-  transform: translateY(1px);
-}
-
-.nv-btn-secondary:disabled {
-  pointer-events: none;
-  opacity: 0.55;
-}
-
-.nv-btn-secondary:focus-visible {
-  outline: 2px solid var(--nv-teal-primary);
-  outline-offset: 3px;
-}
-
-@keyframes nvHeroPhotoSettle {
+@keyframes settle {
   from {
-    opacity: 0.85;
     transform: scale(1.03);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
-@keyframes nvHeroHeadlineClip {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    clip-path: inset(0 0 0% 0);
-    transform: translate3d(0, 0, 0);
-  }
+.settle {
+  animation: settle 700ms var(--ease-standard) both;
 }
 
-@keyframes nvHeroBodyStep {
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes nvHeroActionStep {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
+.fade {
+  animation: fade 280ms var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::details-content {
+    animation: none !important;
+    transition: none !important;
   }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.nv-hero-reveal {
-  animation: nvHeroPhotoSettle 600ms var(--nv-ease-out) 0ms both;
-}
-
-.nv-hero-step-1 {
-  animation: nvHeroActionStep 360ms var(--nv-ease-out) 20ms both;
-}
-
-.nv-hero-step-2 {
-  animation: nvHeroHeadlineClip 480ms var(--nv-ease-out) 60ms both;
-}
-
-.nv-hero-step-3 {
-  animation: nvHeroBodyStep 420ms var(--nv-ease-out) 120ms both;
-}
-
-.nv-hero-step-4 {
-  animation: nvHeroActionStep 380ms var(--nv-ease-out) 180ms both;
-}
-
-@media (max-width: 767px) {
-  .nv-hero-reveal {
-    animation-duration: 420ms;
-  }
-  .nv-hero-step-1,
-  .nv-hero-step-2,
-  .nv-hero-step-3,
-  .nv-hero-step-4 {
-    animation-duration: 340ms;
-    animation-delay: 0ms;
-  }
-}
-
-@keyframes nvFadeIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.nv-fade-swap {
-  animation: nvFadeIn 240ms var(--nv-ease-out) both;
-}
-
-@keyframes nvRouteGlide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-.nv-route-glide {
-  animation: nvRouteGlide 950ms var(--nv-ease-out) infinite;
-}
-
-@keyframes nvPageEnter {
-  from {
-    opacity: 0.94;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.nv-page-enter {
-  animation: nvPageEnter 200ms var(--nv-ease-out) both;
 }

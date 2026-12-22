@@ -1,220 +1,158 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ConsultationProcess } from "@/components/home/ConsultationProcess";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
+import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { ConsultationCta } from "@/components/shared/ConsultationCta";
+import { ProcessSteps } from "@/components/shared/ProcessSteps";
+import { Accordion } from "@/components/ui/Accordion";
+import { LinkButton, TextLink } from "@/components/ui/Button";
+import { Section, SectionHeading } from "@/components/ui/Layout";
 import { getWebsiteSettings } from "@/data/static-site";
 
 export const metadata: Metadata = {
-  title: "Astrology Consultancy | Parashari, Bhrigu Nandi Nadi & Astro-Vastu",
+  title: "Astrology consultancy",
   description:
-    "Personalized Vedic Astrology consultations by Ajay Gaurh (MCA) covering Parashari Astrology, Bhrigu Nandi Nadi (BNN), Nakshatra Nadi, and Astro-Vastu correlation.",
+    "Personal Vedic Astrology consultations with Ajay Gaurh covering Parashari, Bhrigu Nandi Nadi, Nakshatra Nadi and Astro-Vastu.",
   alternates: { canonical: "/astrology" },
 };
 
-const astrologyBranches = [
+const branches = [
   {
-    num: "01",
+    code: "01",
     title: "Parashari Astrology",
     detail:
-      "Classical birth-chart reading examining planetary placements, houses, Dasha periods, and transit context.",
+      "Classical birth-chart reading of planetary placements, houses, Dasha periods and transits.",
   },
   {
-    num: "02",
+    code: "02",
     title: "Bhrigu Nandi Nadi (BNN)",
     detail:
-      "Traditional Nadi methodology focusing on planetary combinations and directional significance.",
+      "Traditional Nadi framework reading planetary combinations, timing cycles and directional links.",
   },
   {
-    num: "03",
+    code: "03",
     title: "Nakshatra Nadi",
     detail:
-      "Subtle constellation-level chart interpretation used alongside classical Vedic frameworks.",
+      "Constellation-level interpretation used alongside classical chart evaluation.",
   },
   {
-    num: "04",
-    title: "Astro-Vastu Correlation",
+    code: "04",
+    title: "Astro-Vastu",
     detail:
-      "Integrates personal horoscope understanding with residential or workplace directional layout.",
+      "Integrates personal chart observations with the spatial orientation and layout of your home or workplace.",
   },
 ];
 
-const requiredDetails = [
-  "Full Date of Birth",
-  "Accurate Time of Birth",
-  "Place of Birth (City & State)",
-  "Primary questions or life/work focus",
-  "Optional floor plan if requesting combined Astro-Vastu guidance",
+const needed = [
+  "Full date of birth",
+  "Accurate time of birth (with AM/PM)",
+  "City and state of birth",
+  "Your main questions or focus areas",
+  "A floor plan, if requesting combined Astro-Vastu guidance",
 ];
 
+const astrologyFaqs = [
+  {
+    id: "astro-manual",
+    title: "Are horoscope readings automated or reviewed manually?",
+    content:
+      "Every birth chart is studied personally by Ajay Gaurh. Natural Vastu does not send generic automated software reports.",
+  },
+  {
+    id: "astro-vastu-link",
+    title: "Can Astrology and Vastu be combined in one consultation?",
+    content:
+      "Yes. Through Astro-Vastu, observations from your chart are studied together with your home or office floor plan when requested.",
+  },
+  {
+    id: "astro-fees",
+    title: "How are consultation charges shared?",
+    content:
+      "Consultation charges depend on whether you seek standalone chart consultation or combined Astro-Vastu property guidance, and are confirmed after reviewing your enquiry.",
+  },
+];
+
+const bookHref = `/book-consultation?service=${encodeURIComponent("Astrology Consultancy")}`;
+
 export default function AstrologyPage() {
-  const settings = getWebsiteSettings();
+  const { founder_name, founder_qualification, journey_start_year } = getWebsiteSettings();
 
   return (
     <>
-      {/* Editorial Hero with Traditional North-Indian Chart Geometric Diagram */}
-      <section className="border-b border-[#DDDCD4] bg-[#F8F6F0] pt-8 pb-14 lg:pt-12 lg:pb-20">
-        <div className="nv-container">
-          <Breadcrumbs
-            items={[
-              { label: "Vastu Services", href: "/services" },
-              { label: "Astrology Consultancy" },
-            ]}
-          />
+      <EditorialHero
+        eyebrow="Astrology Consultancy"
+        title="Astrology, read personally."
+        description={`Every birth chart is studied individually by ${founder_name}, combining classical Jyotish traditions with practical spatial Vastu where relevant.`}
+        breadcrumbs={[{ label: "Expertise", href: "/services" }, { label: "Astrology" }]}
+        image={{
+          src: "/images/course-vastu-study.jpg",
+          alt: "Consultation desk with classical Vastu and Jyotish reference study",
+        }}
+        caption="No automated horoscopes. Personal consultation in person or online."
+      >
+        <LinkButton href={bookHref}>Book an Astrology Consultation</LinkButton>
+      </EditorialHero>
 
-          <div className="mt-4 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="nv-eyebrow">Vedic Astrology &amp; Astro-Vastu</p>
-              <h1 className="nv-h1 mt-3 text-[#202622]">
-                Thoughtful chart guidance rooted in classical tradition.
-              </h1>
-              <p className="nv-prose mt-4">
-                Led by {settings.founder_name} ({settings.founder_qualification}),
-                practising since {settings.journey_start_year} across Parashari, Bhrigu
-                Nandi Nadi, and Nakshatra Nadi frameworks.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3.5">
-                <Link
-                  href={`/book-consultation?service=${encodeURIComponent("Astrology Consultancy")}`}
-                  className="nv-btn-primary"
+      <Section tone="white" className="border-b border-line">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
+            <p className="eyebrow mb-2 text-teal">Consultation Methods</p>
+            <h2 className="type-section">Disciplines we practise</h2>
+            <dl className="mt-6 border-t border-line">
+              {branches.map((branch) => (
+                <div
+                  key={branch.title}
+                  className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[2fr_3fr]"
                 >
-                  <span>Book Astrology Consultation</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link href="/about/ajay-gaurh" className="nv-btn-secondary">
-                  <span>About {settings.founder_name}</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Clean Geometric Kundali Diagram */}
-            <div className="lg:col-span-5">
-              <div className="border border-[#DDDCD4] bg-white p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-[#DDDCD4] pb-3 text-[12px] font-semibold tracking-wider text-[#646B65] uppercase">
-                  <span className="text-[#125D60]">Traditional Chart Geometry</span>
-                  <span>12 Houses</span>
-                </div>
-
-                <svg
-                  viewBox="0 0 260 260"
-                  className="mx-auto my-6 h-auto w-full max-w-[240px]"
-                  role="img"
-                  aria-label="Traditional North Indian Vedic chart diamond grid"
-                >
-                  <rect
-                    x="14"
-                    y="14"
-                    width="232"
-                    height="232"
-                    fill="#F8F6F0"
-                    stroke="#125D60"
-                    strokeWidth="1.4"
-                  />
-                  <line x1="14" y1="14" x2="246" y2="246" stroke="#DDDCD4" strokeWidth="1.2" />
-                  <line x1="246" y1="14" x2="14" y2="246" stroke="#DDDCD4" strokeWidth="1.2" />
-                  <polygon
-                    points="130,14 246,130 130,246 14,130"
-                    fill="none"
-                    stroke="#A68A55"
-                    strokeWidth="1.4"
-                  />
-                  <text x="130" y="76" textAnchor="middle" fill="#125D60" fontSize="11" fontWeight="600">
-                    I
-                  </text>
-                  <text x="184" y="134" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="500">
-                    X
-                  </text>
-                  <text x="130" y="192" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="500">
-                    VII
-                  </text>
-                  <text x="76" y="134" textAnchor="middle" fill="#646B65" fontSize="10" fontWeight="500">
-                    IV
-                  </text>
-                </svg>
-
-                <p className="text-center text-[12.5px] text-[#646B65]">
-                  Every consultation is reviewed personally by {settings.founder_name}. No
-                  automated computer-generated predictions are published.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Consultation Frameworks */}
-      <section className="border-b border-[#DDDCD4] bg-white py-16 lg:py-22">
-        <div className="nv-container">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <p className="nv-eyebrow">Frameworks Practised</p>
-              <h2 className="nv-h2 mt-2 text-[#202622]">
-                Personalized chart study and Astro-Vastu alignment.
-              </h2>
-              <p className="nv-prose mt-4">
-                Consultations focus on structured understanding of planetary timings,
-                occupational or personal questions, and how traditional Astro-Vastu
-                principles relate to your space.
-              </p>
-
-              <div className="mt-8 border border-[#DDDCD4] bg-[#F8F6F0] p-6">
-                <p className="nv-eyebrow">Information Required</p>
-                <ul className="mt-4 space-y-2.5 text-[14.5px] text-[#202622]">
-                  {requiredDetails.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#125D60]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#DDDCD4] border-t border-b border-[#DDDCD4] lg:col-span-7">
-              {astrologyBranches.map((branch) => (
-                <div key={branch.num} className="py-6">
-                  <span className="text-[12.5px] font-semibold text-[#125D60] tabular-nums">
-                    {branch.num}
-                  </span>
-                  <h3 className="nv-h4 mt-1.5 text-[#202622]">{branch.title}</h3>
-                  <p className="nv-prose mt-2">{branch.detail}</p>
+                  <dt className="flex items-baseline gap-3 font-semibold text-ink">
+                    <span className="text-xs text-muted tabular-nums">{branch.code}</span>
+                    {branch.title}
+                  </dt>
+                  <dd className="type-small text-muted">{branch.detail}</dd>
                 </div>
               ))}
-
-              <div className="py-6">
-                <p className="text-[14px] leading-relaxed text-[#646B65]">
-                  <strong className="font-semibold text-[#202622]">Scope note:</strong>{" "}
-                  Vedic Astrology and Vastu Shastra are traditional advisory disciplines.
-                  Consultations do not claim guaranteed outcomes or substitute for
-                  licensed medical, legal, psychological, or financial advice.
-                </p>
-              </div>
+            </dl>
+            <div className="mt-8 flex flex-wrap gap-6">
+              <TextLink href="/about/ajay-gaurh">About {founder_name}</TextLink>
+              <TextLink href="/courses">Explore Astrology & Nadi mentorship</TextLink>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="border-b border-[#DDDCD4] bg-[#F8F6F0] py-16">
-        <div className="nv-container">
-          <p className="nv-eyebrow">How It Works</p>
-          <h2 className="nv-h3 mt-2 mb-8 text-[#202622]">
-            Consultation workflow
-          </h2>
-          <ConsultationProcess />
-          <div className="mt-8">
-            <Link href="/courses" className="group nv-link">
-              <span>Explore Astrology &amp; Nadi Learning Programs</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <aside className="lg:col-span-4">
+            <div className="border border-line bg-ivory p-6">
+              <p className="eyebrow text-teal">Preparation</p>
+              <h2 className="mt-3 font-semibold text-ink">Information to share when booking</h2>
+              <ul className="type-small mt-3 list-disc space-y-2 pl-5 text-muted marker:text-teal">
+                {needed.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="text-xs font-semibold text-ink">{founder_name}</p>
+                <p className="type-caption text-muted">
+                  {founder_qualification} · Studying Astrology & Vastu since {journey_start_year}
+                </p>
+              </div>
+              <p className="type-caption mt-5 text-muted">
+                Astrology is a traditional advisory practice. It does not guarantee life outcomes or
+                replace medical, legal, psychological or financial advice.
+              </p>
+            </div>
+          </aside>
         </div>
-      </section>
+      </Section>
 
-      <ConsultationCtaBanner
-        heading="Request a personal Astrology or Astro-Vastu review."
-        primaryHref={`/book-consultation?service=${encodeURIComponent("Astrology Consultancy")}`}
-      />
+      <Section tone="stone" className="border-b border-line">
+        <SectionHeading eyebrow="How It Works" title="Consultation process" />
+        <ProcessSteps />
+      </Section>
+
+      <Section tone="ivory">
+        <SectionHeading title="Astrology questions" />
+        <div className="max-w-3xl">
+          <Accordion name="astrology-faqs" items={astrologyFaqs} />
+        </div>
+      </Section>
+
+      <ConsultationCta heading="Bring your questions for a thoughtful reading." href={bookHref} />
     </>
   );
 }

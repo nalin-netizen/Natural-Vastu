@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [400, 800, 1200], // keep in step with scripts/optimize-images.mjs
+    imageSizes: [],
   },
 };
 

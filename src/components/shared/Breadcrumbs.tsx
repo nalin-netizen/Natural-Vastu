@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
 export interface BreadcrumbItem {
   label: string;
@@ -8,40 +9,38 @@ export interface BreadcrumbItem {
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const trail: BreadcrumbItem[] = [{ label: "Home", href: "/" }, ...items];
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, idx) => ({
+    itemListElement: trail.map((item, index) => ({
       "@type": "ListItem",
-      position: idx + 1,
+      position: index + 1,
       name: item.label,
-      ...(item.href ? { item: `${siteUrl}${item.href}` } : {}),
+      ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
     })),
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label="Breadcrumb" className="type-caption text-muted">
       <JsonLd data={schema} />
-      <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#626A65]">
-        <li>
-          <Link href="/" className="transition-colors hover:text-[#125D60]">
-            Home
-          </Link>
-        </li>
-        {items.map((item, index) => (
-          <li key={`${item.label}-${index}`} className="flex items-center gap-1.5">
-            <ChevronRight className="h-3.5 w-3.5 text-[#8D9999]" aria-hidden="true" />
-            {item.href ? (
-              <Link href={item.href} className="transition-colors hover:text-[#125D60]">
-                {item.label}
-              </Link>
-            ) : (
-              <span className="font-medium text-[#202422]" aria-current="page">
-                {item.label}
-              </span>
-            )}
-          </li>
+      <ol className="flex flex-wrap items-center gap-x-2">
+        {trail.map((item, index) => (
+          <Fragment key={item.label}>
+            {index > 0 && <li aria-hidden="true">/</li>}
+            <li>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-6 items-center underline-offset-4 hover:text-teal hover:underline"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span aria-current="page">{item.label}</span>
+              )}
+            </li>
+          </Fragment>
         ))}
       </ol>
     </nav>

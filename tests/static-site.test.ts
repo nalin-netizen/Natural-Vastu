@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   getArticleBySlug,
   getCourseBySlug,
@@ -17,7 +17,13 @@ import {
   listServices,
   listTestimonials,
 } from "@/data/static-site";
-import { buildEnquiryMailto, generateStaticReferenceCode } from "@/lib/static-enquiry";
+import { SERVICE_DEEP_DETAILS } from "@/data/vastu-service-details";
+import {
+  buildEnquiryMailto,
+  buildEnquiryWhatsapp,
+  dispatchStaticEnquiry,
+  generateStaticReferenceCode,
+} from "@/lib/static-enquiry";
 
 describe("Static Site Content Integrity", () => {
   it("provides centralized verified Natural Vastu settings", () => {
@@ -30,9 +36,10 @@ describe("Static Site Content Integrity", () => {
 
   it("exposes all published services, property segments, products, courses, insights, and FAQs", () => {
     const services = listServices();
-    expect(services).toHaveLength(5);
+    expect(services.map((s) => s.number_label)).toEqual(["01", "02", "03", "04", "05", "06"]);
     for (const s of services) {
       expect(getServiceBySlug(s.slug)?.id).toBe(s.id);
+      expect(SERVICE_DEEP_DETAILS[s.slug]).toBeDefined();
     }
 
     const segments = listPropertySegments();
@@ -79,5 +86,32 @@ describe("Static Site Content Integrity", () => {
     const mailto = buildEnquiryMailto("Consultation Test", ["Line 1", "", "Line 2"]);
     expect(mailto).toContain("mailto:naturalvastu@gmail.com");
     expect(mailto).toContain(encodeURIComponent("Consultation Test"));
+  });
+});
+
+describe("Enquiry delivery", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("never reports an enquiry as sent when no endpoint is configured", async () => {
+    expect(await dispatchStaticEnquiry({ type: "contact" }, "")).toEqual({
+      status: "not-configured",
+    });
+  });
+
+  it("reports sent only when the endpoint accepts the enquiry", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true }).mockResolvedValueOnce({ ok: false });
+    vi.stubGlobal("fetch", fetchMock);
+    const send = () => dispatchStaticEnquiry({ type: "contact" }, "https://forms.test/enquiry");
+
+    expect((await send()).status).toBe("sent");
+    expect((await send()).status).toBe("failed");
+    fetchMock.mockRejectedValueOnce(new TypeError("offline"));
+    expect((await send()).status).toBe("failed");
+  });
+
+  it("puts the enquiry in the WhatsApp message", () => {
+    const href = buildEnquiryWhatsapp("Subject", ["Name: A & B"]);
+    expect(href.startsWith("https://wa.me/917388733717?text=")).toBe(true);
+    expect(decodeURIComponent(href)).toContain("Name: A & B");
   });
 });

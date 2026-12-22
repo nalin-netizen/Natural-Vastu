@@ -1,160 +1,122 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { ProductEnquiryForm } from "@/components/forms/ProductEnquiryForm";
+import { CompactHero } from "@/components/heroes/CompactHero";
+import { ProductGallery } from "@/components/products/ProductGallery";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
+import { formatPrice, ProductList } from "@/components/shared/ProductList";
+import { Section, SectionHeading } from "@/components/ui/Layout";
 import { getProductBySlug, listProducts } from "@/data/static-site";
 
-export function generateStaticParams() {
-  return listProducts().map((p) => ({ slug: p.slug }));
+interface Props {
+  params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
-  if (!product) return { title: "Product Not Found" };
+export function generateStaticParams() {
+  return listProducts().map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const product = getProductBySlug((await params).slug);
+  if (!product) return { title: "Product not found" };
   return {
-    title: `${product.name} | Natural Vastu Products`,
+    title: product.name,
     description: product.short_description,
     alternates: { canonical: `/products/${product.slug}` },
   };
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
-  const allProducts = listProducts();
+export default async function ProductDetailPage({ params }: Props) {
+  const product = getProductBySlug((await params).slug);
+  if (!product) notFound();
 
-  if (!product) {
-    notFound();
-  }
+  const facts = [
+    ["Category", product.category_name],
+    ["Materials & finish", product.material_details],
+    ["Traditional placement", product.usage_guidance],
+    ["Pricing", formatPrice(product) ?? "Confirmed on enquiry"],
+    ["Availability", "Supplied on consultation enquiry"],
+  ].filter(([, value]) => value);
 
-  const related = allProducts.filter((p) => p.slug !== product.slug).slice(0, 3);
-
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.full_description,
-    category: product.category_name || "Vastu Remedy Product",
-    brand: {
-      "@type": "Brand",
-      name: "Natural Vastu",
-    },
-  };
+  const others = listProducts().filter((item) => item.id !== product.id).slice(0, 3);
 
   return (
     <>
-      <JsonLd data={productSchema} />
-      <section className="bg-white py-12 lg:py-18">
-        <div className="nv-container">
-          <Breadcrumbs
-            items={[
-              { label: "Products", href: "/products" },
-              { label: product.name },
-            ]}
-          />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.full_description,
+          category: product.category_name,
+          brand: { "@type": "Brand", name: "Natural Vastu" },
+        }}
+      />
 
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
-                <Image
-                  src={product.image_url}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  priority
-                />
+      <CompactHero
+        eyebrow={product.category_name ?? "Vastu Product"}
+        title={product.name}
+        description={product.short_description}
+        breadcrumbs={[{ label: "Products", href: "/products" }, { label: product.name }]}
+      />
+
+      <Section tone="white" className="border-b border-line">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            {product.image_url ? (
+              <ProductGallery
+                src={product.image_url}
+                alt={product.name}
+                caption="Inspect close-up details; placement guidance is provided according to your floor plan."
+              />
+            ) : (
+              <div className="border border-line bg-ivory p-8">
+                <p className="eyebrow text-teal">{product.category_name}</p>
+                <h2 className="type-sub mt-2">{product.name}</h2>
+                <p className="type-small mt-2 text-muted">
+                  Product photographs are shared upon enquiry. Submit the form to receive options
+                  suited to your property.
+                </p>
               </div>
+            )}
 
-              <div className="mt-8 space-y-6">
-                <div>
-                  <h2 className="nv-h4 text-[#202422]">Product overview</h2>
-                  <p className="nv-prose mt-2.5">{product.full_description}</p>
-                </div>
-
-                {product.usage_guidance && (
-                  <div className="border-t border-[#D9DEDA] pt-5">
-                    <h2 className="nv-h4 text-[#202422]">Usage guidance</h2>
-                    <p className="nv-prose mt-2">{product.usage_guidance}</p>
+            <div className="mt-8 border-t border-line pt-6">
+              <h2 className="type-sub">Overview and specifications</h2>
+              <p className="mt-3 text-muted">{product.full_description}</p>
+              <dl className="type-small mt-6 border-t border-line">
+                {facts.map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[1fr_2fr] gap-4 border-b border-line py-3.5"
+                  >
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="font-medium text-ink">{value}</dd>
                   </div>
-                )}
-
-                {product.material_details && (
-                  <div className="border-t border-[#D9DEDA] pt-5">
-                    <h2 className="nv-h4 text-[#202422]">Material details</h2>
-                    <p className="nv-prose mt-2">{product.material_details}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="space-y-6 lg:col-span-6">
-              <div>
-                {product.category_name && (
-                  <p className="text-[13px] font-medium text-[#125D60]">
-                    {product.category_name}
-                  </p>
-                )}
-                <h1 className="nv-h2 mt-1.5 text-[#202422]">{product.name}</h1>
-                <p className="nv-prose mt-3">{product.short_description}</p>
-                {product.show_price && product.optional_price !== null ? (
-                  <p className="mt-4 text-[20px] font-medium text-[#125D60]">
-                    INR {product.optional_price.toLocaleString("en-IN")}
-                  </p>
-                ) : (
-                  <p className="mt-4 inline-block border border-[#DDDCD4] bg-[#F8F6F0] px-3 py-1.5 text-[13px] font-medium text-[#125D60]">
-                    Availability: Curated on Consultation / Enquiry Basis
-                  </p>
-                )}
-              </div>
-
-              <ProductEnquiryForm productId={product.id} productName={product.name} />
+                ))}
+              </dl>
             </div>
           </div>
 
-          {related.length > 0 && (
-            <div className="mt-14 border-t border-[#D9DEDA] pt-10">
-              <h2 className="nv-h3 text-[#202422]">Related Vastu products</h2>
-              <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
-                {related.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/products/${item.slug}`}
-                    className="group p-5 transition-colors hover:bg-[#F8F7F4]/70"
-                  >
-                    <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-[#626A65]">
-                      {item.short_description}
-                    </p>
-                    <span className="nv-link mt-4 text-[13.5px]">
-                      <span>View product</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
+          <div className="lg:col-span-6">
+            <div className="border border-line bg-ivory p-6 md:p-8 lg:sticky lg:top-28">
+              <p className="eyebrow text-teal">Enquiry & Placement</p>
+              <h2 className="type-sub mt-2">Enquire about {product.name}</h2>
+              <p className="type-small mt-2 mb-6 text-muted">
+                Share your contact details and property type so Ajay Gaurh can confirm suitability
+                and placement direction.
+              </p>
+              <ProductEnquiryForm productId={product.id} productName={product.name} />
             </div>
-          )}
+          </div>
         </div>
-      </section>
+      </Section>
 
-      <ConsultationCtaBanner />
+      {others.length > 0 && (
+        <Section tone="stone">
+          <SectionHeading eyebrow="Catalogue" title="Related Vastu essentials" />
+          <ProductList products={others} />
+        </Section>
+      )}
     </>
   );
 }

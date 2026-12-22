@@ -1,0 +1,16 @@
+export interface NavItem {
+  label: string;
+  href: string;
+  also?: string[];
+  hasServicesDropdown?: boolean;
+}
+
+export const navigation: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Expertise", href: "/services", also: ["/spaces", "/astrology"], hasServicesDropdown: true },
+  { label: "Products", href: "/products" },
+  { label: "Learning", href: "/courses" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
+];

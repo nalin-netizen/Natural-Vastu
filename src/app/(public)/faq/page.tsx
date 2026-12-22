@@ -1,37 +1,47 @@
 import type { Metadata } from "next";
-import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
+import { CompactHero } from "@/components/heroes/CompactHero";
+import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
-import { InternalHero } from "@/components/shared/InternalHero";
+import { TextLink } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Layout";
 import { listFaqs } from "@/data/static-site";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Natural Vastu",
+  title: "Frequently asked questions",
   description:
-    "Answers to common questions about Vastu consultations, non-demolition remedies, residential and industrial assessments, and Vastu products.",
+    "Answers about Vastu consultations, non-demolition remedies, charges, floor plans and Vastu products.",
   alternates: { canonical: "/faq" },
 };
 
 export default function FaqPage() {
-  const faqs = listFaqs();
-
   return (
     <>
-      <InternalHero
-        eyebrow="Frequently asked questions"
-        title="Clear answers on Vastu consultation."
-        description="Helpful information on what to expect during a consultation, non-demolition remedy options, industrial visits, and product enquiries."
+      <CompactHero
+        eyebrow="Client Information"
+        title="Frequently asked questions"
+        description="Straight answers about how consultations work, non-demolition approaches, charges and required floor plans."
         breadcrumbs={[{ label: "FAQs" }]}
-        imageUrl="/images/about-detail.jpg"
-        imageAlt="Warm architectural interior joinery and calm natural materials"
       />
-
-      <section className="bg-white py-16 lg:py-24">
-        <div className="nv-container max-w-4xl">
-          <FaqAccordion faqs={faqs} />
+      <Section tone="white">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:order-last lg:col-span-8">
+            <FaqAccordion faqs={listFaqs()} />
+          </div>
+          <div className="lg:col-span-4">
+            <div className="border border-line bg-ivory p-6">
+              <p className="eyebrow text-teal">Direct Support</p>
+              <h2 className="type-item mt-2">Have another question?</h2>
+              <p className="type-small mt-2 text-muted">
+                Reach out directly by phone, WhatsApp or email before scheduling.
+              </p>
+              <TextLink href="/contact" className="mt-5">
+                Contact Natural Vastu
+              </TextLink>
+            </div>
+          </div>
         </div>
-      </section>
-
-      <ConsultationCtaBanner />
+      </Section>
+      <ConsultationCta />
     </>
   );
 }
