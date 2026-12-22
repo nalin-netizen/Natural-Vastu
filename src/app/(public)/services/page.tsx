@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ServiceExplorer,
+  type ServiceExplorerItem,
+} from "@/components/home/ServiceExplorer";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { InternalHero } from "@/components/shared/InternalHero";
 import { listPropertySegments, listServices } from "@/data/static-site";
@@ -17,17 +21,97 @@ export default function ServicesIndexPage() {
   const services = listServices();
   const segments = listPropertySegments();
 
+  const explorerItems: ServiceExplorerItem[] = [
+    {
+      num: "01",
+      title: services[0]?.title || "Vastu Visit",
+      shortDesc:
+        services[0]?.short_description ||
+        "On-site assessment and personalized guidance for your space.",
+      imageUrl: services[0]?.image_url || "/images/service-vastu-visit.jpg",
+      imageAlt: "Architectural floor plan and brushed brass directional compass",
+      href: `/services/${services[0]?.slug || "vastu-visit"}`,
+    },
+    {
+      num: "02",
+      title: services[1]?.title || "Vastu Dosh Nivaran",
+      shortDesc:
+        services[1]?.short_description ||
+        "Practical and non-demolition remedy options.",
+      imageUrl: services[1]?.image_url || "/images/service-dosh-nivaran.jpg",
+      imageAlt: "Natural timber and limestone joinery meeting an inset brass detail",
+      href: `/services/${services[1]?.slug || "vastu-dosh-nivaran"}`,
+    },
+    {
+      num: "03",
+      title: "Vastu Products",
+      shortDesc:
+        "Traditional geometric yantras, pyramids, and directional strips selected on an enquiry basis.",
+      imageUrl: "/images/service-products.jpg",
+      imageAlt: "Traditional brushed brass Vastu directional instrument",
+      href: "/products",
+    },
+    {
+      num: "04",
+      title: services[2]?.title || "Energy Vastu",
+      shortDesc:
+        services[2]?.short_description ||
+        "Traditional space energy assessment and balancing practices.",
+      imageUrl: services[2]?.image_url || "/images/service-energy-vastu.jpg",
+      imageAlt: "Calm courtyard greenery bathed in natural morning sunlight",
+      href: `/services/${services[2]?.slug || "energy-vastu"}`,
+    },
+    {
+      num: "05",
+      title: services[3]?.title || "Colour Vastu",
+      shortDesc:
+        services[3]?.short_description ||
+        "Direction-based and room-wise colour guidance.",
+      imageUrl: services[3]?.image_url || "/images/service-colour-vastu.jpg",
+      imageAlt: "Curated architectural colour swatches and material palette samples",
+      href: `/services/${services[3]?.slug || "colour-vastu"}`,
+    },
+    {
+      num: "06",
+      title: services[4]?.title || "Advanced Remedies",
+      shortDesc:
+        services[4]?.short_description ||
+        "Customized and specialized Vastu recommendations.",
+      imageUrl: services[4]?.image_url || "/images/service-advanced-remedies.jpg",
+      imageAlt: "Precision brass drafting and measurement calipers on architectural stone",
+      href: `/services/${services[4]?.slug || "advanced-remedies"}`,
+    },
+  ];
+
   return (
     <>
       <InternalHero
-        eyebrow="Consultancy services"
+        eyebrow="Consultancy expertise"
         title="Practical Vastu guidance for every space."
         description="Structured Vastu assessment, non-demolition remedies, directional colour guidance, and customized consultancy for residential, commercial, and industrial properties."
-        breadcrumbs={[{ label: "Services" }]}
+        breadcrumbs={[{ label: "Expertise" }]}
         imageUrl="/images/service-vastu-visit.jpg"
         imageAlt="Architectural courtyard floor plan and directional brass compass"
       />
 
+      {/* Interactive Service Explorer */}
+      <section className="border-b border-[#D9DEDA] bg-[#EAE8E2]/45 py-14 lg:py-20">
+        <div className="nv-container">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="nv-eyebrow">Interactive Directory</p>
+              <h2 className="nv-h2 mt-2 text-[#202422]">Six areas of consultancy</h2>
+            </div>
+            <Link href="/book-consultation" className="group nv-link">
+              <span>Book a Consultation</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <ServiceExplorer items={explorerItems} />
+        </div>
+      </section>
+
+      {/* Full Service Breakdown */}
       <section className="bg-white py-10 lg:py-16">
         <div className="nv-container divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA]">
           {services.map((svc, idx) => {
@@ -42,7 +126,7 @@ export default function ServicesIndexPage() {
                     reverseDesktop ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"
                   }
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEEE9]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D9DEDA] bg-[#EAE8E2]">
                     <Image
                       src={svc.image_url}
                       alt={svc.title}
@@ -59,7 +143,7 @@ export default function ServicesIndexPage() {
                     reverseDesktop ? "lg:order-1 lg:col-span-7" : "lg:col-span-7"
                   }
                 >
-                  <span className="font-semibold text-[24px] text-[#125D60] tabular-nums">
+                  <span className="text-[13px] font-semibold text-[#125D60] tabular-nums">
                     0{idx + 1}
                   </span>
                   <h2 className="nv-h2 mt-1 text-[#202422]">{svc.title}</h2>
@@ -114,7 +198,7 @@ export default function ServicesIndexPage() {
                 className="group flex flex-col justify-between p-6 transition-colors hover:bg-[#F8F7F4]/70"
               >
                 <div>
-                  <span className="font-semibold text-[18px] text-[#125D60]">
+                  <span className="text-[13px] font-semibold text-[#125D60] tabular-nums">
                     0{idx + 1}
                   </span>
                   <h3 className="nv-h4 mt-2 text-[#202422] group-hover:text-[#125D60]">

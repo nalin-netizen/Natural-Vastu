@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CheckCircle2, Compass, MessageSquare, SlidersHorizontal } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,7 @@ const steps = [
   {
     num: "01",
     threshold: 0.15,
+    Icon: MessageSquare,
     title: "Initial Discussion",
     detail:
       "Share your property type, city, and primary questions directly with our consultancy desk.",
@@ -15,6 +17,7 @@ const steps = [
   {
     num: "02",
     threshold: 0.38,
+    Icon: Compass,
     title: "Property Assessment",
     detail:
       "Directional alignment, floor plan zoning, natural light, and room usage are reviewed carefully.",
@@ -22,6 +25,7 @@ const steps = [
   {
     num: "03",
     threshold: 0.62,
+    Icon: SlidersHorizontal,
     title: "Personalized Recommendations",
     detail:
       "Practical layout adjustments, colour notes, or non-demolition remedies suited to your premises.",
@@ -29,6 +33,7 @@ const steps = [
   {
     num: "04",
     threshold: 0.85,
+    Icon: CheckCircle2,
     title: "Implementation Guidance",
     detail:
       "Clear priority steps and follow-up support so recommendations are applied thoughtfully.",
@@ -36,9 +41,9 @@ const steps = [
 ];
 
 /**
- * V11 Consultation Process Timeline:
- * - Desktop: Horizontal four-column timeline with scroll-linked scaleX progress (0.15 -> 0.85)
- * - Mobile: Vertical timeline with scaleY progress and zero horizontal overflow
+ * V12 Consultation Process Timeline:
+ * - Architectural connecting line animates progressively on scroll (scaleX desktop, scaleY mobile)
+ * - Each stage pairs number, minimal 1.5px line icon, short title, and concise description
  */
 export function ConsultationProcess() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -61,7 +66,6 @@ export function ConsultationProcess() {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
 
-      // Maps section transit from entering lower viewport to passing upper viewport into 0..1
       const raw = (vh * 0.82 - rect.top) / (vh * 0.55 + rect.height * 0.4);
       const clamped = Math.max(0.15, Math.min(1, raw));
       setScrollProgress(clamped);
@@ -111,6 +115,7 @@ export function ConsultationProcess() {
                 ? idx <= manualActiveIdx
                 : scrollProgress >= step.threshold || reducedMotion;
             const isFocused = manualActiveIdx === idx;
+            const StepIcon = step.Icon;
 
             return (
               <button
@@ -121,7 +126,7 @@ export function ConsultationProcess() {
                 }
                 className={cn(
                   "group relative flex flex-col items-start px-6 py-7 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#125D60]",
-                  isFocused ? "bg-[#F8F7F4]" : "bg-white hover:bg-[#F8F7F4]/60"
+                  isFocused ? "bg-[#F8F7F4]" : "bg-white hover:bg-[#F8F7F4]/65"
                 )}
               >
                 <span
@@ -134,16 +139,25 @@ export function ConsultationProcess() {
                   )}
                 />
 
-                <span
-                  className={cn(
-                    "text-[13px] font-semibold tabular-nums transition-colors duration-200",
-                    isActivated ? "text-[#125D60]" : "text-[#626A65]"
-                  )}
-                >
-                  {step.num}
-                </span>
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "text-[13px] font-semibold tabular-nums transition-colors duration-200",
+                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                    )}
+                  >
+                    {step.num}
+                  </span>
+                  <StepIcon
+                    className={cn(
+                      "h-4 w-4 stroke-[1.5] transition-colors duration-200",
+                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                    )}
+                    aria-hidden="true"
+                  />
+                </div>
 
-                <h3 className="mt-3 text-[18px] font-semibold text-[#202422]">
+                <h3 className="mt-4 text-[18px] font-semibold text-[#202422]">
                   {step.title}
                 </h3>
 
@@ -176,6 +190,7 @@ export function ConsultationProcess() {
               manualActiveIdx !== null
                 ? idx <= manualActiveIdx
                 : scrollProgress >= step.threshold || reducedMotion;
+            const StepIcon = step.Icon;
 
             return (
               <div key={step.num} className="relative py-5">
@@ -188,15 +203,24 @@ export function ConsultationProcess() {
                       : "border-[#D9DEDA] bg-white"
                   )}
                 />
-                <span
-                  className={cn(
-                    "text-[12.5px] font-semibold tabular-nums",
-                    isActivated ? "text-[#125D60]" : "text-[#626A65]"
-                  )}
-                >
-                  {step.num}
-                </span>
-                <h3 className="mt-1 text-[17px] font-semibold text-[#202422]">
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className={cn(
+                      "text-[12.5px] font-semibold tabular-nums",
+                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                    )}
+                  >
+                    {step.num}
+                  </span>
+                  <StepIcon
+                    className={cn(
+                      "h-4 w-4 stroke-[1.5]",
+                      isActivated ? "text-[#125D60]" : "text-[#626A65]"
+                    )}
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 className="mt-1.5 text-[17px] font-semibold text-[#202422]">
                   {step.title}
                 </h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-[#626A65]">

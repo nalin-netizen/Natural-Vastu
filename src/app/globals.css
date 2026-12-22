@@ -11,11 +11,11 @@
   --nv-border: #D9DEDA;
   --nv-border-dark: rgba(255, 255, 255, 0.18);
 
-  --nv-container-max: 1400px;
+  --nv-container-max: 1440px;
   --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --nv-ease-hero: cubic-bezier(0.16, 1, 0.3, 1);
   --nv-transition-fast: 160ms var(--nv-ease-out);
-  --nv-transition: 220ms var(--nv-ease-out);
+  --nv-transition: 200ms var(--nv-ease-out);
   --nv-transition-img: 480ms var(--nv-ease-out);
   --nv-transition-reveal: 720ms var(--nv-ease-out);
 }
@@ -24,7 +24,7 @@
   html {
     scroll-behavior: smooth;
     color: var(--nv-text-primary);
-    background-color: var(--nv-white);
+    background-color: var(--nv-bg-warm);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -43,7 +43,7 @@
   body {
     font-family: var(--font-manrope), sans-serif;
     color: var(--nv-text-primary);
-    background-color: var(--nv-white);
+    background-color: var(--nv-bg-warm);
     font-size: 16px;
     line-height: 1.62;
     -webkit-font-smoothing: antialiased;
@@ -88,11 +88,11 @@
   color: var(--nv-teal-primary);
 }
 
-/* V11 Global Manrope Hierarchy */
+/* V12 Global Manrope Hierarchy */
 .nv-hero-heading {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2.375rem, 1.45rem + 2.6vw, 4.75rem); /* 38px mobile -> ~61px @1440 -> 76px @1920 */
-  line-height: 1.04;
+  font-size: clamp(2.375rem, 1.35rem + 3.2vw, 5.25rem); /* 38px mobile -> ~67px @1440 -> 84px @1920 */
+  line-height: 1.03;
   letter-spacing: -0.03em;
   font-weight: 600;
   text-wrap: balance;
@@ -100,8 +100,8 @@
 
 .nv-h1 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(2.125rem, 1.45rem + 1.9vw, 4rem); /* 34px -> 64px */
-  line-height: 1.07;
+  font-size: clamp(2rem, 1.35rem + 1.9vw, 4rem); /* 32px mobile -> ~54px @1440 -> 64px @1920 */
+  line-height: 1.06;
   letter-spacing: -0.028em;
   font-weight: 600;
   text-wrap: balance;
@@ -109,7 +109,7 @@
 
 .nv-h2 {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 3rem); /* 28px -> 48px */
+  font-size: clamp(1.75rem, 1.3rem + 1.35vw, 3rem); /* 28px mobile -> 48px desktop */
   line-height: 1.12;
   letter-spacing: -0.024em;
   font-weight: 600;
@@ -139,6 +139,7 @@
   line-height: 1.68;
 }
 
+/* Minimal text-link button style */
 .nv-link {
   display: inline-flex;
   align-items: center;
@@ -160,13 +161,14 @@
   outline-offset: 4px;
 }
 
+/* Primary filled button */
 .nv-btn-primary {
   display: inline-flex;
   height: 48px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 3px;
+  border-radius: 2px;
   background-color: var(--nv-teal-primary);
   padding: 0 1.45rem;
   font-size: 0.875rem;
@@ -184,18 +186,24 @@
   transform: translateY(1px);
 }
 
+.nv-btn-primary:disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
 .nv-btn-primary:focus-visible {
   outline: 2px solid var(--nv-teal-primary);
   outline-offset: 3px;
 }
 
+/* Secondary outlined button */
 .nv-btn-secondary {
   display: inline-flex;
   height: 48px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 3px;
+  border-radius: 2px;
   border: 1px solid var(--nv-border);
   background-color: var(--nv-white);
   padding: 0 1.4rem;
@@ -211,16 +219,25 @@
   color: var(--nv-teal-primary);
 }
 
+.nv-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.nv-btn-secondary:disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
 .nv-btn-secondary:focus-visible {
   outline: 2px solid var(--nv-teal-primary);
   outline-offset: 3px;
 }
 
-/* V11 Hero Entrance Choreography — cubic-bezier(0.16, 1, 0.3, 1) */
+/* V12 Hero Entrance Choreography */
 @keyframes nvHeroPhotoSettle {
   from {
-    opacity: 0.82;
-    transform: scale(1.035);
+    opacity: 0.85;
+    transform: scale(1.045);
   }
   to {
     opacity: 1;
@@ -262,35 +279,34 @@
 }
 
 .nv-hero-reveal {
-  animation: nvHeroPhotoSettle 980ms var(--nv-ease-hero) 0ms both;
+  animation: nvHeroPhotoSettle 950ms var(--nv-ease-out) 0ms both;
 }
 
 .nv-hero-step-1 {
-  animation: nvHeroActionStep 460ms var(--nv-ease-hero) 40ms both;
+  animation: nvHeroActionStep 460ms var(--nv-ease-out) 40ms both;
 }
 
 .nv-hero-step-2 {
-  animation: nvHeroHeadlineClip 640ms var(--nv-ease-hero) 80ms both;
+  animation: nvHeroHeadlineClip 640ms var(--nv-ease-out) 80ms both;
 }
 
 .nv-hero-step-3 {
-  animation: nvHeroBodyStep 540ms var(--nv-ease-hero) 180ms both;
+  animation: nvHeroBodyStep 520ms var(--nv-ease-out) 170ms both;
 }
 
 .nv-hero-step-4 {
-  animation: nvHeroActionStep 480ms var(--nv-ease-hero) 260ms both;
+  animation: nvHeroActionStep 460ms var(--nv-ease-out) 250ms both;
 }
 
 @media (max-width: 767px) {
   .nv-hero-reveal {
     animation-duration: 560ms;
-    animation-delay: 0ms;
   }
   .nv-hero-step-1,
   .nv-hero-step-2,
   .nv-hero-step-3,
   .nv-hero-step-4 {
-    animation-duration: 460ms;
+    animation-duration: 440ms;
     animation-delay: 0ms;
   }
 }
@@ -307,7 +323,7 @@
 }
 
 .nv-fade-swap {
-  animation: nvFadeIn 240ms var(--nv-ease-out) both;
+  animation: nvFadeIn 260ms var(--nv-ease-out) both;
 }
 
 @keyframes nvRouteGlide {

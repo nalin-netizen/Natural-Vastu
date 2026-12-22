@@ -12,14 +12,26 @@ import {
   dispatchStaticEnquiry,
   generateStaticReferenceCode,
 } from "@/lib/static-enquiry";
-import { formatPhoneHref } from "@/lib/utils";
+import { cn, formatPhoneHref } from "@/lib/utils";
 import { consultationCreateSchema } from "@/lib/validation/schemas";
 
 type FormValues = z.infer<typeof consultationCreateSchema>;
 
-const inputClass =
-  "mt-1.5 h-12 w-full rounded-[3px] border border-[#D9DEDA] bg-white px-3.5 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none";
+const PROPERTY_OPTIONS = [
+  "Residential",
+  "Commercial",
+  "Industrial",
+  "Plot & Property",
+] as const;
 
+const inputClass =
+  "mt-1.5 h-12 w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none";
+
+/**
+ * V12 Section 22 — Interactive Deep-Teal Consultation Section:
+ * "Let's understand your space."
+ * Preserves dispatchStaticEnquiry, mailto fallback, and Zod validation.
+ */
 export function HomeConsultationSection({ services }: { services: string[] }) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
@@ -28,6 +40,8 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FormValues>({
@@ -40,6 +54,8 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
       source_page: "/",
     },
   });
+
+  const activeProperty = watch("property_type");
 
   const onSubmit = async (values: FormValues) => {
     setServerError(null);
@@ -93,26 +109,29 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
   return (
     <section
       id="consultation-enquiry"
-      className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16 lg:py-24"
+      className="border-t border-white/18 bg-[#173C3B] py-16 text-white lg:py-24"
     >
       <div className="nv-container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <p className="nv-eyebrow">Consultation</p>
-            <h2 className="nv-h2 mt-2 text-[#202422]">
-              Let&apos;s discuss your space.
+            <p className="text-[12px] font-medium tracking-[0.1em] text-[#A9D5D6] uppercase">
+              Consultation
+            </p>
+            <h2 className="nv-h2 mt-2 text-white">
+              Let&apos;s understand your space.
             </h2>
-            <p className="nv-prose mt-4">
-              Share your property type, city, and primary requirements. Consultation
-              dates are coordinated personally after reviewing your details.
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#D7E4E1]">
+              Select your property context, required service, and contact details.
+              Consultation schedules are coordinated personally after reviewing your
+              layout and requirements.
             </p>
 
-            <div className="mt-8 space-y-2 border-t border-[#D9DEDA] pt-6 text-[14px] text-[#626A65]">
+            <div className="mt-8 space-y-2.5 border-t border-white/18 pt-6 text-[14px] text-[#C9D6D2]">
               <p>
                 Direct telephone:{" "}
                 <a
                   href={formatPhoneHref(WEBSITE_SETTINGS.phone_primary)}
-                  className="font-medium text-[#202422] transition-colors duration-160 hover:text-[#125D60]"
+                  className="font-medium text-white underline-offset-4 hover:underline"
                 >
                   {WEBSITE_SETTINGS.phone_primary}
                 </a>
@@ -121,7 +140,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                 Official email:{" "}
                 <a
                   href={`mailto:${WEBSITE_SETTINGS.email_official}`}
-                  className="font-medium text-[#202422] transition-colors duration-160 hover:text-[#125D60]"
+                  className="font-medium text-white underline-offset-4 hover:underline"
                 >
                   {WEBSITE_SETTINGS.email_official}
                 </a>
@@ -130,7 +149,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                 Uploading a floor plan?{" "}
                 <Link
                   href="/book-consultation"
-                  className="font-medium text-[#125D60] underline underline-offset-4"
+                  className="font-medium text-[#A9D5D6] underline underline-offset-4 hover:text-white"
                 >
                   Open full consultation form
                 </Link>
@@ -138,7 +157,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
             </div>
           </div>
 
-          <div className="border border-[#D9DEDA] bg-white p-6 sm:p-8 lg:col-span-7 lg:p-10">
+          <div className="border border-[#D9DEDA] bg-[#F8F7F4] p-6 text-[#202422] sm:p-8 lg:col-span-7 lg:p-10">
             {referenceCode ? (
               <div className="nv-fade-swap">
                 <CheckCircle2
@@ -202,6 +221,76 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   </div>
                 )}
 
+                {/* Interactive Property Type Chips */}
+                <div>
+                  <span className="block text-[13.5px] font-medium text-[#202422]">
+                    Property Type <span className="text-[#125D60]">*</span>
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-label="Property Type"
+                    className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                  >
+                    {PROPERTY_OPTIONS.map((option) => {
+                      const selected = activeProperty === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() =>
+                            setValue("property_type", option, { shouldValidate: true })
+                          }
+                          className={cn(
+                            "flex min-h-[44px] items-center justify-center rounded-[2px] border px-3 text-[13px] font-medium transition-colors duration-160 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#125D60]",
+                            selected
+                              ? "border-[#125D60] bg-[#125D60] text-white"
+                              : "border-[#D9DEDA] bg-white text-[#202422] hover:border-[#125D60]"
+                          )}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <select
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    className="sr-only"
+                    {...register("property_type")}
+                  >
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Industrial">Industrial</option>
+                    <option value="Plot & Property">Plot &amp; Property</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="hc_service"
+                    className="block text-[13.5px] font-medium text-[#202422]"
+                  >
+                    Required Service <span className="text-[#125D60]">*</span>
+                  </label>
+                  <select
+                    id="hc_service"
+                    className={inputClass}
+                    {...register("required_service")}
+                  >
+                    {services.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                    <option value="General Vastu Consultation">
+                      General Vastu Consultation
+                    </option>
+                  </select>
+                </div>
+
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -219,7 +308,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                       {...register("full_name")}
                     />
                     {errors.full_name && (
-                      <p id="hc_name_err" className="mt-1 text-[12.5px] text-red-700 transition-opacity duration-160">
+                      <p id="hc_name_err" className="mt-1 text-[12.5px] text-red-700">
                         {errors.full_name.message}
                       </p>
                     )}
@@ -241,7 +330,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                       {...register("mobile_number")}
                     />
                     {errors.mobile_number && (
-                      <p id="hc_phone_err" className="mt-1 text-[12.5px] text-red-700 transition-opacity duration-160">
+                      <p id="hc_phone_err" className="mt-1 text-[12.5px] text-red-700">
                         {errors.mobile_number.message}
                       </p>
                     )}
@@ -265,7 +354,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                       {...register("email")}
                     />
                     {errors.email && (
-                      <p id="hc_email_err" className="mt-1 text-[12.5px] text-red-700 transition-opacity duration-160">
+                      <p id="hc_email_err" className="mt-1 text-[12.5px] text-red-700">
                         {errors.email.message}
                       </p>
                     )}
@@ -288,55 +377,10 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                       {...register("city")}
                     />
                     {errors.city && (
-                      <p id="hc_city_err" className="mt-1 text-[12.5px] text-red-700 transition-opacity duration-160">
+                      <p id="hc_city_err" className="mt-1 text-[12.5px] text-red-700">
                         {errors.city.message}
                       </p>
                     )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="hc_property"
-                      className="block text-[13.5px] font-medium text-[#202422]"
-                    >
-                      Property Type <span className="text-[#125D60]">*</span>
-                    </label>
-                    <select
-                      id="hc_property"
-                      className={inputClass}
-                      {...register("property_type")}
-                    >
-                      <option value="Residential">Residential</option>
-                      <option value="Commercial">Commercial</option>
-                      <option value="Industrial">Industrial</option>
-                      <option value="Plot & Property">Plot &amp; Property</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="hc_service"
-                      className="block text-[13.5px] font-medium text-[#202422]"
-                    >
-                      Required Service <span className="text-[#125D60]">*</span>
-                    </label>
-                    <select
-                      id="hc_service"
-                      className={inputClass}
-                      {...register("required_service")}
-                    >
-                      {services.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                      <option value="General Vastu Consultation">
-                        General Vastu Consultation
-                      </option>
-                    </select>
                   </div>
                 </div>
 
@@ -353,11 +397,11 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                     placeholder="Share property status (under construction / ready), approximate size, and requirements."
                     aria-invalid={Boolean(errors.description)}
                     aria-describedby={errors.description ? "hc_message_err" : undefined}
-                    className="mt-1.5 min-h-[132px] w-full rounded-[3px] border border-[#D9DEDA] bg-white px-3.5 py-3 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
+                    className="mt-1.5 min-h-[124px] w-full rounded-[2px] border border-[#D9DEDA] bg-white px-3.5 py-3 text-[15px] text-[#202422] transition-colors duration-160 focus:border-[#125D60] focus:outline-none"
                     {...register("description")}
                   />
                   {errors.description && (
-                    <p id="hc_message_err" className="mt-1 text-[12.5px] text-red-700 transition-opacity duration-160">
+                    <p id="hc_message_err" className="mt-1 text-[12.5px] text-red-700">
                       {errors.description.message}
                     </p>
                   )}
@@ -381,7 +425,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                   </span>
                 </label>
                 {errors.privacy_consent && (
-                  <p className="text-[12.5px] text-red-700 transition-opacity duration-160">
+                  <p className="text-[12.5px] text-red-700">
                     {errors.privacy_consent.message}
                   </p>
                 )}
@@ -389,7 +433,7 @@ export function HomeConsultationSection({ services }: { services: string[] }) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="nv-btn-primary w-full sm:w-auto sm:min-w-[220px]"
+                  className="nv-btn-primary w-full sm:w-auto sm:min-w-[224px]"
                 >
                   {isSubmitting ? (
                     <>

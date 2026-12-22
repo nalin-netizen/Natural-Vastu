@@ -56,11 +56,11 @@ export default async function PropertySegmentPage({
   return (
     <>
       <InternalHero
-        eyebrow="Spaces we serve"
+        eyebrow={`${propertyTypeLabel} · Spaces We Serve`}
         title={segment.title}
         description={segment.summary}
         breadcrumbs={[
-          { label: "Services", href: "/services" },
+          { label: "Expertise", href: "/services" },
           { label: segment.title },
         ]}
         imageUrl={segment.image_url}

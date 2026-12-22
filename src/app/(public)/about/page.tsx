@@ -52,24 +52,28 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-2 md:divide-x md:divide-y-0">
-            <div className="py-8 md:pr-10">
-              <p className="nv-eyebrow text-[#125D60]">Our vision</p>
-              <h3 className="nv-h2 mt-2 text-[#202422]">
+          <div className="mt-16 grid grid-cols-1 divide-y divide-white/18 border border-white/18 bg-[#173C3B] text-white md:grid-cols-2 md:divide-x md:divide-y-0">
+            <div className="p-8 lg:p-10">
+              <p className="text-[12px] font-medium tracking-[0.1em] text-[#A9D5D6] uppercase">
+                Our vision
+              </p>
+              <h3 className="nv-h2 mt-2 text-white">
                 Accessible, balanced and harmonious spaces
               </h3>
-              <p className="nv-prose mt-3">
+              <p className="mt-3 max-w-[46ch] text-[15.5px] leading-relaxed text-[#D7E4E1]">
                 To make practical and effective Vastu solutions accessible to everyone
                 and help people create balanced, comfortable and harmonious spaces.
               </p>
             </div>
 
-            <div className="py-8 md:pl-10">
-              <p className="nv-eyebrow text-[#125D60]">Our mission</p>
-              <h3 className="nv-h2 mt-2 text-[#202422]">
+            <div className="p-8 lg:p-10">
+              <p className="text-[12px] font-medium tracking-[0.1em] text-[#A9D5D6] uppercase">
+                Our mission
+              </p>
+              <h3 className="nv-h2 mt-2 text-white">
                 Personalized guidance and quality remedies
               </h3>
-              <p className="nv-prose mt-3">
+              <p className="mt-3 max-w-[46ch] text-[15.5px] leading-relaxed text-[#D7E4E1]">
                 To provide professional Vastu consultancy, innovative remedies and
                 quality Vastu products through personalized guidance and
                 customer-focused services.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ConsultationProcess } from "@/components/home/ConsultationProcess";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCtaBanner } from "@/components/shared/ConsultationCtaBanner";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
@@ -70,11 +71,11 @@ export default async function ServiceDetailPage({
     <>
       <JsonLd data={serviceSchema} />
       <InternalHero
-        eyebrow="Vastu service"
+        eyebrow="Vastu expertise"
         title={service.title}
         description={service.short_description}
         breadcrumbs={[
-          { label: "Services", href: "/services" },
+          { label: "Expertise", href: "/services" },
           { label: service.title },
         ]}
         imageUrl={service.image_url}
@@ -138,7 +139,8 @@ export default async function ServiceDetailPage({
 
             <aside className="lg:col-span-4">
               <div className="sticky top-28 border border-[#D9DEDA] bg-[#F8F7F4] p-7">
-                <h3 className="nv-h4 text-[#202422]">
+                <p className="nv-eyebrow">Direct Enquiry</p>
+                <h3 className="nv-h4 mt-2 text-[#202422]">
                   Enquire about {service.title}
                 </h3>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-[#626A65]">
@@ -150,7 +152,7 @@ export default async function ServiceDetailPage({
                     href={`/book-consultation?service=${encodeURIComponent(service.title)}`}
                     className="nv-btn-primary w-full"
                   >
-                    Book a consultation
+                    Book a Consultation
                   </Link>
                   <Link
                     href="/contact"
@@ -165,8 +167,19 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      {/* Relevant Process */}
+      <section className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16">
+        <div className="nv-container">
+          <p className="nv-eyebrow">Process</p>
+          <h2 className="nv-h3 mt-2 mb-8 text-[#202422]">
+            How {service.title} proceeds
+          </h2>
+          <ConsultationProcess />
+        </div>
+      </section>
+
       {faqs.length > 0 && (
-        <section className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16">
+        <section className="border-t border-[#D9DEDA] bg-white py-16">
           <div className="nv-container">
             <h2 className="nv-h3 mb-6 text-[#202422]">Related questions</h2>
             <FaqAccordion faqs={faqs.slice(0, 4)} />
@@ -175,17 +188,19 @@ export default async function ServiceDetailPage({
       )}
 
       {related.length > 0 && (
-        <section className="border-t border-[#D9DEDA] bg-white py-16">
+        <section className="border-t border-[#D9DEDA] bg-[#F8F7F4] py-16">
           <div className="nv-container">
             <h2 className="nv-h3 text-[#202422]">Related services</h2>
-            <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="mt-6 grid grid-cols-1 divide-y divide-[#D9DEDA] border-t border-b border-[#D9DEDA] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   href={`/services/${r.slug}`}
                   className="group p-6 transition-colors hover:bg-[#F8F7F4]"
                 >
-                  <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">{r.title}</h3>
+                  <h3 className="nv-h4 text-[#202422] group-hover:text-[#125D60]">
+                    {r.title}
+                  </h3>
                   <p className="mt-2 text-[14.5px] text-[#626A65]">
                     {r.short_description}
                   </p>
