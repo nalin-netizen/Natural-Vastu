@@ -5,13 +5,16 @@ import { LinkButton } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Layout";
 import { getWebsiteSettings, listServices } from "@/data/static-site";
 import { contact, whatsappHref } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Book a consultation",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Book a Vastu Consultation in Kanpur | Natural Vastu",
   description:
-    "Request a residential, commercial, industrial or plot Vastu consultation with Ajay Gaurh at Natural Vastu, Kanpur.",
-  alternates: { canonical: "/book-consultation" },
-};
+    "Request a residential, commercial, industrial or plot Vastu consultation or Astrology session with Ajay Gaurh at Natural Vastu, Kanpur.",
+  path: "/book-consultation",
+  image: "/images/service-vastu-visit.jpg",
+  imageAlt: "Book a Vastu consultation with Natural Vastu",
+});
 
 const nextSteps = [
   {
@@ -19,7 +22,7 @@ const nextSteps = [
     detail: "We review your property category, city and requirement notes.",
   },
   {
-    title: "Scope & charges discussion",
+    title: "Scope and charges",
     detail: "We reach out by phone or email to confirm scope, charges and whether a site visit or layout review fits best.",
   },
   {
@@ -35,26 +38,22 @@ export default function BookConsultationPage() {
   return (
     <>
       <CompactHero
-        eyebrow="Consultation Enquiry"
         title="Book a consultation"
         description="Share details about your home, office, factory or plot. Charges and dates are confirmed personally after reviewing your scope."
         breadcrumbs={[{ label: "Book a consultation" }]}
       />
 
-      <Section tone="white">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <div className="border border-line bg-ivory p-6 md:p-8">
-              <ConsultationBookingForm
-                services={[...services.map((service) => service.title), "Astrology Consultancy"]}
-              />
+            <div className="rounded-base bg-ivory p-5 md:p-8 lg:p-10">
+              <ConsultationBookingForm services={services.map((service) => service.title)} />
             </div>
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="border border-line bg-white p-6">
-              <p className="eyebrow text-teal">Next Steps</p>
-              <h2 className="type-item mt-2">What happens after you submit</h2>
+            <div className="lg:pt-10">
+              <h2 className="type-item">What happens after you submit</h2>
               <ol className="type-small mt-4 border-t border-line">
                 {nextSteps.map((item, index) => (
                   <li key={item.title} className="border-b border-line py-4">

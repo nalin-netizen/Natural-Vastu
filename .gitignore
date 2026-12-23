@@ -16,9 +16,12 @@ out/
 /data/
 /storage/
 
-# Testing & logs
+# Testing, cache & OS files
 coverage/
 *.log
 npm-debug.log*
+*.tsbuildinfo
 tsconfig.tsbuildinfo
 next-env.d.ts
+.DS_Store
+Thumbs.db

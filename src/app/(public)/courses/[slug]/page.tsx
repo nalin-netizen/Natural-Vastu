@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseEnquiryForm } from "@/components/forms/CourseEnquiryForm";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Layout";
 import { COURSE_TIERS } from "@/data/courses-curriculum";
 import { getCourseBySlug, getWebsiteSettings, listCourses } from "@/data/static-site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { courseSchema } from "@/lib/seo/structured-data";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,11 +23,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourseBySlug((await params).slug);
   if (!course) return { title: "Course not found" };
-  return {
-    title: course.title,
-    description: course.short_description,
-    alternates: { canonical: `/courses/${course.slug}` },
-  };
+  return buildPageMetadata({
+    title: `${course.title} | Natural Vastu`,
+    description: `${course.short_description} Taught by Ajay Gaurh in Kanpur and online.`,
+    path: `/courses/${course.slug}`,
+    image: course.image_url,
+    imageAlt: course.title,
+  });
 }
 
 export default async function CourseDetailPage({ params }: Props) {
@@ -49,7 +54,7 @@ export default async function CourseDetailPage({ params }: Props) {
         title: `${tier.title} Track · ${tier.modules} Modules (${tier.hours} Hours / ${tier.months} Months · ${tier.fee})`,
         content: (
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-teal uppercase">Study kit: {tier.kit}</p>
+            <p className="font-medium text-ink">Study kit: {tier.kit}</p>
             <dl className="space-y-2.5">
               {tier.adds.map((m) => (
                 <div key={m.label} className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
@@ -84,6 +89,12 @@ export default async function CourseDetailPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={courseSchema(
+          course,
+          course.show_fee && course.approved_fee ? course.approved_fee : undefined
+        )}
+      />
       <EditorialHero
         eyebrow="Program Overview"
         title={course.title}
@@ -95,14 +106,13 @@ export default async function CourseDetailPage({ params }: Props) {
         }}
         caption={`Taught by ${settings.founder_name}, ${settings.experience_years_label} years of practice and 8+ years of teaching.`}
       >
-        <LinkButton href="#enrol-form">Enquire About Enrolment</LinkButton>
+        <LinkButton href="#enrol-form">Enquire about Enrolment</LinkButton>
       </EditorialHero>
 
-      <Section tone="white" className="border-b border-line">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-10 lg:col-span-6">
             <div>
-              <p className="eyebrow mb-2 text-teal">Course Summary</p>
               <h2 className="type-sub">What the program covers</h2>
               <p className="mt-3 whitespace-pre-line text-muted">{course.curriculum_overview}</p>
             </div>
@@ -120,16 +130,14 @@ export default async function CourseDetailPage({ params }: Props) {
             </dl>
 
             <div>
-              <p className="eyebrow mb-2 text-teal">Syllabus Breakdown</p>
-              <h2 className="type-sub mb-4">Modules and curriculum</h2>
+              <h2 className="type-sub mb-6">Modules and curriculum</h2>
               <Accordion name="course-curriculum" items={syllabusItems} />
             </div>
           </div>
 
           <div id="enrol-form" className="lg:col-span-6">
-            <div className="border border-line bg-ivory p-6 md:p-8 lg:sticky lg:top-28">
-              <p className="eyebrow text-teal">Admissions Enquiry</p>
-              <h2 className="type-sub mt-2">Ask about joining this program</h2>
+            <div className="rounded-base bg-ivory p-5 md:p-8 lg:sticky lg:top-28">
+              <h2 className="type-sub">Ask about joining this program</h2>
               <p className="type-small mt-2 mb-6 text-muted">
                 Let us know your preferred mode (offline or online) and background so we can share
                 upcoming batch timing.
@@ -141,21 +149,21 @@ export default async function CourseDetailPage({ params }: Props) {
       </Section>
 
       {otherCourses.length > 0 && (
-        <Section tone="stone">
+        <Section tone="ivory">
           <SectionHeading title="Other learning programs" />
-          <div className="grid gap-6 md:grid-cols-2">
+          <ul className="border-t border-line">
             {otherCourses.map((item) => (
-              <Link
-                key={item.id}
-                href={`/courses/${item.slug}`}
-                className="border border-line bg-white p-6 transition-colors hover:border-teal"
-              >
-                <p className="eyebrow text-teal">{item.mode_of_learning}</p>
-                <h3 className="type-item mt-2">{item.title}</h3>
-                <p className="type-small mt-2 text-muted">{item.short_description}</p>
-              </Link>
+              <li key={item.id} className="border-b border-line">
+                <Link
+                  href={`/courses/${item.slug}`}
+                  className="group grid gap-x-12 gap-y-2 py-6 md:grid-cols-[2fr_3fr]"
+                >
+                  <h3 className="type-item transition-colors group-hover:text-teal">{item.title}</h3>
+                  <p className="type-small text-muted">{item.short_description}</p>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
       )}
     </>

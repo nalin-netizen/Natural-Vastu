@@ -1,37 +1,10 @@
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PageTransition } from "@/components/loading/PageTransition";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getWebsiteSettings } from "@/data/static-site";
-import { contact } from "@/lib/contact";
-import { SITE_URL } from "@/lib/site";
+import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
-  const settings = getWebsiteSettings();
-
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: settings.company_name,
-    description: settings.default_seo_description,
-    url: SITE_URL,
-    telephone: [settings.phone_primary, settings.phone_secondary],
-    email: settings.email_official,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.address_line,
-      addressLocality: settings.city,
-      addressRegion: settings.state,
-      postalCode: settings.postal_code,
-      addressCountry: "IN",
-    },
-    founder: {
-      "@type": "Person",
-      name: settings.founder_name,
-      jobTitle: settings.founder_profession,
-    },
-    sameAs: contact.social.map((item) => item.href),
-  };
-
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -40,10 +13,11 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       >
         Skip to content
       </a>
-      <JsonLd data={organization} />
+      <JsonLd data={organizationSchema()} />
+      <JsonLd data={websiteSchema()} />
       <SiteHeader />
       <main id="main-content" className="flex-1">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter />
     </div>

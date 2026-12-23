@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { ProcessSteps } from "@/components/shared/ProcessSteps";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Section, SectionHeading } from "@/components/ui/Layout";
+import { Section, SectionHeading, SplitSection } from "@/components/ui/Layout";
 import { getWebsiteSettings } from "@/data/static-site";
+import { toCanonicalUrl } from "@/lib/seo/canonical";
+import { SEO_CONFIG } from "@/lib/seo/config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { faqPageSchema } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Astrology consultancy",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Vedic Astrology & Astro-Vastu Consultancy | Natural Vastu",
   description:
-    "Personal Vedic Astrology consultations with Ajay Gaurh covering Parashari, Bhrigu Nandi Nadi, Nakshatra Nadi and Astro-Vastu.",
-  alternates: { canonical: "/astrology" },
-};
+    "Personal Parashari, Bhrigu Nandi Nadi and Astro-Vastu chart consultations by Ajay Gaurh in Kanpur. Thoughtful manual reading with no automated reports.",
+  path: "/astrology",
+  image: "/images/course-vastu-study.jpg",
+  imageAlt: "Astrology and Astro-Vastu study consultation with Ajay Gaurh",
+});
 
 const branches = [
   {
@@ -73,10 +80,22 @@ const astrologyFaqs = [
 const bookHref = `/book-consultation?service=${encodeURIComponent("Astrology Consultancy")}`;
 
 export default function AstrologyPage() {
-  const { founder_name, founder_qualification, journey_start_year } = getWebsiteSettings();
+  const { founder_name } = getWebsiteSettings();
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Vedic Astrology & Astro-Vastu Consultancy",
+          description:
+            "Personal horoscope reading covering Parashari Astrology, Bhrigu Nandi Nadi, Nakshatra Nadi and Astro-Vastu by Ajay Gaurh.",
+          url: toCanonicalUrl("/astrology"),
+          provider: { "@id": SEO_CONFIG.ids.organization },
+        }}
+      />
+      <JsonLd data={faqPageSchema(astrologyFaqs, "/astrology")} />
       <EditorialHero
         eyebrow="Astrology Consultancy"
         title="Astrology, read personally."
@@ -91,10 +110,9 @@ export default function AstrologyPage() {
         <LinkButton href={bookHref}>Book an Astrology Consultation</LinkButton>
       </EditorialHero>
 
-      <Section tone="white" className="border-b border-line">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <p className="eyebrow mb-2 text-teal">Consultation Methods</p>
             <h2 className="type-section">Disciplines we practise</h2>
             <dl className="mt-6 border-t border-line">
               {branches.map((branch) => (
@@ -103,35 +121,28 @@ export default function AstrologyPage() {
                   className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[2fr_3fr]"
                 >
                   <dt className="flex items-baseline gap-3 font-semibold text-ink">
-                    <span className="text-xs text-muted tabular-nums">{branch.code}</span>
+                    <span className="type-caption w-6 text-muted tabular-nums">{branch.code}</span>
                     {branch.title}
                   </dt>
                   <dd className="type-small text-muted">{branch.detail}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-8 flex flex-wrap gap-6">
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
               <TextLink href="/about/ajay-gaurh">About {founder_name}</TextLink>
               <TextLink href="/courses">Explore Astrology & Nadi mentorship</TextLink>
             </div>
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="border border-line bg-ivory p-6">
-              <p className="eyebrow text-teal">Preparation</p>
-              <h2 className="mt-3 font-semibold text-ink">Information to share when booking</h2>
+            <div className="rounded-base bg-ivory p-6 lg:p-8">
+              <h2 className="type-item">Information to share when booking</h2>
               <ul className="type-small mt-3 list-disc space-y-2 pl-5 text-muted marker:text-teal">
                 {needed.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="mt-6 border-t border-line pt-4">
-                <p className="text-xs font-semibold text-ink">{founder_name}</p>
-                <p className="type-caption text-muted">
-                  {founder_qualification} · Studying Astrology & Vastu since {journey_start_year}
-                </p>
-              </div>
-              <p className="type-caption mt-5 text-muted">
+              <p className="type-caption mt-6 border-t border-line pt-5 text-muted">
                 Astrology is a traditional advisory practice. It does not guarantee life outcomes or
                 replace medical, legal, psychological or financial advice.
               </p>
@@ -140,19 +151,20 @@ export default function AstrologyPage() {
         </div>
       </Section>
 
-      <Section tone="stone" className="border-b border-line">
-        <SectionHeading eyebrow="How It Works" title="Consultation process" />
+      <Section tone="ivory">
+        <SectionHeading title="Consultation process" />
         <ProcessSteps />
       </Section>
 
-      <Section tone="ivory">
-        <SectionHeading title="Astrology questions" />
-        <div className="max-w-3xl">
-          <Accordion name="astrology-faqs" items={astrologyFaqs} />
-        </div>
-      </Section>
+      <SplitSection title="Astrology questions">
+        <Accordion name="astrology-faqs" items={astrologyFaqs} />
+      </SplitSection>
 
-      <ConsultationCta heading="Bring your questions for a thoughtful reading." href={bookHref} />
+      <ConsultationCta
+        heading="Bring your questions for a thoughtful reading."
+        description={`Speak with ${founder_name} in person or online about your birth chart.`}
+        href={bookHref}
+      />
     </>
   );
 }

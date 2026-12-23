@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { LinkCue } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import type { ProductRecord } from "@/types/database";
+import { cn } from "@/lib/utils";
 
 export function formatPrice(product: ProductRecord): string | null {
   return product.show_price && product.optional_price !== null
@@ -9,38 +10,33 @@ export function formatPrice(product: ProductRecord): string | null {
     : null;
 }
 
-/** Refined minimal catalogue list. Photographs appear only when verified imagery is assigned. */
+/** Ruled product columns. Photographs appear only when a genuine product photo is assigned. */
 export function ProductList({ products }: { products: ProductRecord[] }) {
   return (
-    <ul className="grid gap-8 md:grid-cols-3">
+    <ul
+      className={cn(
+        "grid border-y border-line max-md:divide-y max-md:divide-line md:divide-x md:divide-line",
+        products.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+      )}
+    >
       {products.map((product) => (
-        <li
-          key={product.id}
-          className="group flex flex-col border border-line bg-white transition-colors hover:border-teal"
-        >
-          <Link href={`/products/${product.slug}`} className="flex flex-1 flex-col p-6">
+        <li key={product.id} className="md:px-6 md:first:pl-0 md:last:pr-0 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+          <Link href={`/products/${product.slug}`} className="group flex h-full flex-col py-6 md:py-8">
             {product.image_url && (
               <Photo
                 src={product.image_url}
                 alt={product.name}
                 sizes="(min-width: 768px) 33vw, 100vw"
-                className="mb-5 aspect-[4/3]"
-                imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+                className="mb-6 aspect-[4/3]"
               />
             )}
-            <p className="eyebrow text-teal">{product.category_name}</p>
-            <h3 className="type-item mt-2 transition-colors group-hover:text-teal">
-              {product.name}
-            </h3>
-            <p className="type-small mt-2 flex-1 text-muted">{product.short_description}</p>
-            <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm font-semibold text-teal">
-              <span>{formatPrice(product) ?? "Available on enquiry"}</span>
-              <span className="inline-flex items-center gap-1.5">
-                Details
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+            <p className="type-caption text-muted">{product.category_name}</p>
+            <h3 className="type-item mt-1 transition-colors group-hover:text-teal">{product.name}</h3>
+            <p className="type-small mt-2 mb-6 max-w-[48ch] text-muted">{product.short_description}</p>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <LinkCue>View details</LinkCue>
+              <span className="type-caption text-muted">
+                {formatPrice(product) ?? "Price on enquiry"}
               </span>
             </div>
           </Link>

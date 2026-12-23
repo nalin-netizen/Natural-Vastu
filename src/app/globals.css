@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* Natural Vastu V15 Design System. 4px/8px spacing rhythm, restrained editorial palette. */
+/*
+ * Natural Vastu design system. Single source for colour, type, radius, elevation, layering and motion.
+ * Spacing uses Tailwind's 4px scale: 1 2 3 4 6 8 10 12 16 20 24 30 (4px to 120px).
+ */
 @theme {
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
@@ -11,17 +14,23 @@
   --color-ink: #202824;
   --color-muted: #626a65;
   --color-line: #e0e2dc;
-  --color-brass: #a68a55;
   --color-field: #868e88;
   --color-on-teal: #d5e2de;
   --color-error: #a32b1e;
+  --color-skeleton: #eaece7;
 
   --radius-base: 3px;
   --shadow-*: initial;
+  --shadow-overlay: 0 12px 32px -12px rgb(23 60 59 / 0.22);
 
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --default-transition-duration: 220ms;
+  --default-transition-duration: 200ms;
   --default-transition-timing-function: var(--ease-standard);
+
+  /* Loading. The page fade lives in src/lib/motion.ts. */
+  --duration-loader: 220ms;
+  --duration-pulse: 1.6s;
+  --duration-compass: 3.2s;
 }
 
 @layer base {
@@ -71,7 +80,7 @@
   }
 }
 
-/* V15 clamp typography hierarchy */
+/* Type scale. Every heading uses one of these; no other font sizes for headings. */
 @utility type-hero {
   font-size: clamp(2.25rem, 1.5rem + 2.3vw, 4.125rem);
   line-height: 1.08;
@@ -125,12 +134,30 @@
   font-weight: 600;
 }
 
-/* Subtle architectural coordinate lines */
-.bg-vastu-grid {
-  background-image:
-    linear-gradient(to right, rgba(32, 40, 36, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(32, 40, 36, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Layers. Dialogs use the browser's top layer and need no value here. */
+@utility z-header {
+  z-index: 40;
+}
+
+@utility z-overlay {
+  z-index: 50;
+}
+
+/*
+ * Surfaces. Each tone sets a divider colour that stays visible on it. Neighbouring sections
+ * get a rule only when they share a tone; otherwise the change of background separates them.
+ */
+[data-tone="stone"] {
+  --color-line: #d2cec2;
+}
+
+[data-tone="teal"] {
+  --color-line: rgb(255 255 255 / 0.2);
+}
+
+[data-tone="white"] + [data-tone="white"],
+[data-tone="ivory"] + [data-tone="ivory"] {
+  border-top: 1px solid var(--color-line);
 }
 
 .disclosure::details-content {
@@ -163,6 +190,86 @@
 
 .fade {
   animation: fade 280ms var(--ease-standard);
+}
+
+/* Navigation progress: a travelling segment while active, then a full bar that fades out. */
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 2px;
+  background: var(--color-teal);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-loader) ease-out;
+}
+
+.route-progress[data-active] {
+  opacity: 1;
+  transition: none;
+  animation: travel 1.4s ease-in-out infinite;
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  to {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+.skeleton {
+  animation: pulse var(--duration-pulse) ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* First-visit loader. BrandLoader.tsx sets data-loading on <html>, only on slow connections. */
+.brand-loader {
+  display: none;
+}
+
+[data-loading] .brand-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: var(--color-ivory);
+}
+
+[data-loading="leaving"] .brand-loader {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-loader) ease-out;
+}
+
+.brand-loader-logo {
+  animation: fade var(--duration-loader) 150ms ease-out backwards;
+}
+
+.brand-loader-compass {
+  animation: fade 300ms 300ms ease-out backwards;
+}
+
+.compass-arc {
+  transform-origin: center;
+  animation: turn var(--duration-compass) linear infinite;
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,7 @@ import { getWebsiteSettings, listServices } from "@/data/static-site";
 import { contact } from "@/lib/contact";
 
 const linkClass =
-  "inline-flex min-h-8 items-center underline-offset-4 hover:text-teal hover:underline";
+  "inline-flex min-h-8 items-center py-1 leading-snug underline-offset-4 transition-colors hover:text-teal hover:underline";
 
 function LinkList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
@@ -39,19 +39,16 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t border-line bg-stone">
-      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-12 lg:py-16">
-        <div className="col-span-2 lg:col-span-4">
-          <Logo className="h-14 max-w-[160px]" />
+    <footer data-tone="stone" className="bg-stone">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-8 lg:grid-cols-12 lg:py-16">
+        <div className="col-span-2 md:col-span-8 lg:col-span-4">
+          <Logo className="h-16" />
           <p className="mt-4 max-w-[34ch] text-sm text-muted">
             Vastu Shastra and Astrology consultancy in {settings.city}, guided by{" "}
             {settings.founder_name} since {settings.journey_start_year}.
           </p>
-          <p className="mt-3 text-xs font-medium tracking-wider text-teal uppercase">
-            Residential · Commercial · Industrial · Plot
-          </p>
         </div>
-        <div className="lg:col-span-2">
+        <div className="md:col-span-2">
           <LinkList
             title="Explore"
             links={[
@@ -61,17 +58,17 @@ export function SiteFooter() {
             ]}
           />
         </div>
-        <div className="lg:col-span-3">
+        <div className="md:col-span-3">
           <LinkList title="Expertise" links={services} />
         </div>
-        <div className="col-span-2 text-sm lg:col-span-3">
-          <h2 className="font-semibold">Kanpur Practice</h2>
+        <div className="col-span-2 text-sm md:col-span-3">
+          <h2 className="font-semibold">Kanpur office</h2>
           <address className="mt-3 text-muted not-italic">
             <a
               href={contact.mapHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="block max-w-[30ch] leading-6 hover:text-teal"
+              className="block max-w-[30ch] leading-6 transition-colors hover:text-teal"
             >
               {contact.address}
             </a>

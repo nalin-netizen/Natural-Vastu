@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/LegalPage";
 import { getWebsiteSettings } from "@/data/static-site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Terms and conditions",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms and Conditions | Natural Vastu",
   description:
-    "Terms governing consultation enquiries, product enquiries, learning programs, and use of the Natural Vastu website.",
-  alternates: { canonical: "/terms-and-conditions" },
-};
+    "Terms governing consultation enquiries, Vastu product requests, learning programs and use of the Natural Vastu website.",
+  path: "/terms-and-conditions",
+});
 
 export default function TermsPage() {
   const settings = getWebsiteSettings();

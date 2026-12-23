@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Container, Section } from "@/components/ui/Layout";
+import { Container, Section, SplitSection } from "@/components/ui/Layout";
 import { Photo } from "@/components/ui/Photo";
-import { getWebsiteSettings } from "@/data/static-site";
+import { getWebsiteSettings, listArticles } from "@/data/static-site";
 import { founderSpecializations, founderStatement } from "@/data/founder";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { founderPersonSchema } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Ajay Gaurh, Astrologer and Vastu Consultant",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Ajay Gaurh | Astrologer & Vastu Consultant in Kanpur",
   description:
-    "Profile of Ajay Gaurh (MCA, Computer Engineer), Astrologer and Vastu Consultant in Kanpur, practising since 2005.",
-  alternates: { canonical: "/about/ajay-gaurh" },
-};
+    "Profile of Ajay Gaurh (MCA, Computer Engineer), Astrologer and Vastu Consultant at Natural Vastu Kanpur, practising since 2005 with 8+ years teaching.",
+  path: "/about/ajay-gaurh",
+  image: "/images/founder-ajay-gaurh.jpg",
+  imageAlt: "Ajay Gaurh, Astrologer and Vastu Consultant",
+});
 
 export default function FounderProfilePage() {
   const settings = getWebsiteSettings();
+  const articles = listArticles();
   const facts = [
     ["Qualification", settings.founder_qualification],
     ["Practising since", String(settings.journey_start_year)],
@@ -27,39 +33,26 @@ export default function FounderProfilePage() {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: settings.founder_name,
-          jobTitle: settings.founder_profession,
-          worksFor: { "@type": "Organization", name: settings.company_name },
-          knowsAbout: founderSpecializations,
-        }}
-      />
-      <section className="border-b border-line bg-white">
-        <Container className="pt-5 pb-12 lg:pt-7 lg:pb-20">
+      <JsonLd data={founderPersonSchema()} />
+      <section data-tone="white" className="bg-white">
+        <Container className="pt-5 pb-12 lg:pt-6 lg:pb-20">
           <Breadcrumbs
             items={[{ label: "About", href: "/about" }, { label: settings.founder_name }]}
           />
-          <div className="mt-6 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <div className="border border-line bg-ivory p-3">
-                <Photo
-                  src="/images/founder-ajay-gaurh.jpg"
-                  alt="Portrait of Ajay Gaurh"
-                  priority
-                  sizes="(min-width: 1024px) 440px, 100vw"
-                  className="aspect-[4/5]"
-                  imageClassName="object-[50%_15%]"
-                />
-              </div>
-            </div>
-            <div className="lg:col-span-7">
+          <div className="mt-8 grid items-center gap-8 md:grid-cols-12 lg:gap-16">
+            <Photo
+              src="/images/founder-ajay-gaurh.jpg"
+              alt="Portrait of Ajay Gaurh"
+              priority
+              sizes="(min-width: 768px) 42vw, 100vw"
+              className="aspect-[4/5] md:col-span-5"
+              imageClassName="object-[50%_15%]"
+            />
+            <div className="md:col-span-7">
               <p className="eyebrow mb-3 text-teal">Founder Profile</p>
               <h1 className="type-page">{settings.founder_name}</h1>
-              <p className="mt-2 text-lg font-medium text-teal">{settings.founder_profession}</p>
-              <blockquote className="type-sub mt-6 max-w-[38ch] border-l-2 border-teal pl-5 font-medium text-ink">
+              <p className="mt-2 text-teal md:text-[1.0625rem]">{settings.founder_profession}</p>
+              <blockquote className="type-sub mt-6 max-w-[40ch] font-medium">
                 &ldquo;{founderStatement}&rdquo;
               </blockquote>
               <dl className="mt-8 max-w-xl border-t border-line">
@@ -73,11 +66,11 @@ export default function FounderProfilePage() {
                   </div>
                 ))}
               </dl>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <LinkButton href="/book-consultation" className="w-full sm:w-auto">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <LinkButton href="/book-consultation">
                   Book a Consultation
                 </LinkButton>
-                <LinkButton href="/about" variant="secondary" className="w-full sm:w-auto">
+                <LinkButton href="/about" variant="secondary">
                   About Natural Vastu
                 </LinkButton>
               </div>
@@ -86,11 +79,10 @@ export default function FounderProfilePage() {
         </Container>
       </section>
 
-      <Section tone="ivory" className="border-b border-line">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="border-t-2 border-teal pt-6">
-            <p className="eyebrow text-teal">Consultancy</p>
-            <h2 className="type-sub mt-2">Spaces and floor-plan advisory</h2>
+      <Section tone="ivory">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="type-sub">Spaces and floor-plan advisory</h2>
             <p className="mt-3 max-w-[56ch] text-muted">
               He advises on residential homes, offices, retail spaces, industrial units and land,
               reading each plan through traditional zones and the practical ways people occupy the
@@ -100,9 +92,8 @@ export default function FounderProfilePage() {
               View consultancy services
             </TextLink>
           </div>
-          <div className="border-t-2 border-teal pt-6">
-            <p className="eyebrow text-teal">Education</p>
-            <h2 className="type-sub mt-2">Structured Vastu and Astrology courses</h2>
+          <div>
+            <h2 className="type-sub">Structured Vastu and Astrology courses</h2>
             <p className="mt-3 max-w-[56ch] text-muted">
               His classes cover Vedic, Modern and Scientific Vastu perspectives alongside Parashari,
               Bhrigu Nandi Nadi and Nakshatra Nadi case studies for both beginners and consultants.
@@ -114,12 +105,30 @@ export default function FounderProfilePage() {
         </div>
       </Section>
 
-      <Section tone="stone">
-        <h2 className="type-sub">Core specializations</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <SplitSection title="Core specializations">
+        <ul className="grid gap-x-12 border-t border-line sm:grid-cols-2">
           {founderSpecializations.map((item) => (
-            <li key={item} className="border border-line bg-white px-5 py-4 text-sm font-semibold">
+            <li key={item} className="border-b border-line py-4 font-medium">
               {item}
+            </li>
+          ))}
+        </ul>
+      </SplitSection>
+
+      <Section tone="ivory">
+        <h2 className="type-sub">Published writing by {settings.founder_name}</h2>
+        <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          {articles.map((article) => (
+            <li key={article.id} className="border-t border-line pt-5">
+              <p className="eyebrow text-teal">{article.category_name}</p>
+              <h3 className="type-item mt-2">
+                <Link href={`/insights/${article.slug}`} className="hover:text-teal">
+                  {article.title}
+                </Link>
+              </h3>
+              <TextLink href={`/insights/${article.slug}`} className="mt-4">
+                Read article
+              </TextLink>
             </li>
           ))}
         </ul>

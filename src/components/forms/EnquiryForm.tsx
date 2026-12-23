@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EnquiryOutcome } from "@/components/forms/useEnquiry";
 import { LinkButton, SubmitButton } from "@/components/ui/Button";
 import { contact } from "@/lib/contact";
 import { canDeliverEnquiries } from "@/lib/static-enquiry";
+
+const SLOW_AFTER_MS = 6000;
 
 /** Shared shell for every enquiry form: error, loading and outcome states. */
 export function EnquiryForm({
@@ -15,26 +17,61 @@ export function EnquiryForm({
   onEdit,
   children,
 }: {
-  onSubmit: React.FormEventHandler<HTMLFormElement>;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => Promise<void>;
   submitting: boolean;
   error: string | null;
   outcome: EnquiryOutcome | null;
   onEdit: () => void;
   children: React.ReactNode;
 }) {
+  const [slow, setSlow] = useState(false);
+  // Set in the submit event itself: a second click can land before `submitting` re-renders.
+  const locked = useRef(false);
+
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [submitting]);
+
   if (outcome) return <Outcome outcome={outcome} onEdit={onEdit} />;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6">
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (locked.current) return;
+        locked.current = true;
+        void onSubmit(event).finally(() => {
+          locked.current = false;
+        });
+      }}
+      noValidate
+      aria-busy={submitting}
+      className="space-y-6"
+    >
       {children}
       {error && (
         <p role="alert" className="border-l-2 border-error pl-4 text-sm text-error">
           {error}
         </p>
       )}
-      <SubmitButton loading={submitting}>
+      <SubmitButton
+        loading={submitting}
+        loadingLabel={canDeliverEnquiries ? "Sending…" : "Preparing…"}
+      >
         {canDeliverEnquiries ? "Send enquiry" : "Continue to send"}
       </SubmitButton>
+      <p role="status" className={slow ? "type-small text-muted" : "sr-only"}>
+        {slow
+          ? "This is taking a little longer than expected."
+          : submitting && canDeliverEnquiries
+            ? "Sending your enquiry"
+            : ""}
+      </p>
     </form>
   );
 }

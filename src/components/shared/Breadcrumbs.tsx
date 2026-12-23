@@ -1,14 +1,15 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_URL } from "@/lib/site";
+import { toCanonicalUrl } from "@/lib/seo/canonical";
+import { cn } from "@/lib/utils";
 
 export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({ items, onDark = false }: { items: BreadcrumbItem[]; onDark?: boolean }) {
   const trail: BreadcrumbItem[] = [{ label: "Home", href: "/" }, ...items];
   const schema = {
     "@context": "https://schema.org",
@@ -17,12 +18,12 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
+      ...(item.href ? { item: toCanonicalUrl(item.href) } : {}),
     })),
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="type-caption text-muted">
+    <nav aria-label="Breadcrumb" className={cn("type-caption", onDark ? "text-on-teal" : "text-muted")}>
       <JsonLd data={schema} />
       <ol className="flex flex-wrap items-center gap-x-2">
         {trail.map((item, index) => (
@@ -32,7 +33,10 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-6 items-center underline-offset-4 hover:text-teal hover:underline"
+                  className={cn(
+                    "inline-flex min-h-6 items-center underline-offset-4 transition-colors hover:underline",
+                    onDark ? "hover:text-white" : "hover:text-teal"
+                  )}
                 >
                   {item.label}
                 </Link>

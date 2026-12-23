@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
 import { CourseComparison } from "@/components/learning/CourseComparison";
 import { DirectionExplorer } from "@/components/learning/DirectionExplorer";
 import { PanchTatvaExplorer } from "@/components/learning/PanchTatvaExplorer";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
-import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Section, SectionHeading } from "@/components/ui/Layout";
+import { LinkButton, LinkCue } from "@/components/ui/Button";
+import { Section, SectionHeading, SplitSection } from "@/components/ui/Layout";
 import { getWebsiteSettings, listCourses } from "@/data/static-site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { faqPageSchema } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Vastu and Astrology courses",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Vastu Shastra & Astrology Courses | Natural Vastu",
   description:
-    "Vastu professional courses at Beginner, Advance and Professional level, with fees and curriculum, plus Astrology mentorship with Ajay Gaurh.",
-  alternates: { canonical: "/courses" },
-};
+    "Learn Vastu Shastra and Astrology with Ajay Gaurh in Kanpur or online. Compare Beginner, Advance and Professional tracks with transparent modules and fees.",
+  path: "/courses",
+  image: "/images/course-vastu-study.jpg",
+  imageAlt: "Vastu Shastra and Astrology course materials and brass compass",
+});
 
 const courseFaqs = [
   {
@@ -42,6 +48,7 @@ export default function CoursesPage() {
 
   return (
     <>
+      <JsonLd data={faqPageSchema(courseFaqs, "/courses")} />
       <EditorialHero
         eyebrow="Learning and Mentorship"
         title="Knowledge that brings understanding."
@@ -59,60 +66,48 @@ export default function CoursesPage() {
         </LinkButton>
       </EditorialHero>
 
-      <Section tone="white" className="border-b border-line">
+      <Section>
         <SectionHeading
-          eyebrow="Structured Curriculum"
           title="Vastu Professional Courses"
           description="Transparent duration, hours, study kits and course fees directly from the official program syllabus."
         />
         <CourseComparison />
       </Section>
 
-      <Section tone="stone" className="border-b border-line">
+      <Section tone="ivory">
         <SectionHeading
-          eyebrow="Program Pathways"
-          title="Available programs and mentorship"
+          title="Programs and mentorship"
           description="Explore each structured syllabus and submit an enrolment enquiry."
         />
-        <ul className="grid gap-8 md:grid-cols-2 lg:gap-12">
+        <ul className="grid border-y border-line max-md:divide-y max-md:divide-line md:grid-cols-2 md:divide-x md:divide-line">
           {listCourses().map((course) => (
-            <li key={course.id} className="flex flex-col border border-line bg-white p-7">
-              <p className="eyebrow text-teal">{course.mode_of_learning}</p>
-              <h3 className="type-sub mt-2">{course.title}</h3>
-              <p className="mt-3 flex-1 text-muted">{course.short_description}</p>
-              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm">
-                <span className="text-muted">Duration: {course.duration}</span>
-                <TextLink href={`/courses/${course.slug}`}>View curriculum</TextLink>
-              </div>
+            <li key={course.id} className="md:px-8 md:first:pl-0 md:last:pr-0 lg:px-12 lg:first:pl-0 lg:last:pr-0">
+              <Link href={`/courses/${course.slug}`} className="group flex h-full flex-col py-6 md:py-8">
+                <h3 className="type-sub transition-colors group-hover:text-teal">{course.title}</h3>
+                <p className="mt-2 mb-5 max-w-[56ch] text-muted">{course.short_description}</p>
+                <p className="type-caption mt-auto mb-5 text-muted">{course.mode_of_learning}</p>
+                <LinkCue>View curriculum and enrol</LinkCue>
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="basics" tone="ivory" className="border-b border-line">
+      <Section id="basics">
         <SectionHeading
-          eyebrow="Foundational Concepts"
           title="Eight directions and the five elements"
           description="These are traditional Vastu associations shared for general learning rather than scientifically established predictions."
         />
         <DirectionExplorer />
         <div className="mt-12 lg:mt-16">
-          <h3 className="type-sub mb-5">Panch Tatva, the five elements</h3>
+          <h3 className="type-sub mb-6">Panch Tatva, the five elements</h3>
           <PanchTatvaExplorer />
         </div>
       </Section>
 
-      <Section tone="white">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <p className="eyebrow mb-2 text-teal">Questions</p>
-            <h2 className="type-section">Course FAQs</h2>
-          </div>
-          <div className="lg:col-span-8">
-            <Accordion name="course-faqs" items={courseFaqs} />
-          </div>
-        </div>
-      </Section>
+      <SplitSection tone="ivory" title="Course questions">
+        <Accordion name="course-faqs" items={courseFaqs} />
+      </SplitSection>
 
       <ConsultationCta />
     </>

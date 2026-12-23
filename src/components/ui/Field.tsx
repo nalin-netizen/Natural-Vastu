@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
 import { cn } from "@/lib/utils";
 
@@ -43,8 +44,9 @@ function FieldMessage({ id, error }: { id: string; error?: FieldError }) {
   );
 }
 
-const describe = (id: string, error?: FieldError) => ({
+const describe = ({ id, error, optional }: { id: string; error?: FieldError; optional?: boolean }) => ({
   id,
+  "aria-required": !optional,
   "aria-invalid": Boolean(error),
   "aria-describedby": error ? `${id}-error` : undefined,
 });
@@ -70,7 +72,7 @@ export function TextField({
         min={min}
         max={max}
         className={cn(control, "h-12")}
-        {...describe(field.id, field.error)}
+        {...describe(field)}
         {...registration}
       />
     </Field>
@@ -84,9 +86,10 @@ export function SelectField({
 }: FieldProps & { options: readonly (string | { value: string; label: string })[] }) {
   return (
     <Field {...field}>
+      <div className="relative">
       <select
-        className={cn(control, "h-12")}
-        {...describe(field.id, field.error)}
+        className={cn(control, "h-12 appearance-none pr-11")}
+        {...describe(field)}
         {...registration}
       >
         {options.map((option) => {
@@ -99,6 +102,11 @@ export function SelectField({
           );
         })}
       </select>
+      <ChevronDown
+        className="pointer-events-none absolute top-3.5 right-4 size-5 stroke-[1.75] text-muted"
+        aria-hidden="true"
+      />
+      </div>
     </Field>
   );
 }
@@ -114,7 +122,7 @@ export function TextAreaField({
         rows={5}
         placeholder={placeholder}
         className={cn(control, "py-3 placeholder:text-muted")}
-        {...describe(field.id, field.error)}
+        {...describe(field)}
         {...registration}
       />
     </Field>
@@ -131,11 +139,11 @@ export function ConsentField({
       <div className="flex items-start gap-3">
         <input
           type="checkbox"
-          className="mt-0.5 size-5 shrink-0 accent-teal"
-          {...describe(id, error)}
+          className="size-6 shrink-0 accent-teal"
+          {...describe({ id, error })}
           {...registration}
         />
-        <label htmlFor={id} className="text-sm text-muted">
+        <label htmlFor={id} className="pt-0.5 text-sm text-muted">
           I agree to Natural Vastu using these details to respond to my enquiry, as set out in the{" "}
           <Link href="/privacy-policy" className="font-semibold text-teal underline underline-offset-4">
             privacy policy
@@ -145,6 +153,16 @@ export function ConsentField({
       </div>
       <FieldMessage id={id} error={error} />
     </div>
+  );
+}
+
+/** Groups related fields under a visible legend. */
+export function FieldGroup({ legend, children }: { legend: string; children: React.ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="type-item mb-4">{legend}</legend>
+      <div className="grid gap-6 sm:grid-cols-2">{children}</div>
+    </fieldset>
   );
 }
 

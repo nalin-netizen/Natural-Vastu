@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
 import { ProductsCatalogueClient } from "@/components/products/ProductsCatalogueClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Layout";
 import { listProductCategories, listProducts } from "@/data/static-site";
 import { whatsappHref } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { faqPageSchema } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Vastu products",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Curated Vastu Products & Essentials | Natural Vastu",
   description:
-    "Vastu yantras, pyramids and correction strips from Natural Vastu, supplied on enquiry with placement guidance.",
-  alternates: { canonical: "/products" },
-};
+    "Vastu yantras, brass and crystal pyramids, and directional correction strips from Natural Vastu in Kanpur, supplied strictly with placement advice.",
+  path: "/products",
+  image: "/images/service-products.jpg",
+  imageAlt: "Traditional Vastu yantra, brass pyramid and directional strips",
+});
 
 const guidanceItems = [
   {
@@ -57,6 +62,7 @@ export default function ProductsPage() {
 
   return (
     <>
+      <JsonLd data={faqPageSchema(productFaqs, "/products")} />
       <EditorialHero
         eyebrow="Curated Catalogue"
         title="Thoughtfully selected Vastu essentials."
@@ -68,15 +74,14 @@ export default function ProductsPage() {
         }}
         caption="Supplied strictly on enquiry alongside property-specific placement notes."
       >
-        <LinkButton href="#catalogue">Browse Catalogue</LinkButton>
+        <LinkButton href="#catalogue">Browse the Catalogue</LinkButton>
         <LinkButton href="/book-consultation" variant="secondary">
           Ask What Fits Your Space
         </LinkButton>
       </EditorialHero>
 
-      <Section id="catalogue" tone="white" className="border-b border-line">
+      <Section id="catalogue">
         <SectionHeading
-          eyebrow="Available Catalogue"
           title="Vastu products and corrective tools"
           description="Select an item to review its materials, placement guidance and enquiry form."
         />
@@ -84,10 +89,10 @@ export default function ProductsPage() {
       </Section>
 
       {onRequest.length > 0 && (
-        <Section tone="stone" className="border-b border-line">
+        <Section tone="ivory">
           <SectionHeading
-            eyebrow="On Request"
-            title="Specialized categories arranged via consultation"
+            title="Arranged through consultation"
+            description="These categories are sourced for a specific property rather than listed online."
             action={
               <LinkButton
                 href={whatsappHref(
@@ -99,11 +104,11 @@ export default function ProductsPage() {
               </LinkButton>
             }
           />
-          <dl className="border-t border-line bg-white">
+          <dl className="border-t border-line">
             {onRequest.map((category) => (
               <div
                 key={category.id}
-                className="grid gap-x-8 gap-y-1 border-b border-line px-6 py-5 md:grid-cols-[2fr_3fr]"
+                className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[2fr_3fr]"
               >
                 <dt className="font-semibold text-ink">{category.name}</dt>
                 <dd className="type-small text-muted">{category.description}</dd>
@@ -113,12 +118,11 @@ export default function ProductsPage() {
         </Section>
       )}
 
-      <Section tone="ivory">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="eyebrow mb-2 text-teal">Selection Guidance</p>
+      <Section>
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
             <h2 className="type-sub">How products are recommended</h2>
-            <dl className="mt-5 border-t border-line">
+            <dl className="mt-6 border-t border-line">
               {guidanceItems.map((item) => (
                 <div key={item.title} className="border-b border-line py-4">
                   <dt className="font-semibold text-ink">{item.title}</dt>
@@ -127,10 +131,9 @@ export default function ProductsPage() {
               ))}
             </dl>
           </div>
-          <div className="lg:col-span-6">
-            <p className="eyebrow mb-2 text-teal">Questions</p>
+          <div>
             <h2 className="type-sub">Product enquiries and placement</h2>
-            <div className="mt-5">
+            <div className="mt-6">
               <Accordion name="product-faqs" items={productFaqs} />
             </div>
           </div>
