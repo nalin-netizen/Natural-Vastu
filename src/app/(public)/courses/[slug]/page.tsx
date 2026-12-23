@@ -96,15 +96,16 @@ export default async function CourseDetailPage({ params }: Props) {
         )}
       />
       <EditorialHero
-        eyebrow="Program Overview"
         title={course.title}
         description={course.short_description}
         breadcrumbs={[{ label: "Learning", href: "/courses" }, { label: course.title }]}
         image={{
           src: course.image_url,
-          alt: course.title,
+          alt: isVastuProgram
+            ? "Marble scales of an astronomical instrument at Jantar Mantar, Jaipur"
+            : "Stacked palm-leaf manuscripts with inscribed writing",
         }}
-        caption={`Taught by ${settings.founder_name}, ${settings.experience_years_label} years of practice and 8+ years of teaching.`}
+        caption="Illustrative photograph."
       >
         <LinkButton href="#enrol-form">Enquire about Enrolment</LinkButton>
       </EditorialHero>

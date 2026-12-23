@@ -49,7 +49,6 @@ export default function FounderProfilePage() {
               imageClassName="object-[50%_15%]"
             />
             <div className="md:col-span-7">
-              <p className="eyebrow mb-3 text-teal">Founder Profile</p>
               <h1 className="type-page">{settings.founder_name}</h1>
               <p className="mt-2 text-teal md:text-[1.0625rem]">{settings.founder_profession}</p>
               <blockquote className="type-sub mt-6 max-w-[40ch] font-medium">
@@ -85,8 +84,7 @@ export default function FounderProfilePage() {
             <h2 className="type-sub">Spaces and floor-plan advisory</h2>
             <p className="mt-3 max-w-[56ch] text-muted">
               He advises on residential homes, offices, retail spaces, industrial units and land,
-              reading each plan through traditional zones and the practical ways people occupy the
-              building.
+              reading each plan through the traditional directions and the way people use the building.
             </p>
             <TextLink href="/services" className="mt-5">
               View consultancy services
@@ -120,8 +118,8 @@ export default function FounderProfilePage() {
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {articles.map((article) => (
             <li key={article.id} className="border-t border-line pt-5">
-              <p className="eyebrow text-teal">{article.category_name}</p>
-              <h3 className="type-item mt-2">
+              <p className="type-caption text-muted">{article.category_name}</p>
+              <h3 className="type-item mt-1">
                 <Link href={`/insights/${article.slug}`} className="hover:text-teal">
                   {article.title}
                 </Link>

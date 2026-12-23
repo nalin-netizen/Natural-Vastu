@@ -12,8 +12,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Request a residential, commercial, industrial or plot Vastu consultation or Astrology session with Ajay Gaurh at Natural Vastu, Kanpur.",
   path: "/book-consultation",
-  image: "/images/service-vastu-visit.jpg",
-  imageAlt: "Book a Vastu consultation with Natural Vastu",
+  image: "/images/vastu-directional-compass.jpg",
+  imageAlt: "Open brass compass on weathered wood",
 });
 
 const nextSteps = [

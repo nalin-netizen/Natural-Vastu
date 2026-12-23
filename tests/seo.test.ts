@@ -25,8 +25,8 @@ describe("SEO & GEO Architecture", () => {
     expect(normalizeRoutePath("/services")).toBe("/services/");
     expect(normalizeRoutePath("/services/?utm_source=test#top")).toBe("/services/");
     expect(toCanonicalUrl("/about")).toBe(`${SEO_CONFIG.siteUrl}/about/`);
-    expect(toAbsoluteAssetUrl("/images/service-vastu-visit.jpg")).toBe(
-      `${SEO_CONFIG.siteUrl}/images/service-vastu-visit.jpg`
+    expect(toAbsoluteAssetUrl("/images/vastu-directional-compass.jpg")).toBe(
+      `${SEO_CONFIG.siteUrl}/images/vastu-directional-compass.jpg`
     );
   });
 

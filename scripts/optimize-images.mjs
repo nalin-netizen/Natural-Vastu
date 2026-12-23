@@ -6,22 +6,24 @@ import sharp from "sharp";
 
 const SOURCE = "public/images";
 const OUTPUT = path.join(SOURCE, "r");
-const WIDTHS = [400, 800, 1200]; // keep in step with next.config.ts deviceSizes
+const WIDTHS = [400, 800, 1200, 1600]; // keep in step with next.config.ts deviceSizes
 const LOGO = path.join(SOURCE, "natural-vastu-logo.png");
 
 await rm(OUTPUT, { recursive: true, force: true });
 await mkdir(OUTPUT, { recursive: true });
 
-for (const file of await readdir(SOURCE)) {
-  if (!file.endsWith(".jpg")) continue;
-  const name = path.basename(file, ".jpg");
-  for (const width of WIDTHS) {
-    await sharp(path.join(SOURCE, file))
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 74 })
-      .toFile(path.join(OUTPUT, `${name}-${width}.webp`));
-  }
-}
+const photos = (await readdir(SOURCE)).filter((file) => file.endsWith(".jpg"));
+
+await Promise.all(
+  photos.flatMap((file) =>
+    WIDTHS.map((width) =>
+      sharp(path.join(SOURCE, file))
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 74 })
+        .toFile(path.join(OUTPUT, `${path.basename(file, ".jpg")}-${width}.webp`))
+    )
+  )
+);
 
 // Shared by the header and the first-visit loader; 400px stays sharp at the loader's size.
 await sharp(LOGO).resize({ width: 400 }).webp({ quality: 80 }).toFile(path.join(OUTPUT, "logo-400.webp"));

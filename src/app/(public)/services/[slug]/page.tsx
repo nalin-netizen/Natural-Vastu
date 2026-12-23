@@ -3,23 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ServiceFeature } from "@/components/services/ServiceFeature";
+import { ServiceVisual } from "@/components/services/ServiceVisual";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
-import { ProcessSteps } from "@/components/shared/ProcessSteps";
-import { ProductList } from "@/components/shared/ProductList";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Section, SectionHeading } from "@/components/ui/Layout";
+import { Section, SplitSection } from "@/components/ui/Layout";
 import {
   getServiceBySlug,
   getWebsiteSettings,
   listArticles,
-  listProducts,
   listServices,
 } from "@/data/static-site";
 import { SERVICE_DEEP_DETAILS } from "@/data/vastu-service-details";
 import { contact } from "@/lib/contact";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { serviceSchema } from "@/lib/seo/structured-data";
+import { faqPageSchema, serviceSchema } from "@/lib/seo/structured-data";
 
 const SERVICE_SEO: Record<string, { title: string; description: string }> = {
   "vastu-visit": {
@@ -88,151 +87,140 @@ export default async function ServiceDetailPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceSchema(service)} />
+      <JsonLd data={faqPageSchema(detail.faqs, `/services/${service.slug}`)} />
 
       <EditorialHero
-        eyebrow={`Service ${service.number_label}`}
         title={service.title}
         description={service.overview}
-        breadcrumbs={[{ label: "Expertise", href: "/services" }, { label: service.title }]}
-        image={{ src: service.image_url, alt: service.title }}
+        breadcrumbs={[{ label: "Vastu Services", href: "/services" }, { label: service.title }]}
+        visual={
+          <ServiceVisual slug={service.slug} priority className="aspect-[4/3] rounded-base md:aspect-square" />
+        }
       >
         <LinkButton href={bookHref}>Book this service</LinkButton>
+        <LinkButton href={contact.phoneHref} variant="secondary">
+          Call {settings.phone_primary}
+        </LinkButton>
       </EditorialHero>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-12 lg:col-span-8">
-            <section>
-              <h2 className="type-sub">How this assessment is carried out</h2>
-              <ol className="mt-6 border-t border-line">
-                {detail.methodology.map((step, index) => (
-                  <li key={step} className="flex gap-4 border-b border-line py-4">
-                    <span className="w-6 shrink-0 font-semibold text-teal tabular-nums">
-                      0{index + 1}
-                    </span>
-                    <span className="text-ink">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section>
-              <h2 className="type-sub">What clients receive</h2>
-              <ul className="mt-4 list-disc space-y-2.5 pl-5 text-muted marker:text-teal">
-                {detail.whatToExpect.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="type-sub">Traditional Vastu concepts involved</h2>
-              <div className="mt-6">
-                <Accordion
-                  name="principles"
-                  items={detail.traditionalConcepts.map((concept) => ({
-                    id: concept.title,
-                    title: concept.title,
-                    content: concept.detail,
-                  }))}
-                />
-              </div>
-            </section>
-
-            {service.subcategories && (
-              <section>
-                <h2 className="type-sub">Focus areas included</h2>
-                <ul className="mt-6 grid gap-x-12 border-t border-line sm:grid-cols-2">
-                  {service.subcategories.map((item) => (
-                    <li
-                      key={item.id}
-                      className="type-small border-b border-line py-3.5 font-medium"
-                    >
-                      {item.title}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h2 className="type-section max-w-[20ch]">How it is carried out</h2>
+            <ol className="mt-8 border-t border-line">
+              {detail.methodology.map((step, index) => (
+                <li key={step} className="flex gap-5 border-b border-line py-5">
+                  <span className="w-6 shrink-0 font-semibold text-brass-deep tabular-nums">{index + 1}</span>
+                  <span className="max-w-[56ch]">{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-
-          <aside className="lg:col-span-4">
-            <div className="rounded-base bg-ivory p-6 lg:sticky lg:top-28 lg:p-8">
-              <h2 className="font-semibold">Intended for</h2>
-              <p className="type-small mt-1.5 text-muted">{service.intended_audience}</p>
-
-              <h2 className="mt-6 font-semibold">Helpful to prepare</h2>
-              <ul className="type-small mt-2 list-disc space-y-1.5 pl-5 text-muted marker:text-teal">
-                {detail.requiredInformation.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-
-              <h2 className="mt-6 font-semibold">Consultation charges</h2>
-              <p className="type-small mt-1.5 text-muted">{detail.pricingNote}</p>
-
-              <div className="mt-8 flex flex-col gap-3">
-                <LinkButton href={bookHref}>Book {service.title}</LinkButton>
-                <LinkButton href={contact.phoneHref} variant="secondary">
-                  Call {settings.phone_primary}
-                </LinkButton>
-              </div>
-            </div>
-          </aside>
+          <div className="lg:col-span-5">
+            <h2 className="type-sub">Who it is for</h2>
+            <p className="mt-3 max-w-[52ch] text-muted">{service.intended_audience}</p>
+            <h2 className="type-sub mt-10">What you can expect</h2>
+            <ul className="mt-3 max-w-[52ch] list-disc space-y-2 pl-5 text-muted marker:text-brass">
+              {detail.whatToExpect.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
-      {service.slug === "vastu-products" ? (
-        <Section tone="ivory">
-          <SectionHeading title="Products supplied on enquiry" />
-          <ProductList products={listProducts()} />
-        </Section>
-      ) : (
-        <Section tone="ivory">
-          <SectionHeading
-            title="How a consultation progresses"
-          />
-          <ProcessSteps />
-        </Section>
-      )}
+      <ServiceFeature slug={service.slug} />
+
+      <SplitSection
+        title="In the tradition"
+        description="Ideas from Vastu Shastra that this service draws on."
+      >
+        <dl className="border-t border-line">
+          {detail.traditionalConcepts.map((concept) => (
+            <div
+              key={concept.title}
+              className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[2fr_3fr]"
+            >
+              <dt className="font-semibold">{concept.title}</dt>
+              <dd className="text-muted">{concept.detail}</dd>
+            </div>
+          ))}
+        </dl>
+        {service.subcategories && (
+          <>
+            <h3 className="type-item mt-10">Included areas</h3>
+            <p className="mt-2 max-w-[70ch] text-muted">
+              {service.subcategories.map((item) => item.title).join(", ")}.
+            </p>
+          </>
+        )}
+      </SplitSection>
+
+      <Section tone="sand">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="type-sub">Helpful to prepare</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-brass-deep">
+              {detail.requiredInformation.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="type-sub">Consultation charges</h2>
+            <p className="mt-3 max-w-[52ch] text-muted">{detail.pricingNote}</p>
+            <TextLink href={bookHref} className="mt-5">
+              Request this consultation
+            </TextLink>
+          </div>
+        </div>
+      </Section>
+
+      <SplitSection title="Questions about this service">
+        <Accordion name="service-faqs" items={detail.faqs} />
+      </SplitSection>
 
       <Section>
-        <h2 className="type-sub">Other services</h2>
-        <ul className="mt-6 grid border-t border-line lg:grid-cols-5 lg:gap-x-8">
-          {others.map((item) => (
-            <li key={item.id} className="max-lg:border-b max-lg:border-line">
-              <Link
-                href={`/services/${item.slug}`}
-                className="group flex items-baseline gap-4 py-4 lg:block lg:pt-5 lg:pb-0"
-              >
-                <span className="type-caption text-muted tabular-nums">{item.number_label}</span>
-                <span className="block font-semibold transition-colors group-hover:text-teal lg:mt-1">
-                  {item.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <nav aria-label="Other services" className="lg:col-span-7">
+            <h2 className="type-sub">Other services</h2>
+            <ul className="mt-5 grid gap-x-10 border-t border-line sm:grid-cols-2">
+              {others.map((item) => (
+                <li key={item.id} className="border-b border-line">
+                  <Link
+                    href={`/services/${item.slug}`}
+                    className="flex min-h-14 items-baseline gap-4 py-4 font-semibold transition-colors hover:text-teal"
+                  >
+                    <span className="type-caption font-medium text-brass-deep tabular-nums">
+                      {item.number_label}
+                    </span>
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="lg:col-span-5">
+            <h2 className="type-sub">Related reading</h2>
+            <ul className="mt-5 border-t border-line">
+              {relatedArticles.map((article) => (
+                <li key={article.id} className="border-b border-line">
+                  <Link
+                    href={`/insights/${article.slug}`}
+                    className="flex min-h-14 items-center py-4 font-semibold transition-colors hover:text-teal"
+                  >
+                    {article.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <p className="type-caption mt-10 max-w-[80ch] text-muted">
           Vastu Shastra and Astrology are traditional advisory disciplines. Consultations complement
           personal decision-making and do not replace architectural, structural, legal or medical
           advice.
         </p>
-
-        <div className="mt-10 border-t border-line pt-8">
-          <h3 className="type-item">Related reading and guidance</h3>
-          <ul className="mt-4 grid gap-6 md:grid-cols-2">
-            {relatedArticles.map((article) => (
-              <li key={article.id} className="border-t border-line pt-4">
-                <p className="eyebrow text-teal">{article.category_name}</p>
-                <p className="mt-1 font-semibold text-ink">{article.title}</p>
-                <TextLink href={`/insights/${article.slug}`} className="mt-3">
-                  Read article
-                </TextLink>
-              </li>
-            ))}
-          </ul>
-        </div>
       </Section>
 
       <ConsultationCta href={bookHref} />

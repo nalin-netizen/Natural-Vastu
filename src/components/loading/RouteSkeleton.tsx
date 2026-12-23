@@ -25,22 +25,22 @@ const Crumbs = () => (
 );
 
 function CompactHeroSkeleton({
-  eyebrow = false,
   title = 1,
   text,
+  action = false,
 }: {
-  eyebrow?: boolean;
   title?: LineCount;
   text: LineCount;
+  action?: boolean;
 }) {
   return (
     <section data-tone="ivory" className="bg-ivory">
       <Container className="pt-5 pb-10 lg:pt-6 lg:pb-14">
         <Crumbs />
         <div className="mt-8 lg:mt-10">
-          {eyebrow && <Lines className="eyebrow mb-3 w-24" />}
           <Lines count={title} className="type-page max-w-[24ch]" />
           <Lines count={text} className="mt-4 max-w-[60ch] md:text-[1.0625rem]" />
+          {action && <Actions count={1} className="mt-6" />}
         </div>
       </Container>
     </section>
@@ -62,15 +62,14 @@ function EditorialHeroSkeleton({
     <section data-tone="ivory" className="bg-ivory">
       <Container className="pt-5 pb-12 lg:pt-6 lg:pb-16">
         <Crumbs />
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-2 lg:gap-16">
-          <div>
-            <Lines className="eyebrow mb-3 w-32" />
+        <div className="mt-8 grid items-center gap-8 md:grid-cols-12 lg:gap-16">
+          <div className="md:col-span-6 lg:col-span-7">
             <Lines count={title} className="type-page max-w-[18ch]" />
             <Lines count={text} className="mt-4 max-w-[52ch] md:text-[1.0625rem]" />
             {actions > 0 && <Actions count={actions} className="mt-6" />}
           </div>
-          <div>
-            <Block className="aspect-[3/2] md:aspect-[4/3] lg:aspect-[16/10]" />
+          <div className="md:col-span-6 lg:col-span-5">
+            <Block className="aspect-[4/3] md:aspect-square" />
             {caption && <Lines count={caption} className="type-caption mt-3" />}
           </div>
         </div>
@@ -143,45 +142,51 @@ const FounderColumns = ({ className, children }: { className?: string; children?
   </div>
 );
 
+/** The plan drawing: a square of nine rooms. */
+const PlanBlock = ({ className }: { className?: string }) => (
+  <div className={cn("aspect-square w-full p-[13%]", className)}>
+    <div className="grid size-full grid-cols-3 gap-0.5">
+      {Array.from({ length: 9 }, (_, index) => (
+        <Block key={index} className="rounded-none" />
+      ))}
+    </div>
+  </div>
+);
+
 const Home = () => (
   <>
-    <section data-tone="white" className="relative bg-white">
-      <Container className="grid lg:grid-cols-2 lg:gap-x-24">
-        <div className="py-10 md:py-14 lg:py-20 xl:py-24">
-          <Lines className="eyebrow mb-4 w-56" />
-          <Lines count={3} className="type-hero max-w-[16ch]" />
-          <Lines count={2} className="mt-5 max-w-[46ch] md:text-[1.0625rem]" />
+    <section className="overflow-hidden bg-ivory">
+      <Container className="grid items-center gap-x-10 gap-y-10 py-10 md:py-14 lg:grid-cols-12 lg:py-12 xl:py-14">
+        <div className="lg:col-span-6">
+          <Lines className="eyebrow mb-5 w-56" />
+          <Lines count={2} className="type-hero max-w-[11ch]" />
+          <Lines count={[3, 2]} className="mt-5 max-w-[44ch] md:text-[1.0625rem]" />
           <Actions className="mt-8" />
-          <div className="type-caption mt-10 grid border-t border-line max-sm:divide-y max-sm:divide-line sm:grid-cols-3 sm:gap-6 sm:pt-6">
-            <Repeat count={3}>
-              <Lines count={[1, 2]} className="max-sm:py-3" />
-            </Repeat>
+        </div>
+        <div className="mx-auto aspect-square w-full max-w-[620px] p-[4.7%] lg:col-span-6">
+          <div className="size-full rounded-full border border-line p-[16.3%]">
+            <Block className="size-full rounded-full" />
           </div>
         </div>
       </Container>
-      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:left-1/2">
-        <Block className="aspect-[4/3] rounded-none md:aspect-[2/1] lg:aspect-auto lg:h-full" />
-      </div>
     </section>
-    <Section tone="ivory">
-      <div className="grid items-center gap-8 md:grid-cols-12 lg:gap-16">
-        <div className="md:col-span-7">
-          <Lines count={2} className="type-section max-w-[24ch]" />
-          <Lines count={4} className="mt-4 max-w-[60ch]" />
-        </div>
-        <Block className="aspect-[3/2] md:col-span-5 md:aspect-[4/3]" />
-      </div>
-    </Section>
+    <section className="border-y border-line bg-white">
+      <Container className="grid grid-cols-2 lg:grid-cols-4">
+        <Repeat count={4}>
+          <Lines className="w-24 pt-5 lg:pt-7" />
+          <Lines className="type-small w-36 pb-5 lg:pb-7" />
+        </Repeat>
+      </Container>
+    </section>
   </>
 );
 
 const Services = () => (
   <>
     <section data-tone="teal" className="bg-teal-deep [--color-skeleton:rgb(255_255_255/0.14)]">
-      <Container className="flex flex-col justify-between pt-5 pb-12 md:min-h-[420px] lg:min-h-[460px] lg:pt-6 lg:pb-16">
+      <Container className="flex flex-col justify-between pt-5 pb-12 md:min-h-[460px] lg:min-h-[540px] lg:pt-6 lg:pb-16">
         <Crumbs />
-        <div className="mt-8 max-w-[640px]">
-          <Lines className="eyebrow mb-3 w-44" />
+        <div className="mt-16 max-w-[640px]">
           <Lines count={2} className="type-page" />
           <Lines count={3} className="mt-4 max-w-[52ch] md:text-[1.0625rem]" />
           <Actions className="mt-6" />
@@ -193,7 +198,7 @@ const Services = () => (
       <div className="divide-y divide-line border-y border-line">
         <Repeat count={3}>
           <div className="grid gap-x-10 gap-y-5 py-7 md:grid-cols-12 md:items-center">
-            <Block className="aspect-[3/2] md:order-last md:col-span-3 md:aspect-[4/3]" />
+            <Block className="aspect-[4/3] md:order-last md:col-span-3 md:aspect-square" />
             <Lines className="type-sub max-w-[14ch] md:col-span-4" />
             <Lines count={3} className="type-small md:col-span-5" />
           </div>
@@ -205,23 +210,25 @@ const Services = () => (
 
 const ServiceDetail = () => (
   <>
-    <EditorialHeroSkeleton title={1} text={3} />
-    <TwoColumns>
-      <div className="lg:col-span-8">
-        <Lines className="type-sub mb-6 max-w-[24ch]" />
-        <Rows count={4} />
-      </div>
-      <div className="lg:col-span-4">
-        <div className="rounded-base bg-ivory p-6 lg:p-8">
-          <Lines className="w-28" />
-          <Lines count={2} className="type-small mt-1.5" />
-          <Lines className="mt-6 w-36" />
-          <Lines count={5} className="type-small mt-2" />
-          <Block className="mt-8 h-12" />
-          <Block className="mt-3 h-12" />
+    <EditorialHeroSkeleton title={1} text={[4, 3]} actions={2} />
+    <Section>
+      <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <Lines className="type-section max-w-[16ch]" />
+          <div className="mt-8 divide-y divide-line border-y border-line">
+            <Repeat count={4}>
+              <Lines count={[2, 1]} className="py-5" />
+            </Repeat>
+          </div>
+        </div>
+        <div className="lg:col-span-5">
+          <Lines className="type-sub max-w-[12ch]" />
+          <Lines count={3} className="mt-3" />
+          <Lines className="type-sub mt-10 max-w-[14ch]" />
+          <Lines count={5} className="mt-3" />
         </div>
       </div>
-    </TwoColumns>
+    </Section>
   </>
 );
 
@@ -260,7 +267,7 @@ const DetailWithForm = () => (
 
 const Insights = () => (
   <>
-    <CompactHeroSkeleton eyebrow title={2} text={[3, 2]} />
+    <CompactHeroSkeleton title={2} text={[3, 2]} />
     <Section>
       <FilterControls />
       <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-16">
@@ -332,19 +339,23 @@ const pages: Record<string, () => React.ReactNode> = {
     <>
       <EditorialHeroSkeleton title={[2, 1]} text={[3, 2]} caption={[2, 1]} />
       <Section>
-        <Heading />
-        <Rows count={4} />
+        <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-16">
+          <Block className="aspect-square w-full max-w-[440px] md:col-span-5" />
+          <div className="md:col-span-7">
+            <Lines className="type-section mb-6 max-w-[16ch]" />
+            <Rows count={4} />
+          </div>
+        </div>
       </Section>
     </>
   ),
   "/case-studies": () => (
     <>
-      <EditorialHeroSkeleton text={[4, 2]} actions={0} caption={1} />
+      <CompactHeroSkeleton title={[3, 2]} text={[4, 2]} />
       <Section>
-        <Heading />
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:gap-x-16">
-          <Block className="aspect-[3/2]" />
-          <Block className="aspect-[3/2]" />
+          <PlanBlock className="max-w-[460px]" />
+          <PlanBlock className="max-w-[460px]" />
         </div>
       </Section>
     </>
@@ -360,7 +371,7 @@ const pages: Record<string, () => React.ReactNode> = {
   ),
   "/contact": () => (
     <>
-      <CompactHeroSkeleton eyebrow title={[2, 1]} text={[2, 1]} />
+      <CompactHeroSkeleton title={[2, 1]} text={[2, 1]} />
       <TwoColumns>
         <div className="lg:col-span-4">
           <Lines className="type-sub mb-6 max-w-[10ch]" />
@@ -405,13 +416,16 @@ const details: [prefix: string, page: () => React.ReactNode][] = [
     "/spaces/",
     () => (
       <>
-        <EditorialHeroSkeleton title={1} text={2} />
+        <CompactHeroSkeleton text={[3, 2]} action />
         <Section>
-          <div className="grid gap-10 md:grid-cols-2 lg:gap-32">
-            <Repeat count={2}>
-              <Lines className="type-sub max-w-[16ch]" />
-              <Lines count={4} className="mt-3 max-w-[56ch]" />
-            </Repeat>
+          <Heading />
+          <div className="grid items-start gap-8 md:grid-cols-2 lg:gap-16">
+            <PlanBlock className="mx-auto max-w-[560px]" />
+            <div className="divide-y divide-line border-y border-line">
+              <Repeat count={9}>
+                <Lines className="py-4" />
+              </Repeat>
+            </div>
           </div>
         </Section>
       </>
@@ -421,7 +435,7 @@ const details: [prefix: string, page: () => React.ReactNode][] = [
     "/products/",
     () => (
       <>
-        <CompactHeroSkeleton eyebrow title={[2, 1]} text={[2, 1]} />
+        <CompactHeroSkeleton title={[2, 1]} text={[2, 1]} />
         <DetailWithForm />
       </>
     ),

@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
-    deviceSizes: [400, 800, 1200], // keep in step with scripts/optimize-images.mjs
+    deviceSizes: [400, 800, 1200, 1600], // keep in step with scripts/optimize-images.mjs
     imageSizes: [],
   },
 };

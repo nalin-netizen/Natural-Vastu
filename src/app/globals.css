@@ -9,15 +9,17 @@
 
   --color-teal: #125d60;
   --color-teal-deep: #173c3b;
-  --color-ivory: #f8f7f3;
-  --color-stone: #eae7df;
-  --color-ink: #202824;
+  --color-ivory: #f8f6ef;
+  --color-sand: #e8e0d2;
+  --color-brass: #b39a68;
+  --color-brass-deep: #84693a;
+  --color-ink: #252b26;
   --color-muted: #626a65;
-  --color-line: #e0e2dc;
+  --color-line: #dddcd4;
   --color-field: #868e88;
   --color-on-teal: #d5e2de;
   --color-error: #a32b1e;
-  --color-skeleton: #eaece7;
+  --color-skeleton: #e9e6dc;
 
   --radius-base: 3px;
   --shadow-*: initial;
@@ -82,21 +84,21 @@
 
 /* Type scale. Every heading uses one of these; no other font sizes for headings. */
 @utility type-hero {
-  font-size: clamp(2.25rem, 1.5rem + 2.3vw, 4.125rem);
+  font-size: clamp(2.375rem, 1.6rem + 2.7vw, 4.25rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 600;
 }
 
 @utility type-page {
-  font-size: clamp(2rem, 1.45rem + 1.6vw, 3.25rem);
+  font-size: clamp(2.125rem, 1.5rem + 1.9vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: -0.022em;
   font-weight: 600;
 }
 
 @utility type-section {
-  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.5rem);
+  font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.625rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -147,8 +149,9 @@
  * Surfaces. Each tone sets a divider colour that stays visible on it. Neighbouring sections
  * get a rule only when they share a tone; otherwise the change of background separates them.
  */
-[data-tone="stone"] {
-  --color-line: #d2cec2;
+[data-tone="sand"] {
+  --color-line: #cfc5b2;
+  --color-muted: #555c57;
 }
 
 [data-tone="teal"] {

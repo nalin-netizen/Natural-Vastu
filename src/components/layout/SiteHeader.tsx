@@ -56,10 +56,10 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-header border-b border-line bg-white">
       <Container className="flex h-16 items-center justify-between gap-6 lg:h-19">
-        <Logo className="h-12 lg:h-14" />
+        <Logo className="h-13 lg:h-16" />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-8">
+          <ul className="flex items-center gap-5 xl:gap-8">
             {navigation.map((item) => {
               const active = isCurrent(item);
               if (item.hasServicesDropdown) {
@@ -181,7 +181,7 @@ export function SiteHeader() {
         }}
       >
         <Container className="flex h-16 items-center justify-between border-b border-line bg-white">
-          <Logo className="h-12" />
+          <Logo className="h-13" />
           <button
             type="button"
             className={iconButton}

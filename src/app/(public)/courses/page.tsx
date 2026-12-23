@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
 import { CourseComparison } from "@/components/learning/CourseComparison";
-import { DirectionExplorer } from "@/components/learning/DirectionExplorer";
-import { PanchTatvaExplorer } from "@/components/learning/PanchTatvaExplorer";
+import { CompassExplorer } from "@/components/learning/CompassExplorer";
+import { PanchTatva } from "@/components/learning/PanchTatva";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -18,8 +18,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Learn Vastu Shastra and Astrology with Ajay Gaurh in Kanpur or online. Compare Beginner, Advance and Professional tracks with transparent modules and fees.",
   path: "/courses",
-  image: "/images/course-vastu-study.jpg",
-  imageAlt: "Vastu Shastra and Astrology course materials and brass compass",
+  image: "/images/jantar-mantar-marble.jpg",
+  imageAlt: "Marble scales of an astronomical instrument at Jantar Mantar, Jaipur",
 });
 
 const courseFaqs = [
@@ -50,15 +50,14 @@ export default function CoursesPage() {
     <>
       <JsonLd data={faqPageSchema(courseFaqs, "/courses")} />
       <EditorialHero
-        eyebrow="Learning and Mentorship"
         title="Knowledge that brings understanding."
-        description={`${settings.founder_name} has taught Vastu Shastra and Astrology for over eight years across offline and online classrooms, using worked layouts and real charts.`}
+        description={`${settings.founder_name} has taught Vastu Shastra and Astrology for over eight years in Kanpur and online.`}
         breadcrumbs={[{ label: "Learning" }]}
         image={{
-          src: "/images/course-vastu-study.jpg",
-          alt: "Vastu course workbook, architectural plans and brass compass",
+          src: "/images/jantar-mantar-marble.jpg",
+          alt: "Marble scales of an astronomical instrument at Jantar Mantar, Jaipur",
         }}
-        caption="Beginner (4 modules), Advance (8 modules) and Professional (12 modules) tracks."
+        caption="Jantar Mantar, Jaipur, where directions and the sky were studied by observation. Illustrative photograph."
       >
         <LinkButton href="/contact">Ask about upcoming batches</LinkButton>
         <LinkButton href="#basics" variant="secondary">
@@ -69,15 +68,14 @@ export default function CoursesPage() {
       <Section>
         <SectionHeading
           title="Vastu Professional Courses"
-          description="Transparent duration, hours, study kits and course fees directly from the official program syllabus."
+          description="Three levels compared by modules, hours, study kit and fee."
         />
         <CourseComparison />
       </Section>
 
       <Section tone="ivory">
         <SectionHeading
-          title="Programs and mentorship"
-          description="Explore each structured syllabus and submit an enrolment enquiry."
+          title="Programmes"
         />
         <ul className="grid border-y border-line max-md:divide-y max-md:divide-line md:grid-cols-2 md:divide-x md:divide-line">
           {listCourses().map((course) => (
@@ -95,13 +93,13 @@ export default function CoursesPage() {
 
       <Section id="basics">
         <SectionHeading
-          title="Eight directions and the five elements"
-          description="These are traditional Vastu associations shared for general learning rather than scientifically established predictions."
+          title="Begin with the eight directions"
+          description="Traditional associations shared for general learning, not scientific predictions."
         />
-        <DirectionExplorer />
+        <CompassExplorer action={{ href: "/book-consultation", label: "Discuss your floor plan" }} />
         <div className="mt-12 lg:mt-16">
           <h3 className="type-sub mb-6">Panch Tatva, the five elements</h3>
-          <PanchTatvaExplorer />
+          <PanchTatva />
         </div>
       </Section>
 

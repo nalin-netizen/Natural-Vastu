@@ -1,122 +1,119 @@
+/** Position in the 3×3 plan grid, north at the top. The centre belongs to the Brahmasthan. */
+export type DirectionId = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
+export type ZoneId = DirectionId | "centre";
+
 export interface DirectionZone {
-  id:
-    | "north"
-    | "north-east"
-    | "east"
-    | "south-east"
-    | "south"
-    | "south-west"
-    | "west"
-    | "north-west";
+  id: DirectionId;
   label: string;
   shortLabel: string;
+  sanskrit: string;
   degrees: number;
+  /** Ashta Dikpala, the traditional guardian of the direction. */
+  guardian: string;
+  association: string;
   traditionalFocus: string;
   spatialGuidance: string;
-  architecturalNote: string;
-  /** SVG 3x3 mandala grid coordinates [col 0..2, row 0..2] */
-  gridCell: [number, number];
 }
 
 /**
- * Eight cardinal and ordinal directions used in traditional Vastu floor-plan assessments.
- * Tone is educational and architectural without fear-based language or unverified guarantees.
+ * Eight directions used in traditional Vastu plan reading. Associations differ between schools, so
+ * this text is educational and awaits approval by the consultant (docs/redesign-v20/REPORT.md).
  */
 export const DIRECTION_ZONES: readonly DirectionZone[] = [
   {
-    id: "north",
+    id: "n",
     label: "North",
     shortLabel: "N",
+    sanskrit: "Uttara",
     degrees: 0,
-    traditionalFocus: "Clear circulation & workspace orientation",
+    guardian: "Kubera",
+    association: "Water (Jal)",
+    traditionalFocus: "Openings, movement and places of work",
     spatialGuidance:
-      "Traditionally reviewed for natural indirect daylight, uncluttered entry transitions, and active workspaces or study desks.",
-    architecturalNote:
-      "Benefits from balanced window openings and lighter tonal finishes.",
-    gridCell: [1, 0],
+      "Traditionally kept light and uncluttered. Study desks, workspaces and larger openings are often considered here.",
   },
   {
-    id: "north-east",
+    id: "ne",
     label: "North-East",
     shortLabel: "NE",
+    sanskrit: "Ishanya",
     degrees: 45,
-    traditionalFocus: "Morning light & quiet contemplative spaces",
+    guardian: "Ishana",
+    association: "Water (Jal)",
+    traditionalFocus: "Prayer, study and quiet",
     spatialGuidance:
-      "Conventional Vastu layouts prioritize openness, calm circulation, prayer corners, or quiet reading zones toward the north-east.",
-    architecturalNote:
-      "Avoids heavy vertical storage where natural morning sun enters cleanly.",
-    gridCell: [2, 0],
+      "Associated with the first light of day. A prayer corner, a reading place or simply open space is traditionally preferred to heavy storage.",
   },
   {
-    id: "east",
+    id: "e",
     label: "East",
     shortLabel: "E",
+    sanskrit: "Purva",
     degrees: 90,
-    traditionalFocus: "Sunrise exposure & primary welcoming zones",
+    guardian: "Indra",
+    association: "The rising sun",
+    traditionalFocus: "Arrival, morning light and gathering",
     spatialGuidance:
-      "Evaluated carefully for living spaces, dining areas, and entrances that receive gentle early-morning light and fresh ventilation.",
-    architecturalNote:
-      "Suited to open verandas, large glazing, and natural breathable materials.",
-    gridCell: [2, 1],
+      "Entrances, living rooms and dining areas that receive morning light are commonly reviewed in this direction.",
   },
   {
-    id: "south-east",
+    id: "se",
     label: "South-East",
     shortLabel: "SE",
+    sanskrit: "Agneya",
     degrees: 135,
-    traditionalFocus: "Thermal activity, kitchen & utility zones",
+    guardian: "Agni",
+    association: "Fire (Agni)",
+    traditionalFocus: "Cooking, heat and electrical activity",
     spatialGuidance:
-      "Traditionally aligned with kitchens, electrical distribution panels, and active domestic utility areas that generate heat.",
-    architecturalNote:
-      "Paired with warm natural tones, structured ventilation, and safe task lighting.",
-    gridCell: [2, 2],
+      "The traditional place of the kitchen. Electrical panels and equipment that gives off heat are also studied here.",
   },
   {
-    id: "south",
+    id: "s",
     label: "South",
     shortLabel: "S",
+    sanskrit: "Dakshina",
     degrees: 180,
-    traditionalFocus: "Thermal mass, shaded walls & rest zones",
+    guardian: "Yama",
+    association: "The midday sun",
+    traditionalFocus: "Rest and settled rooms",
     spatialGuidance:
-      "Assessed for bedroom placement, deeper structural walls, and balanced shading strategies against intense afternoon solar gain.",
-    architecturalNote:
-      "Responds well to solid masonry proportions and earthier interior palettes.",
-    gridCell: [1, 2],
+      "Often considered for bedrooms and quieter rooms, with attention to shade from the strong midday sun.",
   },
   {
-    id: "south-west",
+    id: "sw",
     label: "South-West",
     shortLabel: "SW",
+    sanskrit: "Nairutya",
     degrees: 225,
-    traditionalFocus: "Grounded primary rooms & stability",
+    guardian: "Nirriti",
+    association: "Earth (Prithvi)",
+    traditionalFocus: "Stability and weight",
     spatialGuidance:
-      "Traditionally reserved for primary bedrooms, key executive desks, or archival storage where grounded quiet is desired.",
-    architecturalNote:
-      "Uses measured solid massing, natural timber, and restrained window glazing.",
-    gridCell: [0, 2],
+      "Traditionally reserved for the main bedroom, the owner's desk or heavier storage, where a settled place is wanted.",
   },
   {
-    id: "west",
+    id: "w",
     label: "West",
     shortLabel: "W",
+    sanskrit: "Paschima",
     degrees: 270,
-    traditionalFocus: "Evening transition, dining & study zones",
+    guardian: "Varuna",
+    association: "The setting sun",
+    traditionalFocus: "Dining, study and the close of day",
     spatialGuidance:
-      "Evaluated alongside late-day solar angles for dining rooms, secondary bedrooms, or structured household storage.",
-    architecturalNote:
-      "Often buffered with exterior louvers, overhangs, or courtyard planting.",
-    gridCell: [0, 1],
+      "Dining rooms, children's rooms and household storage are commonly reviewed here, alongside late-afternoon light.",
   },
   {
-    id: "north-west",
+    id: "nw",
     label: "North-West",
     shortLabel: "NW",
+    sanskrit: "Vayavya",
     degrees: 315,
-    traditionalFocus: "Ventilation flow & guest or movement areas",
+    guardian: "Vayu",
+    association: "Air (Vayu)",
+    traditionalFocus: "Air, guests and things that move on",
     spatialGuidance:
-      "Traditionally associated with cross-ventilation patterns, guest suites, utility movement, or finished-goods dispatch in workspaces.",
-    architecturalNote:
-      "Supports adaptable room functions and uncluttered doorway clearances.",
-    gridCell: [0, 0],
+      "Associated with movement. Guest rooms, ventilation and, in workplaces, goods ready for dispatch are often placed here.",
   },
-] as const;
+];

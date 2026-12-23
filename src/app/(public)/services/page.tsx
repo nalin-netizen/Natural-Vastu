@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ImmersiveHero } from "@/components/heroes/ImmersiveHero";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ServiceVisual } from "@/components/services/ServiceVisual";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { ProcessSteps } from "@/components/shared/ProcessSteps";
 import { LinkButton, LinkCue, TextLink } from "@/components/ui/Button";
 import { Section, SectionHeading, SplitSection } from "@/components/ui/Layout";
-import { Photo } from "@/components/ui/Photo";
 import { listFaqs, listPropertySegments, listServices } from "@/data/static-site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { faqPageSchema } from "@/lib/seo/structured-data";
@@ -17,8 +17,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Explore Natural Vastu's consultation services in Kanpur, including Vastu visits, Vastu Dosh Nivaran, Energy Vastu, Colour Vastu and personalized remedies.",
   path: "/services",
-  image: "/images/service-vastu-visit.jpg",
-  imageAlt: "Architectural floor plan, brass compass and Vastu consultation tools",
+  image: "/images/antique-compass-dial.jpg",
+  imageAlt: "Antique compass dial marked with the eight directions",
 });
 
 const selectionGuide = [
@@ -26,19 +26,19 @@ const selectionGuide = [
     situation: "Buying a plot, building new, or renovating",
     recommendation: "Vastu Visit",
     href: "/services/vastu-visit",
-    note: "Verify compass bearings, functional layout and entry zoning before walls are set.",
+    note: "Directions, rooms and entrances can be considered before walls are fixed.",
   },
   {
     situation: "Completed apartment or rented workplace",
     recommendation: "Vastu Dosh Nivaran or Colour Vastu",
     href: "/services/vastu-dosh-nivaran",
-    note: "Focus on non-structural placement, directional strips and tonal alignment.",
+    note: "Use of rooms, placement and colour, without structural change.",
   },
   {
-    situation: "Detailed subtle assessment or industrial factory",
-    recommendation: "Energy Vastu or Advanced Remedies",
-    href: "/services/energy-vastu",
-    note: "Individualized evaluation of zone energy, geopathic stress factors and remedies.",
+    situation: "Complex plan, factory or fixed constraints",
+    recommendation: "Advanced Remedies",
+    href: "/services/advanced-remedies",
+    note: "A closer individual reading where the obvious change is not possible.",
   },
 ];
 
@@ -51,14 +51,13 @@ export default function ServicesIndexPage() {
     <>
       <JsonLd data={faqPageSchema(visibleFaqs, "/services")} />
       <ImmersiveHero
-        eyebrow="Natural Vastu Services"
-        title="Thoughtful guidance for every space."
-        description="Six structured Vastu consultancy services tailored to residential homes, commercial workplaces, industrial sites and plots."
-        breadcrumbs={[{ label: "Expertise" }]}
+        title="Traditional knowledge. Personalized guidance."
+        description="Six Vastu services for homes, workplaces, industry and land. Each begins with your floor plan and its true direction."
+        breadcrumbs={[{ label: "Vastu Services" }]}
         image={{
-          src: "/images/service-vastu-visit.jpg",
-          alt: "Architectural plan, compass and scale study on a consultation desk",
-          imageClassName: "object-[75%_50%]",
+          src: "/images/antique-compass-dial.jpg",
+          alt: "Antique compass dial marked with the eight directions",
+          imageClassName: "object-[50%_45%]",
         }}
       >
         <LinkButton href="/book-consultation" variant="inverse">
@@ -71,8 +70,8 @@ export default function ServicesIndexPage() {
 
       <Section>
         <SectionHeading
-          title="Six areas of practice"
-          description="Open a service for its method, what to prepare and what you receive."
+          title="Six Vastu services"
+          description="Open a service to see its method, what to prepare and what to expect."
         />
         <ol className="border-t border-line">
           {services.map((service) => (
@@ -81,14 +80,13 @@ export default function ServicesIndexPage() {
                 href={`/services/${service.slug}`}
                 className="group grid gap-x-10 gap-y-5 py-7 md:grid-cols-12 md:items-center"
               >
-                <Photo
-                  src={service.image_url}
-                  alt={service.title}
+                <ServiceVisual
+                  slug={service.slug}
                   sizes="(min-width: 768px) 25vw, 100vw"
-                  className="aspect-[3/2] md:order-last md:col-span-3 md:aspect-[4/3]"
+                  className="aspect-[4/3] md:order-last md:col-span-3 md:aspect-square"
                 />
                 <div className="flex items-baseline gap-5 md:col-span-4">
-                  <span className="text-sm font-medium text-muted tabular-nums">
+                  <span className="text-sm font-medium text-brass-deep tabular-nums">
                     {service.number_label}
                   </span>
                   <h3 className="type-sub transition-colors group-hover:text-teal">
@@ -117,8 +115,8 @@ export default function ServicesIndexPage() {
 
       <Section tone="ivory">
         <SectionHeading
-          title="How to decide where to start"
-          description="If you are unsure which service fits your building, we help clarify scope on a brief initial call."
+          title="Where to begin"
+          description="If you are unsure, call us and describe your property."
         />
         <div className="grid border-y border-line max-md:divide-y max-md:divide-line md:grid-cols-3 md:divide-x md:divide-line">
           {selectionGuide.map((item) => (
@@ -150,7 +148,7 @@ export default function ServicesIndexPage() {
 
       <Section>
         <SectionHeading
-          title="How a consultation progresses"
+          title="How a consultation works"
         />
         <ProcessSteps />
       </Section>
