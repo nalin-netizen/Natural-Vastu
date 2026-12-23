@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InsightsShareActions } from "@/components/insights/InsightsShareActions";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,6 +9,8 @@ import { TextLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Layout";
 import { Photo } from "@/components/ui/Photo";
 import { getArticleBySlug, listArticles } from "@/data/static-site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { articleSchema } from "@/lib/seo/structured-data";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,17 +23,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getArticleBySlug((await params).slug);
   if (!article) return { title: "Article not found" };
-  return {
-    title: article.title,
+  return buildPageMetadata({
+    title: `${article.title} | Natural Vastu`,
     description: article.excerpt,
-    alternates: { canonical: `/insights/${article.slug}` },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.excerpt,
-      images: [article.cover_image_url],
-    },
-  };
+    path: `/insights/${article.slug}`,
+    image: article.cover_image_url,
+    imageAlt: article.title,
+    type: "article",
+    publishedTime: article.published_at,
+    modifiedTime: article.updated_at,
+    authors: [article.author_name],
+  });
 }
 
 export default async function ArticleDetailPage({ params }: Props) {
@@ -50,26 +53,16 @@ export default async function ArticleDetailPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: article.title,
-          description: article.excerpt,
-          author: { "@type": "Person", name: article.author_name },
-          publisher: { "@type": "Organization", name: "Natural Vastu" },
-          datePublished: article.published_at || article.created_at,
-        }}
-      />
+      <JsonLd data={articleSchema(article)} />
 
-      <article className="bg-white">
-        <div className="border-b border-line bg-ivory">
-          <Container className="pt-5 pb-10 lg:pt-7 lg:pb-14">
+      <article data-tone="white" className="bg-white">
+        <div className="bg-ivory">
+          <Container className="pt-5 pb-10 lg:pt-6 lg:pb-14">
             <Breadcrumbs items={[{ label: "Insights", href: "/insights" }, { label: article.title }]} />
-            <div className="mx-auto mt-8 max-w-[740px] lg:mt-10">
+            <div className="mx-auto mt-8 max-w-[720px] lg:mt-10">
               <p className="eyebrow text-teal">{article.category_name}</p>
               <h1 className="type-page mt-2">{article.title}</h1>
-              <p className="mt-4 text-lg text-muted">{article.excerpt}</p>
+              <p className="mt-4 text-muted md:text-[1.0625rem]">{article.excerpt}</p>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
                 <p className="type-caption text-muted">
                   Written by <strong className="font-semibold text-ink">{article.author_name}</strong>
@@ -86,22 +79,21 @@ export default async function ArticleDetailPage({ params }: Props) {
           </Container>
         </div>
 
-        <Container className="py-10 lg:py-14">
+        <Container className="py-10 lg:py-16">
           <Photo
             src={article.cover_image_url}
             alt={article.title}
             priority
-            sizes="(min-width: 1024px) 920px, 100vw"
-            className="mx-auto aspect-[16/9] max-w-[920px] border border-line"
+            sizes="(min-width: 1024px) 960px, 100vw"
+            className="mx-auto aspect-[3/2] max-w-[960px] md:aspect-[16/9]"
           />
 
-          <div className="mx-auto mt-10 max-w-[720px] space-y-6 text-[1.0625rem] leading-[1.8] text-ink">
+          <div className="mx-auto mt-10 max-w-[720px] space-y-6 text-[1.0625rem] leading-[1.7] lg:mt-12">
             {paragraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
 
-            {/* Educational spatial diagram callout */}
-            <aside className="my-10 border border-line bg-ivory p-6">
+            <aside className="my-10 rounded-base bg-ivory p-6 md:p-8">
               <div className="grid items-center gap-6 sm:grid-cols-12">
                 <svg
                   viewBox="0 0 120 120"
@@ -114,18 +106,44 @@ export default async function ArticleDetailPage({ params }: Props) {
                   <circle cx="60" cy="60" r="10" stroke="currentColor" strokeWidth="1.25" />
                 </svg>
                 <div className="sm:col-span-9">
-                  <p className="eyebrow text-teal">Directional Context</p>
-                  <p className="type-small mt-1 text-muted">
+                  <h2 className="type-item">Applying this to your property</h2>
+                  <p className="type-small mt-2 text-muted">
                     Every article introduces general Vastu principles. In practice, natural daylight,
                     structural geometry and compass bearings are evaluated specifically for your
                     property plan.
                   </p>
                   <TextLink href="/courses#basics" className="mt-3">
-                    Explore interactive compass diagram
+                    Explore the eight directions
                   </TextLink>
                 </div>
               </div>
             </aside>
+
+            <div className="border-t border-line pt-6">
+              <p className="type-small text-muted">
+                Related consultation service:{" "}
+                <Link
+                  href="/services/vastu-visit"
+                  className="font-semibold text-teal underline underline-offset-4"
+                >
+                  Vastu Visit
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="/services/vastu-dosh-nivaran"
+                  className="font-semibold text-teal underline underline-offset-4"
+                >
+                  Vastu Dosh Nivaran
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="/about/ajay-gaurh"
+                  className="font-semibold text-teal underline underline-offset-4"
+                >
+                  About Ajay Gaurh
+                </Link>
+              </p>
+            </div>
 
             <p className="type-caption border-t border-line pt-6 text-muted">
               Vastu Shastra and Astrology are traditional advisory disciplines. Articles are for
@@ -136,19 +154,31 @@ export default async function ArticleDetailPage({ params }: Props) {
         </Container>
       </article>
 
-      <Section tone="stone">
+      <Section tone="ivory">
         <h2 className="type-section">Continue reading</h2>
-        <ul className="mt-8 grid gap-8 md:grid-cols-2 lg:gap-12">
+        <ul className="mt-8 grid gap-8 md:grid-cols-2 lg:mt-10 lg:gap-16">
           {related.map((item) => (
-            <li key={item.id} className="border border-line bg-white p-6">
-              <p className="eyebrow text-teal">
-                {item.category_name} · {item.reading_time_minutes} min read
-              </p>
-              <h3 className="type-item mt-2">{item.title}</h3>
-              <p className="type-small mt-2 text-muted">{item.excerpt}</p>
-              <TextLink href={`/insights/${item.slug}`} className="mt-5">
-                Read article
-              </TextLink>
+            <li key={item.id}>
+              <Link
+                href={`/insights/${item.slug}`}
+                className="group grid grid-cols-[6rem_1fr] items-start gap-4 lg:grid-cols-[12rem_1fr] lg:gap-6"
+              >
+                <Photo
+                  src={item.cover_image_url}
+                  alt=""
+                  sizes="192px"
+                  className="aspect-square lg:aspect-[4/3]"
+                />
+                <div>
+                  <p className="type-caption text-muted">
+                    {item.category_name} · {item.reading_time_minutes} min read
+                  </p>
+                  <h3 className="type-item mt-1 transition-colors group-hover:text-teal">
+                    {item.title}
+                  </h3>
+                  <p className="type-small mt-2 text-muted max-lg:hidden">{item.excerpt}</p>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>

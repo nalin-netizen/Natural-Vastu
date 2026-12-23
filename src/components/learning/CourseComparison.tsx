@@ -61,7 +61,7 @@ export function CourseComparison() {
         case studies and practical site analysis.
       </p>
 
-      <h3 className="type-sub mt-12 mb-5">What each course adds</h3>
+      <h3 className="type-sub mt-12 mb-6">What each course adds</h3>
       <Accordion
         name="curriculum"
         items={COURSE_TIERS.map((tier) => ({

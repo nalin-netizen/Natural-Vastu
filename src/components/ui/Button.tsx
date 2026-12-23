@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "inverse" | "inverse-outline";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-base px-6 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-55";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-base px-6 text-sm font-semibold transition-[color,background-color,border-color,transform] active:translate-y-px aria-disabled:cursor-default aria-disabled:opacity-85";
 
 const variants: Record<Variant, string> = {
   primary: "bg-teal text-white hover:bg-teal-deep",
@@ -24,13 +24,16 @@ interface LinkProps {
   children: React.ReactNode;
 }
 
+export const buttonClasses = (variant: Variant = "primary", className?: string) =>
+  cn(base, variants[variant], className);
+
 export function LinkButton({
   href,
   variant = "primary",
   className,
   children,
 }: LinkProps & { variant?: Variant }) {
-  const classes = cn(base, variants[variant], className);
+  const classes = buttonClasses(variant, className);
   return isInternal(href) ? (
     <Link href={href} className={classes}>
       {children}
@@ -42,18 +45,45 @@ export function LinkButton({
   );
 }
 
+/** Both labels share one grid cell, so the button keeps its width. It stays focusable while busy. */
 export function SubmitButton({
   loading,
+  loadingLabel,
   children,
 }: {
   loading: boolean;
+  loadingLabel: string;
   children: React.ReactNode;
 }) {
   return (
-    <button type="submit" disabled={loading} className={cn(base, variants.primary, "w-full sm:w-auto")}>
-      {loading && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
-      {loading ? "Sending" : children}
+    <button
+      type="submit"
+      aria-disabled={loading}
+      className={buttonClasses("primary", "w-full sm:w-auto")}
+    >
+      <span className="grid place-items-center *:[grid-area:1/1]">
+        <span className={cn(loading && "invisible")}>{children}</span>
+        <span className={cn("inline-flex items-center gap-2", !loading && "invisible")}>
+          <LoaderCircle className={cn("size-4", loading && "animate-spin")} aria-hidden="true" />
+          {loadingLabel}
+        </span>
+      </span>
     </button>
+  );
+}
+
+/** Link-styled label for use inside a larger link that carries the `group` class. */
+export function LinkCue({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2 text-sm font-semibold text-teal", className)}>
+      <span className="underline decoration-teal/35 underline-offset-[6px] transition-colors group-hover:decoration-current">
+        {children}
+      </span>
+      <ArrowRight
+        className="size-4 shrink-0 transition-transform group-hover:translate-x-1"
+        aria-hidden="true"
+      />
+    </span>
   );
 }
 

@@ -7,16 +7,52 @@ import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { ProcessSteps } from "@/components/shared/ProcessSteps";
 import { ProductList } from "@/components/shared/ProductList";
 import { Accordion } from "@/components/ui/Accordion";
-import { LinkButton } from "@/components/ui/Button";
+import { LinkButton, TextLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Layout";
 import {
   getServiceBySlug,
   getWebsiteSettings,
+  listArticles,
   listProducts,
   listServices,
 } from "@/data/static-site";
 import { SERVICE_DEEP_DETAILS } from "@/data/vastu-service-details";
 import { contact } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { serviceSchema } from "@/lib/seo/structured-data";
+
+const SERVICE_SEO: Record<string, { title: string; description: string }> = {
+  "vastu-visit": {
+    title: "Vastu Home & Site Visit Consultation | Natural Vastu",
+    description:
+      "Book an on-site Vastu Visit in Kanpur and across India for residential, commercial or industrial properties with compass degree and floor-plan mapping.",
+  },
+  "vastu-dosh-nivaran": {
+    title: "Vastu Dosh Nivaran & Non-Demolition Remedies | Natural Vastu",
+    description:
+      "Non-demolition Vastu Dosh Nivaran for completed homes, flats and workplaces. Personalized directional guidance without unnecessary structural changes.",
+  },
+  "vastu-products": {
+    title: "Authentic Vastu Products & Placement Advice | Natural Vastu",
+    description:
+      "Explore Vastu yantras, brass pyramids and correction strips supplied on enquiry with floor-plan placement guidance from Natural Vastu in Kanpur.",
+  },
+  "energy-vastu": {
+    title: "Energy Vastu Consultation & Spatial Balance | Natural Vastu",
+    description:
+      "Traditional Energy Vastu evaluation studying subtle zone alignment, directional balance and practical spatial adjustments for homes and workplaces.",
+  },
+  "colour-vastu": {
+    title: "Colour Vastu Consultation & Wall Guidance | Natural Vastu",
+    description:
+      "Direction-aligned Colour Vastu consultation for residential interiors and offices, pairing traditional elemental palettes with practical interior use.",
+  },
+  "advanced-remedies": {
+    title: "Advanced Vastu Remedies & Layout Guidance | Natural Vastu",
+    description:
+      "Individualized non-structural Vastu adjustments combining directional study, elemental balancing and traditional tools tailored to your floor plan.",
+  },
+};
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,11 +65,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getServiceBySlug((await params).slug);
   if (!service) return { title: "Service not found" };
-  return {
-    title: service.title,
-    description: service.overview,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+  const seo = SERVICE_SEO[service.slug];
+  return buildPageMetadata({
+    title: seo?.title ?? service.title,
+    description: seo?.description ?? service.overview,
+    path: `/services/${service.slug}`,
+    image: service.image_url,
+    imageAlt: service.title,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -43,20 +82,12 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   const settings = getWebsiteSettings();
   const others = listServices().filter((item) => item.id !== service.id);
+  const relatedArticles = listArticles({ limit: 2 });
   const bookHref = `/book-consultation?service=${encodeURIComponent(service.title)}`;
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: service.title,
-          description: service.overview,
-          provider: { "@type": "ProfessionalService", name: settings.company_name },
-          areaServed: "India",
-        }}
-      />
+      <JsonLd data={serviceSchema(service)} />
 
       <EditorialHero
         eyebrow={`Service ${service.number_label}`}
@@ -64,23 +95,18 @@ export default async function ServiceDetailPage({ params }: Props) {
         description={service.overview}
         breadcrumbs={[{ label: "Expertise", href: "/services" }, { label: service.title }]}
         image={{ src: service.image_url, alt: service.title }}
-        caption={service.short_description}
       >
         <LinkButton href={bookHref}>Book this service</LinkButton>
-        <LinkButton href={contact.phoneHref} variant="secondary">
-          Call {settings.phone_primary}
-        </LinkButton>
       </EditorialHero>
 
-      <Section tone="white" className="border-b border-line">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-12 lg:col-span-8">
             <section>
-              <p className="eyebrow mb-2 text-teal">Consultation Methodology</p>
               <h2 className="type-sub">How this assessment is carried out</h2>
-              <ol className="mt-5 border-t border-line">
+              <ol className="mt-6 border-t border-line">
                 {detail.methodology.map((step, index) => (
-                  <li key={step} className="flex gap-5 border-b border-line py-4">
+                  <li key={step} className="flex gap-4 border-b border-line py-4">
                     <span className="w-6 shrink-0 font-semibold text-teal tabular-nums">
                       0{index + 1}
                     </span>
@@ -101,7 +127,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
             <section>
               <h2 className="type-sub">Traditional Vastu concepts involved</h2>
-              <div className="mt-5">
+              <div className="mt-6">
                 <Accordion
                   name="principles"
                   items={detail.traditionalConcepts.map((concept) => ({
@@ -116,11 +142,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             {service.subcategories && (
               <section>
                 <h2 className="type-sub">Focus areas included</h2>
-                <ul className="type-small mt-4 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-x-12 border-t border-line sm:grid-cols-2">
                   {service.subcategories.map((item) => (
                     <li
                       key={item.id}
-                      className="border border-line bg-ivory px-4 py-3 font-medium text-ink"
+                      className="type-small border-b border-line py-3.5 font-medium"
                     >
                       {item.title}
                     </li>
@@ -131,9 +157,8 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="border border-line bg-ivory p-6 lg:sticky lg:top-28">
-              <p className="eyebrow text-teal">Scope Summary</p>
-              <h2 className="mt-4 font-semibold">Intended for</h2>
+            <div className="rounded-base bg-ivory p-6 lg:sticky lg:top-28 lg:p-8">
+              <h2 className="font-semibold">Intended for</h2>
               <p className="type-small mt-1.5 text-muted">{service.intended_audience}</p>
 
               <h2 className="mt-6 font-semibold">Helpful to prepare</h2>
@@ -146,7 +171,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <h2 className="mt-6 font-semibold">Consultation charges</h2>
               <p className="type-small mt-1.5 text-muted">{detail.pricingNote}</p>
 
-              <div className="mt-7 flex flex-col gap-3">
+              <div className="mt-8 flex flex-col gap-3">
                 <LinkButton href={bookHref}>Book {service.title}</LinkButton>
                 <LinkButton href={contact.phoneHref} variant="secondary">
                   Call {settings.phone_primary}
@@ -158,43 +183,56 @@ export default async function ServiceDetailPage({ params }: Props) {
       </Section>
 
       {service.slug === "vastu-products" ? (
-        <Section tone="stone" className="border-b border-line">
+        <Section tone="ivory">
           <SectionHeading title="Products supplied on enquiry" />
           <ProductList products={listProducts()} />
         </Section>
       ) : (
-        <Section tone="stone" className="border-b border-line">
+        <Section tone="ivory">
           <SectionHeading
-            eyebrow="Standard Process"
             title="How a consultation progresses"
           />
           <ProcessSteps />
         </Section>
       )}
 
-      <Section tone="ivory" className="lg:py-16">
-        <h2 className="type-sub">Explore other Natural Vastu services</h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Section>
+        <h2 className="type-sub">Other services</h2>
+        <ul className="mt-6 grid border-t border-line lg:grid-cols-5 lg:gap-x-8">
           {others.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className="max-lg:border-b max-lg:border-line">
               <Link
                 href={`/services/${item.slug}`}
-                className="flex items-center justify-between border border-line bg-white px-5 py-4 text-sm font-semibold transition-colors hover:border-teal hover:text-teal"
+                className="group flex items-baseline gap-4 py-4 lg:block lg:pt-5 lg:pb-0"
               >
-                <span>
-                  <span className="mr-2 text-muted tabular-nums">{item.number_label}</span>
+                <span className="type-caption text-muted tabular-nums">{item.number_label}</span>
+                <span className="block font-semibold transition-colors group-hover:text-teal lg:mt-1">
                   {item.title}
                 </span>
-                <span aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="type-caption mt-8 max-w-[80ch] text-muted">
+        <p className="type-caption mt-10 max-w-[80ch] text-muted">
           Vastu Shastra and Astrology are traditional advisory disciplines. Consultations complement
           personal decision-making and do not replace architectural, structural, legal or medical
           advice.
         </p>
+
+        <div className="mt-10 border-t border-line pt-8">
+          <h3 className="type-item">Related reading and guidance</h3>
+          <ul className="mt-4 grid gap-6 md:grid-cols-2">
+            {relatedArticles.map((article) => (
+              <li key={article.id} className="border-t border-line pt-4">
+                <p className="eyebrow text-teal">{article.category_name}</p>
+                <p className="mt-1 font-semibold text-ink">{article.title}</p>
+                <TextLink href={`/insights/${article.slug}`} className="mt-3">
+                  Read article
+                </TextLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <ConsultationCta href={bookHref} />

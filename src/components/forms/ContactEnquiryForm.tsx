@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
+import { ContactIdentityFields } from "@/components/forms/ContactFields";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { useEnquiry } from "@/components/forms/useEnquiry";
 import { ConsentField, HoneypotField, TextAreaField, TextField } from "@/components/ui/Field";
@@ -54,10 +55,7 @@ export function ContactEnquiryForm() {
     >
       <HoneypotField registration={register("website_hp")} />
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextField id="cf_name" label="Full name" autoComplete="name" error={errors.full_name} registration={register("full_name")} />
-        <TextField id="cf_phone" label="Mobile number" type="tel" autoComplete="tel" error={errors.mobile_number} registration={register("mobile_number")} />
-        <TextField id="cf_email" label="Email" type="email" autoComplete="email" optional error={errors.email} registration={register("email")} />
-        <TextField id="cf_city" label="City" autoComplete="address-level2" error={errors.city} registration={register("city")} />
+        <ContactIdentityFields prefix="cf_" register={register} errors={errors} />
       </div>
       <TextField id="cf_subject" label="Subject" error={errors.subject} registration={register("subject")} />
       <TextAreaField id="cf_message" label="Message" error={errors.message} registration={register("message")} />

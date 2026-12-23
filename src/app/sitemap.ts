@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { toCanonicalUrl } from "@/lib/seo/canonical";
 import {
   listArticles,
   listCaseStudies,
@@ -11,10 +11,11 @@ import {
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const SITE_LASTMOD = new Date("2026-12-23T00:00:00.000Z");
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
-    "",
+    "/",
     "/about",
     "/about/ajay-gaurh",
     "/services",
@@ -29,22 +30,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
     "/terms-and-conditions",
     "/disclaimer",
-  ];
-
-  const dynamicPaths = [
-    ...listServices().map((s) => `/services/${s.slug}`),
-    ...listPropertySegments().map((s) => `/spaces/${s.slug}`),
-    ...listProducts().map((p) => `/products/${p.slug}`),
-    ...listCourses().map((c) => `/courses/${c.slug}`),
-    ...listArticles().map((a) => `/insights/${a.slug}`),
-    ...listCaseStudies().map((c) => `/case-studies/${c.slug}`),
-  ];
-
-  const now = new Date("2026-12-22T00:00:00.000Z");
-  return [...staticRoutes, ...dynamicPaths].map((route) => ({
-    url: `${SITE_URL}${route}/`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : 0.8,
+  ].map((route) => ({
+    url: toCanonicalUrl(route),
+    lastModified: SITE_LASTMOD,
   }));
+
+  const dynamicEntries: MetadataRoute.Sitemap = [
+    ...listServices().map((s) => ({
+      url: toCanonicalUrl(`/services/${s.slug}`),
+      lastModified: new Date(s.updated_at || s.created_at),
+    })),
+    ...listPropertySegments().map((s) => ({
+      url: toCanonicalUrl(`/spaces/${s.slug}`),
+      lastModified: new Date(s.updated_at || s.created_at),
+    })),
+    ...listProducts().map((p) => ({
+      url: toCanonicalUrl(`/products/${p.slug}`),
+      lastModified: new Date(p.updated_at || p.created_at),
+    })),
+    ...listCourses().map((c) => ({
+      url: toCanonicalUrl(`/courses/${c.slug}`),
+      lastModified: new Date(c.updated_at || c.created_at),
+    })),
+    ...listArticles().map((a) => ({
+      url: toCanonicalUrl(`/insights/${a.slug}`),
+      lastModified: new Date(a.updated_at || a.published_at || a.created_at),
+    })),
+    ...listCaseStudies().map((c) => ({
+      url: toCanonicalUrl(`/case-studies/${c.slug}`),
+      lastModified: new Date(c.updated_at || c.created_at),
+    })),
+  ];
+
+  return [...staticRoutes, ...dynamicEntries];
 }

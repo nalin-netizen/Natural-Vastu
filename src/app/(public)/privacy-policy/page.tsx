@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/LegalPage";
 import { getWebsiteSettings } from "@/data/static-site";
 import { contact } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Natural Vastu collects, protects, and uses enquiry details and property documents.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy | Natural Vastu",
+  description:
+    "How Natural Vastu collects, protects and uses consultation enquiry details, floor plans and property photographs.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   const settings = getWebsiteSettings();

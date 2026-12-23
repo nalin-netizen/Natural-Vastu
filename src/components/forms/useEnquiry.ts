@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import {
   buildEnquiryMailto,
   buildEnquiryWhatsapp,
@@ -36,11 +37,22 @@ export function useEnquiry() {
       setError(result.error);
       return;
     }
+
+    const delivered = result.status === "sent";
+    if (delivered) {
+      // Trigger lead conversion events strictly after confirmed endpoint acceptance (no PII).
+      trackEvent("generate_lead", { enquiry_type: type });
+      if (type === "product") trackEvent("product_enquiry", { enquiry_type: type });
+      if (type === "course") trackEvent("course_enquiry", { enquiry_type: type });
+    } else {
+      trackEvent("consultation_handoff", { enquiry_type: type });
+    }
+
     const title = `${subject} (${reference})`;
     const lines = summary.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`);
     setOutcome({
       reference,
-      delivered: result.status === "sent",
+      delivered,
       mailto: buildEnquiryMailto(title, lines),
       whatsapp: buildEnquiryWhatsapp(title, lines),
     });

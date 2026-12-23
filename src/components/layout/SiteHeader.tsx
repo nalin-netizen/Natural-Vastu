@@ -14,10 +14,12 @@ import { cn } from "@/lib/utils";
 
 const iconButton = "-mr-3 inline-flex size-12 items-center justify-center lg:hidden";
 
+const menuLink =
+  "flex min-h-11 items-center gap-3 px-4 text-sm font-medium transition-colors hover:bg-ivory hover:text-teal";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDialogElement>(null);
-  const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const settings = getWebsiteSettings();
@@ -35,13 +37,6 @@ export function SiteHeader() {
     return () => desktop.removeEventListener("change", close);
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const isCurrent = (item: (typeof navigation)[number]) =>
     item.href === "/"
       ? pathname === "/"
@@ -52,24 +47,19 @@ export function SiteHeader() {
     setDropdownOpen(true);
   };
 
+  const closeMenu = () => setDropdownOpen(false);
+
   const scheduleClose = () => {
     closeTimer.current = setTimeout(() => setDropdownOpen(false), 140);
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-200",
-        scrolled
-          ? "border-line bg-white/97 backdrop-blur-md"
-          : "border-line/80 bg-white"
-      )}
-    >
+    <header className="sticky top-0 z-header border-b border-line bg-white">
       <Container className="flex h-16 items-center justify-between gap-6 lg:h-19">
-        <Logo className="h-11 max-w-[130px] lg:h-12 lg:max-w-[160px]" />
+        <Logo className="h-12 lg:h-14" />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-8">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {navigation.map((item) => {
               const active = isCurrent(item);
               if (item.hasServicesDropdown) {
@@ -79,6 +69,14 @@ export function SiteHeader() {
                     className="relative"
                     onMouseEnter={openMenu}
                     onMouseLeave={scheduleClose}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setDropdownOpen(false);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Escape" || !dropdownOpen) return;
+                      setDropdownOpen(false);
+                      event.currentTarget.querySelector("button")?.focus();
+                    }}
                   >
                     <div className="flex items-center gap-1">
                       <Link
@@ -94,12 +92,13 @@ export function SiteHeader() {
                       <button
                         type="button"
                         aria-expanded={dropdownOpen}
-                        aria-label="Toggle Expertise submenu"
+                        aria-controls="services-menu"
+                        aria-label="Show services"
                         onClick={() => setDropdownOpen((v) => !v)}
-                        className="inline-flex size-6 items-center justify-center rounded-base text-muted transition-colors hover:text-teal"
+                        className="-mr-2 inline-flex h-11 w-7 items-center justify-center rounded-base text-muted transition-colors hover:text-teal"
                       >
                         <ChevronDown
-                          className={cn("size-3.5 transition-transform duration-200", dropdownOpen && "rotate-180")}
+                          className={cn("size-4 transition-transform", dropdownOpen && "rotate-180")}
                           aria-hidden="true"
                         />
                       </button>
@@ -107,46 +106,33 @@ export function SiteHeader() {
 
                     {dropdownOpen && (
                       <div
-                        className="fade absolute top-full left-0 z-50 mt-0.5 w-80 border border-line bg-white p-2"
-                        onMouseEnter={openMenu}
-                        onMouseLeave={scheduleClose}
+                        id="services-menu"
+                        className="fade absolute top-full -left-4 z-overlay w-72 rounded-base border border-line bg-white py-2 shadow-overlay"
                       >
-                        <div className="border-b border-line px-3 py-2">
-                          <Link
-                            href="/services"
-                            onClick={() => setDropdownOpen(false)}
-                            className="flex items-center justify-between text-xs font-semibold tracking-wider text-teal uppercase"
-                          >
-                            All Vastu Services
-                            <ArrowRight className="size-3.5" aria-hidden="true" />
-                          </Link>
-                        </div>
-                        <ul className="py-1">
+                        <ul>
                           {services.map((service) => (
                             <li key={service.id}>
-                              <Link
-                                href={`/services/${service.slug}`}
-                                onClick={() => setDropdownOpen(false)}
-                                className="flex items-baseline gap-3 rounded-base px-3 py-2 text-sm transition-colors hover:bg-ivory hover:text-teal"
-                              >
-                                <span className="text-xs font-medium text-muted tabular-nums">
+                              <Link href={`/services/${service.slug}`} onClick={closeMenu} className={menuLink}>
+                                <span className="type-caption w-5 text-muted tabular-nums">
                                   {service.number_label}
                                 </span>
-                                <span className="font-medium">{service.title}</span>
+                                {service.title}
                               </Link>
                             </li>
                           ))}
                         </ul>
-                        <div className="border-t border-line pt-1">
-                          <Link
-                            href="/astrology"
-                            onClick={() => setDropdownOpen(false)}
-                            className="flex items-center justify-between rounded-base px-3 py-2 text-sm font-medium transition-colors hover:bg-ivory hover:text-teal"
-                          >
-                            Astrology Consultancy
-                            <ArrowRight className="size-3.5 text-muted" aria-hidden="true" />
-                          </Link>
-                        </div>
+                        <ul className="mt-2 border-t border-line pt-2">
+                          <li>
+                            <Link href="/astrology" onClick={closeMenu} className={menuLink}>
+                              Astrology Consultancy
+                            </Link>
+                          </li>
+                          <li>
+                            <Link href="/services" onClick={closeMenu} className={menuLink}>
+                              All services
+                            </Link>
+                          </li>
+                        </ul>
                       </div>
                     )}
                   </li>
@@ -189,13 +175,13 @@ export function SiteHeader() {
       <dialog
         ref={menuRef}
         aria-label="Menu"
-        className="fade m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ivory text-ink"
+        className="fade m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-ivory text-ink"
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) menuRef.current?.close();
         }}
       >
         <Container className="flex h-16 items-center justify-between border-b border-line bg-white">
-          <Logo className="h-11 max-w-[130px]" />
+          <Logo className="h-12" />
           <button
             type="button"
             className={iconButton}
@@ -227,8 +213,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="mt-6 border-b border-line pb-6">
-            <p className="eyebrow text-muted">Consultations</p>
-            <LinkButton href="/book-consultation" className="mt-4 w-full">
+            <LinkButton href="/book-consultation" className="w-full">
               Book a Consultation
             </LinkButton>
             <LinkButton href={contact.phoneHref} variant="secondary" className="mt-3 w-full">
@@ -237,9 +222,13 @@ export function SiteHeader() {
           </div>
 
           <div className="mt-6 text-sm text-muted">
-            <p className="font-semibold text-ink">Ashok Nagar, Kanpur</p>
-            <p className="mt-1">{contact.address}</p>
-            <p className="mt-2">{settings.email_official}</p>
+            <p className="max-w-[34ch]">{contact.address}</p>
+            <a
+              href={contact.emailHref}
+              className="mt-2 inline-flex min-h-11 items-center underline decoration-field underline-offset-4"
+            >
+              {settings.email_official}
+            </a>
           </div>
         </Container>
       </dialog>

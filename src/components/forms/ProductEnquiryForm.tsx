@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
+import { ContactIdentityFields } from "@/components/forms/ContactFields";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { useEnquiry } from "@/components/forms/useEnquiry";
 import { ConsentField, HoneypotField, TextAreaField, TextField } from "@/components/ui/Field";
@@ -64,10 +65,7 @@ export function ProductEnquiryForm({
     >
       <HoneypotField registration={register("website_hp")} />
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextField id="pe_name" label="Full name" autoComplete="name" error={errors.full_name} registration={register("full_name")} />
-        <TextField id="pe_phone" label="Mobile number" type="tel" autoComplete="tel" error={errors.mobile_number} registration={register("mobile_number")} />
-        <TextField id="pe_email" label="Email" type="email" autoComplete="email" optional error={errors.email} registration={register("email")} />
-        <TextField id="pe_city" label="City" autoComplete="address-level2" error={errors.city} registration={register("city")} />
+        <ContactIdentityFields prefix="pe_" register={register} errors={errors} />
       </div>
       <TextField id="pe_qty" label="Quantity" type="number" min={1} max={100} className="max-w-32" error={errors.quantity} registration={register("quantity")} />
       <TextAreaField id="pe_msg" label="About your space" optional error={errors.message} registration={register("message")} />

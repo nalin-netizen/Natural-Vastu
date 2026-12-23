@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
+import { ContactIdentityFields } from "@/components/forms/ContactFields";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { useEnquiry } from "@/components/forms/useEnquiry";
 import {
   ConsentField,
+  FieldGroup,
   HoneypotField,
   SelectField,
   TextAreaField,
@@ -95,23 +97,25 @@ export function ConsultationBookingForm({ services }: { services: string[] }) {
       onEdit={reset}
     >
       <HoneypotField registration={register("website_hp")} />
-      <div className="grid gap-6 sm:grid-cols-2">
-        <TextField id="full_name" label="Full name" autoComplete="name" error={errors.full_name} registration={register("full_name")} />
-        <TextField id="mobile_number" label="Mobile number" type="tel" autoComplete="tel" error={errors.mobile_number} registration={register("mobile_number")} />
-        <TextField id="email" label="Email" type="email" autoComplete="email" optional error={errors.email} registration={register("email")} />
-        <TextField id="city" label="City" autoComplete="address-level2" error={errors.city} registration={register("city")} />
-        <SelectField id="property_type" label="Property type" options={PROPERTY_TYPES} error={errors.property_type} registration={register("property_type")} />
-        <SelectField id="required_service" label="Service" options={options} error={errors.required_service} registration={register("required_service")} />
-        <SelectField id="preferred_mode" label="Preferred mode" optional options={MODES} registration={register("preferred_mode")} />
-        <TextField id="preferred_date" label="Preferred date" type="date" optional registration={register("preferred_date")} />
+      <FieldGroup legend="Your details">
+        <ContactIdentityFields register={register} errors={errors} />
+      </FieldGroup>
+      <div className="border-t border-line pt-8">
+        <FieldGroup legend="Your property and consultation">
+          <SelectField id="property_type" label="Property type" options={PROPERTY_TYPES} error={errors.property_type} registration={register("property_type")} />
+          <SelectField id="required_service" label="Service" options={options} error={errors.required_service} registration={register("required_service")} />
+          <SelectField id="preferred_mode" label="Preferred mode" optional options={MODES} registration={register("preferred_mode")} />
+          <TextField id="preferred_date" label="Preferred date" type="date" optional registration={register("preferred_date")} />
+          <TextAreaField
+            id="description"
+            label="What would you like help with?"
+            placeholder="Property status, approximate area and your main questions"
+            className="sm:col-span-2"
+            error={errors.description}
+            registration={register("description")}
+          />
+        </FieldGroup>
       </div>
-      <TextAreaField
-        id="description"
-        label="What would you like help with?"
-        placeholder="Property status, approximate area and your main questions"
-        error={errors.description}
-        registration={register("description")}
-      />
       <ConsentField id="privacy_consent" error={errors.privacy_consent} registration={register("privacy_consent")} />
     </EnquiryForm>
   );

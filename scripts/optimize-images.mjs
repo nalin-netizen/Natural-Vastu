@@ -23,7 +23,8 @@ for (const file of await readdir(SOURCE)) {
   }
 }
 
-await sharp(LOGO).resize({ width: 240 }).webp({ quality: 90 }).toFile(path.join(OUTPUT, "logo.webp"));
+// Shared by the header and the first-visit loader; 400px stays sharp at the loader's size.
+await sharp(LOGO).resize({ width: 400 }).webp({ quality: 80 }).toFile(path.join(OUTPUT, "logo-400.webp"));
 await sharp(LOGO)
   .resize({ width: 96, height: 96, fit: "contain", background: "#ffffff" })
   .png()

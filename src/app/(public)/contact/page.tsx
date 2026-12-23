@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactEnquiryForm } from "@/components/forms/ContactEnquiryForm";
 import { CompactHero } from "@/components/heroes/CompactHero";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Section, SectionHeading } from "@/components/ui/Layout";
+import { Section, SplitSection } from "@/components/ui/Layout";
 import { getWebsiteSettings } from "@/data/static-site";
 import { contact, whatsappHref } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { contactPageSchema, faqPageSchema } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Contact us in Ashok Nagar, Kanpur",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Natural Vastu in Kanpur | Vastu Consultancy",
   description:
-    "Call, message or visit Natural Vastu at 110/14, 80 Feet Road, Ashok Nagar, Kanpur, Uttar Pradesh 208012.",
-  alternates: { canonical: "/contact" },
-};
+    "Call, message on WhatsApp or visit Natural Vastu at 110/14, 80 Feet Road, Ashok Nagar, Kanpur, Uttar Pradesh 208012 for Vastu and Astrology enquiries.",
+  path: "/contact",
+  image: "/images/service-vastu-visit.jpg",
+  imageAlt: "Natural Vastu consultation office in Ashok Nagar, Kanpur",
+});
 
-const linkClass = "inline-flex min-h-8 items-center underline-offset-4 hover:text-teal hover:underline";
+const linkClass = "inline-flex min-h-8 items-center underline-offset-4 transition-colors hover:text-teal hover:underline";
 
 const contactFaqs = [
   {
@@ -37,22 +42,24 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={contactPageSchema()} />
+      <JsonLd data={faqPageSchema(contactFaqs, "/contact")} />
       <CompactHero
-        eyebrow="Kanpur Office"
+        eyebrow="Contact"
         title="Let's begin with a conversation."
         description="Call or message for a direct answer, or send your question below."
         breadcrumbs={[{ label: "Contact" }]}
       />
 
-      <Section tone="white" className="border-b border-line">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="eyebrow mb-3 text-teal">Direct Channels</p>
+            <h2 className="type-sub mb-6">Speak with us</h2>
             <dl className="border-t border-line">
               <div className="border-b border-line py-5">
                 <dt className="type-small text-muted">Phone</dt>
                 {contact.phones.map((phone) => (
-                  <dd key={phone.href} className="type-item mt-1 font-semibold">
+                  <dd key={phone.href} className="type-item mt-1">
                     <a href={phone.href} className={linkClass}>
                       {phone.label}
                     </a>
@@ -89,10 +96,9 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="border border-line bg-ivory p-6 md:p-8">
-              <p className="eyebrow text-teal">Enquiry Form</p>
-              <h2 className="type-sub mt-2">Send a message</h2>
-              <p className="type-small mt-2 mb-7 text-muted">
+            <div className="rounded-base bg-ivory p-5 md:p-8 lg:p-10">
+              <h2 className="type-sub">Send a message</h2>
+              <p className="type-small mt-2 mb-8 text-muted">
                 Ready to arrange an assessment? Use the{" "}
                 <Link
                   href="/book-consultation"
@@ -108,16 +114,9 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section tone="stone">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <SectionHeading title="Contact questions" />
-          </div>
-          <div className="lg:col-span-8">
-            <Accordion name="contact-faqs" items={contactFaqs} />
-          </div>
-        </div>
-      </Section>
+      <SplitSection tone="ivory" title="Before you visit">
+        <Accordion name="contact-faqs" items={contactFaqs} />
+      </SplitSection>
     </>
   );
 }

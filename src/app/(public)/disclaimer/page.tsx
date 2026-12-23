@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/LegalPage";
 import { getWebsiteSettings } from "@/data/static-site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Consultancy disclaimer",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Consultancy Disclaimer | Natural Vastu",
   description:
-    "Vastu Shastra and Astrology are traditional practices offered without guaranteed outcomes.",
-  alternates: { canonical: "/disclaimer" },
-};
+    "Advisory disclaimer clarifying that traditional Vastu Shastra and Astrology guidance does not guarantee outcomes or replace professional building advice.",
+  path: "/disclaimer",
+});
 
 const linkClass = "text-teal underline underline-offset-4";
 

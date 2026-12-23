@@ -9,9 +9,10 @@ export function Logo({ className }: { className?: string }) {
       <img
         src={WEBSITE_SETTINGS.logo_transparent_url}
         alt={`${WEBSITE_SETTINGS.company_name} home`}
-        width={240}
-        height={166}
-        className={cn("h-11 w-auto object-contain mix-blend-multiply", className)}
+        width={400}
+        height={276}
+        fetchPriority="low" // the stylesheet and lead photograph come first
+        className={cn("w-auto object-contain mix-blend-multiply", className)}
       />
     </Link>
   );

@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/ui/LoadingImage";
 import { cn } from "@/lib/utils";
 
-/** A photograph in a fixed-ratio frame. Set the ratio through `className`. */
+/** A photograph in a fixed-ratio frame. Set the ratio through `className`; inside a `group` link it eases in on hover. */
 export function Photo({
   src,
   alt,
@@ -18,15 +18,19 @@ export function Photo({
   imageClassName?: string;
 }) {
   return (
-    <div className={cn("relative w-full overflow-hidden bg-line", className)}>
-      <Image
+    <div className={cn("relative w-full overflow-hidden rounded-base bg-skeleton", className)}>
+      <LoadingImage
         src={src}
         alt={alt}
         fill
         sizes={sizes}
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
-        className={cn("object-cover", priority && "settle", imageClassName)}
+        className={cn(
+          "object-cover transition-transform duration-500 group-hover:scale-[1.02]",
+          priority && "settle",
+          imageClassName
+        )}
       />
     </div>
   );

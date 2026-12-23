@@ -1,5 +1,15 @@
 import { cn } from "@/lib/utils";
 
+type Tone = "white" | "ivory" | "stone" | "teal";
+
+const tones: Record<Tone, string> = {
+  white: "bg-white text-ink",
+  ivory: "bg-ivory text-ink",
+  stone: "bg-stone text-ink",
+  teal: "on-teal bg-teal-deep text-white",
+};
+
+/** Shared page grid: content is at most 1360px wide with 20, 32, 48 and 64px gutters. */
 export function Container({
   className,
   children,
@@ -8,66 +18,66 @@ export function Container({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12 xl:px-16", className)}>
+    <div className={cn("mx-auto w-full max-w-[1488px] px-5 md:px-8 lg:px-12 xl:px-16", className)}>
       {children}
     </div>
   );
 }
 
+/** Page band. Dividers between bands come from `data-tone` in globals.css. */
 export function Section({
   tone = "white",
   id,
-  className,
   children,
 }: {
-  tone?: "white" | "ivory" | "stone" | "teal";
+  tone?: Tone;
   id?: string;
-  className?: string;
   children: React.ReactNode;
 }) {
-  const toneClass =
-    tone === "ivory"
-      ? "bg-ivory text-ink"
-      : tone === "stone"
-        ? "bg-stone text-ink"
-        : tone === "teal"
-          ? "on-teal bg-teal-deep text-white"
-          : "bg-white text-ink";
-
   return (
-    <section id={id} className={cn("py-14 md:py-20 lg:py-24", toneClass, className)}>
+    <section id={id} data-tone={tone} className={cn("py-14 md:py-16 lg:py-20 xl:py-24", tones[tone])}>
       <Container>{children}</Container>
     </section>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  action,
-  onDark = false,
-}: {
-  eyebrow?: string;
+interface HeadingProps {
   title: string;
   description?: string;
   action?: React.ReactNode;
-  onDark?: boolean;
-}) {
+}
+
+export function SectionHeading({ title, description, action }: HeadingProps) {
   return (
-    <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between lg:mb-12">
+    <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12 lg:mb-10">
       <div>
-        {eyebrow && (
-          <p className={cn("eyebrow mb-2.5", onDark ? "text-on-teal" : "text-teal")}>{eyebrow}</p>
-        )}
-        <h2 className="type-section max-w-[24ch]">{title}</h2>
-        {description && (
-          <p className={cn("mt-3 max-w-[58ch]", onDark ? "text-on-teal" : "text-muted")}>
-            {description}
-          </p>
-        )}
+        <h2 className="type-section max-w-[28ch]">{title}</h2>
+        {description && <p className="mt-3 max-w-[60ch] text-balance text-muted">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
+  );
+}
+
+/** Heading in the first four columns, content in the remaining eight. */
+export function SplitSection({
+  tone,
+  id,
+  title,
+  description,
+  action,
+  children,
+}: HeadingProps & { tone?: Tone; id?: string; children: React.ReactNode }) {
+  return (
+    <Section tone={tone} id={id}>
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 className="type-section max-w-[18ch]">{title}</h2>
+          {description && <p className="mt-3 max-w-[44ch] text-muted">{description}</p>}
+          {action && <div className="mt-6">{action}</div>}
+        </div>
+        <div className="lg:col-span-8">{children}</div>
+      </div>
+    </Section>
   );
 }

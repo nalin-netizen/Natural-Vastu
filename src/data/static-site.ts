@@ -36,7 +36,7 @@ export const WEBSITE_SETTINGS: WebsiteSettings = {
   instagram_url: "https://instagram.com/naturalvastu",
   twitter_url: "https://twitter.com/NaturalVastu",
   logo_url: "/images/natural-vastu-logo.png",
-  logo_transparent_url: "/images/r/logo.webp",
+  logo_transparent_url: "/images/r/logo-400.webp",
   favicon_url: "/images/r/icon.png",
   hero_eyebrow: "Vastu & Astrology Consultancy",
   hero_headline_prefix: "Bringing balance to",
@@ -802,10 +802,6 @@ export function getArticleBySlug(slug: string): ArticleRecord | null {
 
 export function listCaseStudies(): CaseStudyRecord[] {
   return CASE_STUDIES;
-}
-
-export function getCaseStudyBySlug(slug: string): CaseStudyRecord | null {
-  return CASE_STUDIES.find((c) => c.slug === slug) ?? null;
 }
 
 export function listTestimonials(): TestimonialRecord[] {
