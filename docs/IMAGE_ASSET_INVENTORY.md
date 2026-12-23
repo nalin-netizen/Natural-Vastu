@@ -1,25 +1,42 @@
-# Natural Vastu — Image Asset Inventory & Licence Ledger
+# Image inventory and licences
 
-All content photographs are stored locally under `public/images/` (zero fragile third-party hotlinks) and verified for commercial/editorial usage.
+Updated December 2026 for the V20 redesign. Every image is stored in `public/images/` and served as WebP at 400, 800, 1200 and 1600px by `npm run images`. Nothing is hotlinked.
 
-| Filename | Source / Origin | Photographer / Creator | Licence | Intended Page & Section | Alt Text |
+## Photographs (Unsplash licence)
+
+[Unsplash licence](https://unsplash.com/license): free for commercial use, attribution not required. Creators are credited on `/disclaimer` anyway. None of these is presented as a Natural Vastu client, product, employee or consultation.
+
+| File (.jpg) | Source and creator | Size | WebP at 800px | Used for | Alt text |
 |---|---|---|---|---|---|
-| `hero-indian-home.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage Hero | Contemporary Indian residence with warm sandstone walls, timber louvers, and serene courtyard greenery |
-| `about-interior.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage About, `/about` | Sunlit contemporary Indian living room with natural teak ceiling beams, travertine flooring, and courtyard plants |
-| `service-vastu-visit.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage Featured Service, Non-Demolition Feature, `/services/vastu-visit` | Architectural residential courtyard floor plan on cotton paper with brushed brass compass and scale ruler |
-| `service-dosh-nivaran.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage Expertise, `/services/vastu-dosh-nivaran`, Products | Honed travertine stone, warm oak timber joinery, and flush brushed brass inlay |
-| `service-products.jpg` | [Wikimedia Commons — 2016 Busola Brass Compass](https://commons.wikimedia.org/wiki/File:2016_Busola.JPG) | Jacek Halicki | CC BY-SA 4.0 | Homepage Expertise, `/products` | Classic brushed brass directional compass instrument on neutral light surface |
-| `service-colour-vastu.jpg` | [Rawpixel — Paint Samples](https://www.rawpixel.com/image/5924630/photo-image-paper-public-domain-free) | Rawpixel Public Domain | CC0 (Public Domain) | Homepage Expertise, `/services/colour-vastu` | Interior paint colour swatch palette samples arranged on light surface |
-| `service-advanced-remedies.jpg` | [Wikimedia Commons — Navigational Compass Dividers](https://commons.wikimedia.org/wiki/File:Navigational_compass.jpg) | Alvesgaspar | CC BY-SA 3.0 | Homepage Expertise, `/services/advanced-remedies`, Products | Precision brass architectural dividers on clean light neutral surface |
-| `space-residential.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage Spaces We Serve, `/spaces/residential` | Contemporary Indian residential villa with warm stone, timber louvers, and courtyard garden |
-| `space-plot.jpg` | [Wikimedia Commons — Green Meadows Landscape](https://commons.wikimedia.org/wiki/File:Green_Meadows_Landscape_PLC-LS-3.jpg) | Shadowmeld Photography | CC BY-SA 4.0 | Homepage Spaces We Serve, `/spaces/plot-property` | Open level green land plot framed by mature trees under clear daylight sky |
-| `course-vastu-study.jpg` | Project bespoke architectural generation | Natural Vastu Studio Asset | Project-owned | Homepage Learning, `/courses` | Calm wooden architectural study table with basswood courtyard model, brass compass, and reference books |
-| `natural-vastu-logo.png` | Client-supplied transparent PNG brand logo (`Natural Vastu House Logo.png`, `1536x1024`) | Natural Vastu (Client Brand Asset) | Client-approved | Global Header, Footer, Admin Login, Metadata | Natural Vastu logo |
+| `vastu-directional-compass` | [Chris Lawton](https://unsplash.com/photos/4ozvhBh2LoY) | 1600×1066 | 27 KB | Vastu Visit, share image, products/insights/contact/booking share image | Open brass compass in low sunlight on weathered wood |
+| `brass-compass-closeup` | [focal insight photography](https://unsplash.com/photos/kHLfwJ252yY) | 1600×2400 | 59 KB | Home hero dial; article: What to Expect | Brass compass on woven cloth |
+| `antique-compass-dial` | [Luella Wong](https://unsplash.com/photos/9CyTsG4GpjU) | 1600×1065 | 27 KB | Services hero | Antique compass dial marked with the eight directions |
+| `panch-tatva-earth` | [engin akyurt](https://unsplash.com/photos/in8CoZMm8io) | 1600×2400 | 131 KB | Panch Tatva (Home, Learning) | see `src/data/elements.ts` |
+| `panch-tatva-water` | [Jo Szczepanska](https://unsplash.com/photos/Zo6KoEAVF_k) | 1600×1069 | 33 KB | Panch Tatva (Home, Learning) | see `src/data/elements.ts` |
+| `panch-tatva-fire` | [Sonika Agarwal](https://unsplash.com/photos/SqeJSuNUwIg) | 1600×1066 | 7 KB | Panch Tatva (Home, Learning) | see `src/data/elements.ts` |
+| `panch-tatva-air` | [Bharath Kumar](https://unsplash.com/photos/h-tSpD7gWyg) | 1600×2000 | 6 KB | Panch Tatva (Home, Learning) | see `src/data/elements.ts` |
+| `panch-tatva-space` | [Sonny Mauricio](https://unsplash.com/photos/kIr8e-01eAw) | 1600×2400 | 13 KB | Panch Tatva (Home, Learning) | see `src/data/elements.ts` |
+| `jantar-mantar-dial` | [Ravi Kumar Meena](https://unsplash.com/photos/0k3ohtAd7DU) | 1600×2134 | 49 KB | Astrology hero; article: Residential Spaces | Stone sundial at Jantar Mantar in Jaipur under a clear sky |
+| `jantar-mantar-marble` | [Ibrahim Rifath](https://unsplash.com/photos/bWt9MtW1PT4) | 1600×1066 | 42 KB | Learning hero; Foundations course hero; Astrology share image | Marble scales of an astronomical instrument at Jantar Mantar, Jaipur |
+| `stone-mandala-ceiling` | [Vikramaditya Singh Rathore](https://unsplash.com/photos/5b8kEcuAjoM) | 1600×2070 | 209 KB | Advanced Remedies | Concentric carving on an old stone ceiling, set inside a square |
+| `pigment-bowls` | [Nina Luong](https://unsplash.com/photos/bj0J8RftIK4) | 1600×1066 | 43 KB | Colour Vastu | Metal bowls of yellow, red, violet and pink pigment |
+| `terracotta-lamps` | [VD Photography](https://unsplash.com/photos/CHNCCEnC74A) | 1600×1066 | 29 KB | Article: Non-Demolition Remedies | decorative on listing |
+| `palm-leaf-manuscripts` | [Jepretualang](https://unsplash.com/photos/Dzqq4IOXToA) | 1600×1066 | 54 KB | About hero; Astrology and Nadi course hero | Stacked palm-leaf manuscripts with inscribed writing |
 
-## Notes, December 2026
+To confirm: the page for `palm-leaf-manuscripts` is titled "A stack of old books" and names neither script nor origin, so the site does not claim any.
 
-- Page assignments above predate the V14 redesign; `src/data/static-site.ts` is the current record.
-- "Project bespoke architectural generation" means the image was generated, not photographed. None of these show a Natural Vastu client project.
-- `hero-commercial.jpg`, `hero-industrial.jpg` and `insight-remedies.jpg` are in use without a recorded source. Confirm their origin or replace them.
-- CC BY-SA images still in use are credited on `/disclaimer`.
-- `founder-ajay-gaurh.jpg` comes from the client portrait in `docs/client-source/`.
+## Client originals
+
+| File | Source | Used for |
+|---|---|---|
+| `natural-vastu-logo.png` | Client-supplied logo, unaltered | Header, footer, loader, metadata |
+| `founder-ajay-gaurh.jpg` | `docs/client-source/portrait-ajay-gaurh.jpeg` | Home, About, founder profile |
+| `docs/client-source/*` | Client flyers, portrait and course PDF | Kept as source records; not published |
+
+## Original drawings
+
+Drawn for this site as SVG components in `src/components/illustrations/`: compass dial, Vastu Purusha Mandala, directional plans, process stages, element symbols, Jyotish chart, product drawings and line work. All need Ajay Gaurh's review; see `redesign-v20/REPORT.md`.
+
+## Removed in V20
+
+Recoverable from git (`70fc9db`). `about-interior`, `hero-commercial`, `hero-indian-home`, `hero-industrial`, `space-residential`, `space-plot`, `course-vastu-study`, `insight-remedies`, `service-dosh-nivaran`, `service-advanced-remedies`, `service-colour-vastu`, `service-products`, `service-vastu-visit`. Most were computer-generated villas and interiors; three had no recorded source. No source file refers to them any more.

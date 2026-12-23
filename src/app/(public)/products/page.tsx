@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
 import { ProductsCatalogueClient } from "@/components/products/ProductsCatalogueClient";
+import { ProductDrawing } from "@/components/illustrations/ProductDrawing";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { Accordion } from "@/components/ui/Accordion";
@@ -16,8 +17,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Vastu yantras, brass and crystal pyramids, and directional correction strips from Natural Vastu in Kanpur, supplied strictly with placement advice.",
   path: "/products",
-  image: "/images/service-products.jpg",
-  imageAlt: "Traditional Vastu yantra, brass pyramid and directional strips",
+  image: "/images/vastu-directional-compass.jpg",
+  imageAlt: "Open brass compass on weathered wood",
 });
 
 const guidanceItems = [
@@ -29,7 +30,7 @@ const guidanceItems = [
   {
     title: "Direct placement advice",
     detail:
-      "Every enquiry is reviewed personally, with guidance on whether an item is appropriate for your home, office or factory.",
+      "You are told whether an item is appropriate for your home, office or factory, and where it belongs.",
   },
   {
     title: "Additional categories on request",
@@ -64,26 +65,26 @@ export default function ProductsPage() {
     <>
       <JsonLd data={faqPageSchema(productFaqs, "/products")} />
       <EditorialHero
-        eyebrow="Curated Catalogue"
         title="Thoughtfully selected Vastu essentials."
-        description="Traditional yantras, pyramids and directional strips supplied on enquiry with placement guidance suited to your layout."
+        description="Yantras, pyramids and strips, supplied on enquiry with guidance on where each belongs."
         breadcrumbs={[{ label: "Products" }]}
-        image={{
-          src: "/images/service-products.jpg",
-          alt: "Brass yantra, compass and traditional Vastu corrective tools",
-        }}
-        caption="Supplied strictly on enquiry alongside property-specific placement notes."
+        visual={
+          <div className="grid aspect-[4/3] place-items-center rounded-base bg-white p-8 md:aspect-square lg:p-12">
+            <ProductDrawing category="vastu-yantra" className="size-full text-teal" />
+          </div>
+        }
+        caption="Drawing of a yantra. Photographs of current items are shared when you enquire."
       >
-        <LinkButton href="#catalogue">Browse the Catalogue</LinkButton>
+        <LinkButton href="#catalogue">View products</LinkButton>
         <LinkButton href="/book-consultation" variant="secondary">
-          Ask What Fits Your Space
+          Ask what suits your plan
         </LinkButton>
       </EditorialHero>
 
       <Section id="catalogue">
         <SectionHeading
-          title="Vastu products and corrective tools"
-          description="Select an item to review its materials, placement guidance and enquiry form."
+          title="Products"
+          description="Open an item for its materials, placement and an enquiry form."
         />
         <ProductsCatalogueClient products={products} categories={categories} />
       </Section>

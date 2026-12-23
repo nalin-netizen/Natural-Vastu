@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductDrawing } from "@/components/illustrations/ProductDrawing";
 import { LinkCue } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import type { ProductRecord } from "@/types/database";
@@ -10,7 +11,7 @@ export function formatPrice(product: ProductRecord): string | null {
     : null;
 }
 
-/** Ruled product columns. Photographs appear only when a genuine product photo is assigned. */
+/** Ruled product columns. A line drawing stands in until a genuine product photograph is assigned. */
 export function ProductList({ products }: { products: ProductRecord[] }) {
   return (
     <ul
@@ -22,13 +23,15 @@ export function ProductList({ products }: { products: ProductRecord[] }) {
       {products.map((product) => (
         <li key={product.id} className="md:px-6 md:first:pl-0 md:last:pr-0 lg:px-8 lg:first:pl-0 lg:last:pr-0">
           <Link href={`/products/${product.slug}`} className="group flex h-full flex-col py-6 md:py-8">
-            {product.image_url && (
+            {product.image_url ? (
               <Photo
                 src={product.image_url}
                 alt={product.name}
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="mb-6 aspect-[4/3]"
               />
+            ) : (
+              <ProductDrawing category={product.category_slug} className="mb-6 h-40 self-start text-teal" />
             )}
             <p className="type-caption text-muted">{product.category_name}</p>
             <h3 className="type-item mt-1 transition-colors group-hover:text-teal">{product.name}</h3>

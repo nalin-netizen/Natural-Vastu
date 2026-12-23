@@ -40,12 +40,16 @@ Both values are public and are fixed at build time.
 | Service detail pages | `src/data/vastu-service-details.ts` |
 | Professional course fees and modules | `src/data/courses-curriculum.ts` |
 | Founder profile | `src/data/founder.ts` |
+| Directions, elements, direction colours, teaching plans | `src/lib/direction-zones.ts`, `src/data/elements.ts`, `src/data/direction-colours.ts`, `src/data/directional-plans.ts` |
+| Questions on service and property pages | `src/data/vastu-service-details.ts`, `src/data/space-faqs.ts` |
 | Colours, type sizes, radius, shadow, layers, motion | `src/app/globals.css` |
 | Page grid, section spacing, headings | `src/components/ui/Layout.tsx` |
 
 **Photographs:** put a JPG in `public/images/`, run `npm run images` to create the WebP sizes, then reference `/images/name.jpg`. Record its source in `docs/IMAGE_ASSET_INVENTORY.md`.
 
-**Products** show without a photograph until `image_url` is set to a genuine product photo.
+**Drawings** (compass, mandala, plans, chart, product outlines) are SVG components in `src/components/illustrations/`. They are teaching diagrams and should be approved by the consultant.
+
+**Products** show a line drawing until `image_url` is set to a genuine product photo.
 
 **Testimonials** appear on the homepage as soon as an approved entry exists; until then the section is not rendered.
 

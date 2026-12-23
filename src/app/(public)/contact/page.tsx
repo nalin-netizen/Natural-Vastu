@@ -16,8 +16,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Call, message on WhatsApp or visit Natural Vastu at 110/14, 80 Feet Road, Ashok Nagar, Kanpur, Uttar Pradesh 208012 for Vastu and Astrology enquiries.",
   path: "/contact",
-  image: "/images/service-vastu-visit.jpg",
-  imageAlt: "Natural Vastu consultation office in Ashok Nagar, Kanpur",
+  image: "/images/vastu-directional-compass.jpg",
+  imageAlt: "Open brass compass on weathered wood",
 });
 
 const linkClass = "inline-flex min-h-8 items-center underline-offset-4 transition-colors hover:text-teal hover:underline";
@@ -45,7 +45,6 @@ export default function ContactPage() {
       <JsonLd data={contactPageSchema()} />
       <JsonLd data={faqPageSchema(contactFaqs, "/contact")} />
       <CompactHero
-        eyebrow="Contact"
         title="Let's begin with a conversation."
         description="Call or message for a direct answer, or send your question below."
         breadcrumbs={[{ label: "Contact" }]}

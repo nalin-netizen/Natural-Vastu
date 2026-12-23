@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { CompactHero } from "@/components/heroes/CompactHero";
+import { PlanReader } from "@/components/learning/PlanReader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
+import { ProcessSteps } from "@/components/shared/ProcessSteps";
+import { Accordion } from "@/components/ui/Accordion";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { Section, SplitSection } from "@/components/ui/Layout";
+import { Section, SectionHeading, SplitSection } from "@/components/ui/Layout";
+import { SPACE_FAQS } from "@/data/space-faqs";
 import {
   getPropertySegmentBySlug,
   listArticles,
@@ -15,6 +19,7 @@ import {
 import { toAbsoluteAssetUrl, toCanonicalUrl } from "@/lib/seo/canonical";
 import { SEO_CONFIG } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { faqPageSchema } from "@/lib/seo/structured-data";
 
 const SPACE_SEO: Record<string, { title: string; description: string }> = {
   residential: {
@@ -73,6 +78,7 @@ export default async function PropertySegmentPage({ params }: Props) {
 
   const others = listPropertySegments().filter((item) => item.id !== segment.id);
   const articles = listArticles({ limit: 1 });
+  const faqs = SPACE_FAQS[segment.slug] ?? [];
   const bookHref = `/book-consultation?propertyType=${encodeURIComponent(propertyTypes[segment.slug] ?? "Other")}`;
 
   return (
@@ -88,27 +94,39 @@ export default async function PropertySegmentPage({ params }: Props) {
           provider: { "@id": SEO_CONFIG.ids.organization },
         }}
       />
-      <EditorialHero
-        eyebrow="Property Scope"
+      <JsonLd data={faqPageSchema(faqs, `/spaces/${segment.slug}`)} />
+      <CompactHero
         title={segment.title}
         description={segment.summary}
-        breadcrumbs={[{ label: "Expertise", href: "/services" }, { label: segment.title }]}
-        image={{ src: segment.image_url, alt: segment.title }}
+        breadcrumbs={[{ label: "Vastu Services", href: "/services" }, { label: segment.title }]}
       >
         <LinkButton href={bookHref}>Book a Consultation</LinkButton>
-      </EditorialHero>
+      </CompactHero>
 
       <Section>
-        <div className="grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
-          <div className="md:pr-8 lg:pr-16">
+        <SectionHeading
+          title="What is studied, and where"
+          description="Choose a line to find it on the plan."
+        />
+        <PlanReader planId={segment.slug} />
+      </Section>
+
+      <Section tone="sand">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
             <h2 className="type-sub">What we examine</h2>
             <p className="mt-3 max-w-[56ch] text-muted">{segment.requirements_overview}</p>
           </div>
-          <div className="md:pl-8 lg:pl-16">
+          <div>
             <h2 className="type-sub">What the consultation includes</h2>
             <p className="mt-3 max-w-[56ch] text-muted">{segment.consultation_scope}</p>
           </div>
         </div>
+      </Section>
+
+      <Section>
+        <SectionHeading title="How the consultation works" />
+        <ProcessSteps />
       </Section>
 
       <SplitSection
@@ -124,7 +142,7 @@ export default async function PropertySegmentPage({ params }: Props) {
                 className="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-[2fr_3fr]"
               >
                 <span className="flex items-baseline gap-4 font-semibold transition-colors group-hover:text-teal">
-                  <span className="type-caption w-5 text-muted tabular-nums">
+                  <span className="type-caption w-5 text-brass-deep tabular-nums">
                     {service.number_label}
                   </span>
                   {service.title}
@@ -146,6 +164,10 @@ export default async function PropertySegmentPage({ params }: Props) {
             </TextLink>
           )}
         </nav>
+      </SplitSection>
+
+      <SplitSection title={`${segment.title} questions`}>
+        <Accordion name="space-faqs" items={faqs} />
       </SplitSection>
 
       <ConsultationCta href={bookHref} />

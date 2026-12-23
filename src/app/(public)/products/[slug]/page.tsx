@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductEnquiryForm } from "@/components/forms/ProductEnquiryForm";
 import { CompactHero } from "@/components/heroes/CompactHero";
+import { ProductDrawing } from "@/components/illustrations/ProductDrawing";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { formatPrice, ProductList } from "@/components/shared/ProductList";
@@ -49,7 +50,6 @@ export default async function ProductDetailPage({ params }: Props) {
       <JsonLd data={productSchema(product)} />
 
       <CompactHero
-        eyebrow={product.category_name ?? "Vastu Product"}
         title={product.name}
         description={product.short_description}
         breadcrumbs={[{ label: "Products", href: "/products" }, { label: product.name }]}
@@ -58,11 +58,21 @@ export default async function ProductDetailPage({ params }: Props) {
       <Section>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            {product.image_url && (
-              <div className="mb-10">
+            <div className="mb-10">
+              {product.image_url ? (
                 <ProductGallery src={product.image_url} alt={product.name} />
-              </div>
-            )}
+              ) : (
+                <figure>
+                  <div className="grid aspect-[3/2] place-items-center rounded-base bg-ivory p-6 md:p-10">
+                    <ProductDrawing category={product.category_slug} className="size-full text-teal" />
+                  </div>
+                  <figcaption className="type-caption mt-3 text-muted">
+                    Drawing of the type of item, not a photograph. Photographs and current sizes are
+                    shared when you enquire.
+                  </figcaption>
+                </figure>
+              )}
+            </div>
             <div>
               <h2 className="type-sub">Overview and specifications</h2>
               <p className="mt-3 text-muted">{product.full_description}</p>
@@ -77,11 +87,6 @@ export default async function ProductDetailPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              {!product.image_url && (
-                <p className="type-small mt-6 text-muted">
-                  Photographs and current size options are shared when you enquire.
-                </p>
-              )}
             </div>
           </div>
 

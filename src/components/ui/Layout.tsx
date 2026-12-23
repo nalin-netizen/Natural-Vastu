@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 
-type Tone = "white" | "ivory" | "stone" | "teal";
+type Tone = "white" | "ivory" | "sand" | "teal";
 
 const tones: Record<Tone, string> = {
   white: "bg-white text-ink",
   ivory: "bg-ivory text-ink",
-  stone: "bg-stone text-ink",
+  sand: "bg-sand text-ink",
   teal: "on-teal bg-teal-deep text-white",
 };
 

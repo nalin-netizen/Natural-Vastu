@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InsightsShareActions } from "@/components/insights/InsightsShareActions";
+import { VastuMandala } from "@/components/illustrations/VastuMandala";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
@@ -60,7 +61,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           <Container className="pt-5 pb-10 lg:pt-6 lg:pb-14">
             <Breadcrumbs items={[{ label: "Insights", href: "/insights" }, { label: article.title }]} />
             <div className="mx-auto mt-8 max-w-[720px] lg:mt-10">
-              <p className="eyebrow text-teal">{article.category_name}</p>
+              <p className="type-small text-teal">{article.category_name}</p>
               <h1 className="type-page mt-2">{article.title}</h1>
               <p className="mt-4 text-muted md:text-[1.0625rem]">{article.excerpt}</p>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
@@ -82,7 +83,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         <Container className="py-10 lg:py-16">
           <Photo
             src={article.cover_image_url}
-            alt={article.title}
+            alt=""
             priority
             sizes="(min-width: 1024px) 960px, 100vw"
             className="mx-auto aspect-[3/2] max-w-[960px] md:aspect-[16/9]"
@@ -95,22 +96,12 @@ export default async function ArticleDetailPage({ params }: Props) {
 
             <aside className="my-10 rounded-base bg-ivory p-6 md:p-8">
               <div className="grid items-center gap-6 sm:grid-cols-12">
-                <svg
-                  viewBox="0 0 120 120"
-                  aria-hidden="true"
-                  className="size-24 shrink-0 text-teal sm:col-span-3"
-                  fill="none"
-                >
-                  <rect x="12" y="12" width="96" height="96" stroke="currentColor" strokeWidth="1.25" />
-                  <path d="M44 12v96M76 12v96M12 44h96M12 76h96" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
-                  <circle cx="60" cy="60" r="10" stroke="currentColor" strokeWidth="1.25" />
-                </svg>
+                <VastuMandala className="w-full max-w-40 [--mandala-surface:var(--color-ivory)] sm:col-span-3" />
                 <div className="sm:col-span-9">
                   <h2 className="type-item">Applying this to your property</h2>
                   <p className="type-small mt-2 text-muted">
-                    Every article introduces general Vastu principles. In practice, natural daylight,
-                    structural geometry and compass bearings are evaluated specifically for your
-                    property plan.
+                    Articles describe general principles. In a consultation, directions, light and use
+                    are read on your own plan.
                   </p>
                   <TextLink href="/courses#basics" className="mt-3">
                     Explore the eight directions

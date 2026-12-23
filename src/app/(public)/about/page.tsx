@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { VastuMandala } from "@/components/illustrations/VastuMandala";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { LinkButton, TextLink } from "@/components/ui/Button";
@@ -24,38 +25,35 @@ const principles = [
   {
     title: "Measure before advising",
     detail:
-      "True directional degrees are verified with a compass and plotted on the floor plan before any consultation guidance is formed.",
+      "Directions are established with a compass and marked on the floor plan before anything is suggested.",
   },
   {
-    title: "Study how occupants live and work",
+    title: "Understand how people live and work",
     detail:
-      "Natural light, circulation, room usage and work routines are read alongside classical directional zones.",
+      "Daily routines, light and movement are read alongside the traditional directions.",
   },
   {
-    title: "Favour practical, non-demolition remedies",
+    title: "Prefer the smaller change",
     detail:
-      "Activity placement, colour balance and functional adjustments come before structural changes or corrective items.",
+      "Use of rooms, placement and colour come before products or structural work.",
   },
 ];
 
 const milestones = [
   {
-    period: "Since 2005",
-    title: "Beginning in Astrology and Vastu",
-    detail:
-      "Ajay Gaurh began an enduring study and practice spanning Vedic Vastu, Energy Vastu and classical Jyotish traditions.",
+    period: "2005",
+    title: "Study begins",
+    detail: "Ajay Gaurh takes up Astrology and Vastu.",
   },
   {
-    period: "8+ years teaching",
-    title: "Mentoring offline and online students",
-    detail:
-      "Structured 12-module training developed using real floor plans, charts and site-analysis case studies.",
+    period: "Since then",
+    title: "A widening practice",
+    detail: "Vedic, Advanced, Energy, Aroma and Industrial Vastu, with Parashari and Nadi astrology.",
   },
   {
-    period: "Kanpur and across India",
-    title: "Homes, workplaces and industry",
-    detail:
-      "On-site visits and remote layout assessments serving families, offices, industrial units and plot developments.",
+    period: "8+ years",
+    title: "Teaching",
+    detail: "Offline and online classes, now a 12-module professional course.",
   },
 ];
 
@@ -69,15 +67,14 @@ export default function AboutPage() {
       <JsonLd data={founderPersonSchema()} />
 
       <EditorialHero
-        eyebrow="About Natural Vastu"
         title="Rooted in knowledge. Guided by experience."
-        description="A founder-led Vastu Shastra and Astrology consultancy in Kanpur, working across residential, commercial, industrial and land layouts."
+        description="Natural Vastu is a Vastu Shastra and Astrology consultancy in Kanpur, founded and led by Ajay Gaurh."
         breadcrumbs={[{ label: "About" }]}
         image={{
-          src: "/images/about-interior.jpg",
-          alt: "Balanced living space arranged for natural light and clear circulation",
+          src: "/images/palm-leaf-manuscripts.jpg",
+          alt: "Stacked palm-leaf manuscripts with inscribed writing",
         }}
-        caption="Practical Vastu begins with orientation, daylight and how a space is lived in."
+        caption="Palm-leaf manuscripts, the traditional way of recording knowledge. Illustrative photograph."
       >
         <LinkButton href="/book-consultation">Book a Consultation</LinkButton>
         <LinkButton href="/about/ajay-gaurh" variant="secondary">
@@ -103,17 +100,11 @@ export default function AboutPage() {
             <blockquote className="type-sub mt-6 max-w-[40ch] font-medium">
               &ldquo;{founderStatement}&rdquo;
             </blockquote>
-            <div className="mt-6 max-w-[60ch] space-y-4 text-muted">
-              <p>
-                Coming from a computer engineering background, {settings.founder_name} applies
-                analytical structure to traditional Vastu Shastra and Astrology. Every property is
-                assessed carefully against true compass alignment rather than guesswork.
-              </p>
-              <p>
-                His work includes completed homes, plots prior to construction, commercial offices
-                and factories, alongside structured mentoring for practitioners.
-              </p>
-            </div>
+            <p className="mt-6 max-w-[60ch] text-muted">
+              Trained in computer applications, {settings.founder_name} works methodically: the
+              directions are established first, the plan is studied against them, and only then is
+              anything suggested.
+            </p>
             <TextLink href="/about/ajay-gaurh" className="mt-6">
               Read the full founder profile
             </TextLink>
@@ -121,21 +112,21 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="ivory">
-        <SectionHeading title="An ongoing journey since 2005" />
-        <ol className="grid md:grid-cols-3">
+      <Section tone="sand">
+        <h2 className="type-section">A journey since 2005</h2>
+        <ol className="mt-10 grid md:grid-cols-3">
           {milestones.map((item) => (
             <li
-              key={item.period}
-              className="relative border-l border-field/60 pb-8 pl-6 last:pb-0 md:border-t md:border-l-0 md:pt-7 md:pr-10 md:pb-0 md:pl-0"
+              key={item.title}
+              className="relative border-l border-brass-deep/60 pb-8 pl-6 last:pb-0 md:border-t md:border-l-0 md:pt-8 md:pr-10 md:pb-0 md:pl-0"
             >
               <span
                 aria-hidden="true"
-                className="absolute top-1.5 -left-[5px] size-[9px] rounded-full bg-teal md:-top-[5px] md:left-0"
+                className="absolute top-2 -left-[6px] size-[11px] rotate-45 bg-brass-deep md:-top-[6px] md:left-0"
               />
-              <p className="text-sm font-semibold text-teal">{item.period}</p>
-              <h3 className="type-item mt-1">{item.title}</h3>
-              <p className="type-small mt-2 max-w-[44ch] text-muted">{item.detail}</p>
+              <p className="type-sub">{item.period}</p>
+              <h3 className="mt-2 font-semibold">{item.title}</h3>
+              <p className="mt-1 max-w-[40ch] text-muted">{item.detail}</p>
             </li>
           ))}
         </ol>
@@ -143,7 +134,6 @@ export default function AboutPage() {
 
       <SplitSection
         title="How we work with a space"
-        description="Calm, realistic consultancy shaped by each building's structure and purpose."
       >
         <dl className="border-t border-line">
           {principles.map((item) => (
@@ -176,14 +166,14 @@ export default function AboutPage() {
 
       <Section tone="ivory">
         <SectionHeading
-          title="Areas of expertise"
+          title="What we advise on"
           action={<TextLink href="/services">Compare all services</TextLink>}
         />
         <ol className="grid gap-x-12 border-t border-line md:grid-cols-2 lg:gap-x-16">
           {services.map((service) => (
             <li key={service.id} className="border-b border-line py-5">
               <Link href={`/services/${service.slug}`} className="group flex items-baseline gap-5">
-                <span className="text-sm font-medium text-muted tabular-nums">
+                <span className="text-sm font-medium text-brass-deep tabular-nums">
                   {service.number_label}
                 </span>
                 <div>
@@ -199,22 +189,17 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
-          <Photo
-            src="/images/course-vastu-study.jpg"
-            alt="Study table with an architectural model, drawings and dividers"
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="aspect-[3/2]"
-          />
-          <div>
-            <h2 className="type-section">Passing on structured study</h2>
+        <div className="grid items-center gap-8 md:grid-cols-12 lg:gap-16">
+          <VastuMandala className="w-full max-w-[480px] md:col-span-5" />
+          <div className="md:col-span-7">
+            <h2 className="type-section">Passing the knowledge on</h2>
             <p className="mt-4 max-w-[58ch] text-muted">
               Ajay Gaurh has taught Vastu Shastra and Astrology for more than eight years, in person
-              and online, using worked floor plans and horoscopes. The Vastu Professional Courses
-              span 12 modules across Beginner, Advance and Professional levels.
+              and online. The Vastu Professional Courses cover 12 modules across Beginner, Advance
+              and Professional levels.
             </p>
             <TextLink href="/courses" className="mt-6">
-              Explore courses and fees
+              See the courses
             </TextLink>
           </div>
         </div>

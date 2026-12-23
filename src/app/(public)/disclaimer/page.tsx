@@ -12,29 +12,22 @@ export const metadata: Metadata = buildPageMetadata({
 
 const linkClass = "text-teal underline underline-offset-4";
 
-// Attribution required by the licences recorded in docs/IMAGE_ASSET_INVENTORY.md.
+// Unsplash licence; details in docs/IMAGE_ASSET_INVENTORY.md.
 const credits = [
-  {
-    title: "Brass compass",
-    author: "Jacek Halicki",
-    source: "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
-    licence: "CC BY-SA 4.0",
-    licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/",
-  },
-  {
-    title: "Brass dividers",
-    author: "Alvesgaspar",
-    source: "https://commons.wikimedia.org/wiki/File:Navigational_compass.jpg",
-    licence: "CC BY-SA 3.0",
-    licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/",
-  },
-  {
-    title: "Open meadow",
-    author: "Shadowmeld Photography",
-    source: "https://commons.wikimedia.org/wiki/File:Green_Meadows_Landscape_PLC-LS-3.jpg",
-    licence: "CC BY-SA 4.0",
-    licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/",
-  },
+  { title: "Open brass compass", author: "Chris Lawton", id: "4ozvhBh2LoY" },
+  { title: "Brass compass on cloth", author: "focal insight photography", id: "kHLfwJ252yY" },
+  { title: "Antique compass dial", author: "Luella Wong", id: "9CyTsG4GpjU" },
+  { title: "Red earth", author: "engin akyurt", id: "in8CoZMm8io" },
+  { title: "Water rings", author: "Jo Szczepanska", id: "Zo6KoEAVF_k" },
+  { title: "Clay diya", author: "Sonika Agarwal", id: "SqeJSuNUwIg" },
+  { title: "Cloth in air", author: "Bharath Kumar", id: "h-tSpD7gWyg" },
+  { title: "Sky", author: "Sonny Mauricio", id: "kIr8e-01eAw" },
+  { title: "Dial at Jantar Mantar", author: "Ravi Kumar Meena", id: "0k3ohtAd7DU" },
+  { title: "Marble scales at Jantar Mantar", author: "Ibrahim Rifath", id: "bWt9MtW1PT4" },
+  { title: "Carved stone ceiling", author: "Vikramaditya Singh Rathore", id: "5b8kEcuAjoM" },
+  { title: "Pigments", author: "Nina Luong", id: "bj0J8RftIK4" },
+  { title: "Terracotta lamps", author: "VD Photography", id: "CHNCCEnC74A" },
+  { title: "Palm-leaf manuscripts", author: "Jepretualang", id: "Dzqq4IOXToA" },
 ];
 
 export default function DisclaimerPage() {
@@ -58,24 +51,35 @@ export default function DisclaimerPage() {
           body: "Consultations do not replace licensed structural engineers, civil architects, municipal building regulations, or legal due diligence. Clients must consult qualified structural professionals before undertaking any physical building alterations.",
         },
         {
-          heading: "4. Photographs",
+          heading: "4. Photographs and drawings",
           body: (
             <>
               <p>
-                Pictures of buildings, interiors and tools on this website are illustrative. They
-                do not show client projects.
+                Photographs of instruments, materials and places are illustrative. Floor plans and
+                diagrams are drawn for teaching. None of them shows a client&apos;s property. The
+                photographs below are used under the{" "}
+                <a
+                  href="https://unsplash.com/license"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Unsplash licence
+                </a>
+                .
               </p>
-              <ul className="mt-4 space-y-2">
+              <ul className="type-small mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                 {credits.map((credit) => (
-                  <li key={credit.source}>
-                    <a href={credit.source} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <li key={credit.id}>
+                    <a
+                      href={`https://unsplash.com/photos/${credit.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${linkClass} inline-block py-1`}
+                    >
                       {credit.title}
                     </a>{" "}
-                    by {credit.author},{" "}
-                    <a href={credit.licenceHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      {credit.licence}
-                    </a>
-                    , cropped and resized.
+                    by {credit.author}
                   </li>
                 ))}
               </ul>

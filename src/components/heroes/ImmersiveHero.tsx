@@ -4,14 +4,12 @@ import { LoadingImage } from "@/components/ui/LoadingImage";
 
 /** Full-width photograph under a teal scrim, for the services landing page. */
 export function ImmersiveHero({
-  eyebrow,
   title,
   description,
   breadcrumbs,
   image,
   children,
 }: {
-  eyebrow?: string;
   title: string;
   description?: string;
   breadcrumbs: BreadcrumbItem[];
@@ -36,11 +34,10 @@ export function ImmersiveHero({
         />
       </div>
 
-      <Container className="relative flex flex-col justify-between pt-5 pb-12 md:min-h-[420px] lg:min-h-[460px] lg:pt-6 lg:pb-16">
+      <Container className="relative flex flex-col justify-between pt-5 pb-12 md:min-h-[460px] lg:min-h-[540px] lg:pt-6 lg:pb-16">
         <Breadcrumbs items={breadcrumbs} onDark />
 
-        <div className="mt-8 max-w-[640px]">
-          {eyebrow && <p className="eyebrow mb-3 text-on-teal">{eyebrow}</p>}
+        <div className="mt-16 max-w-[640px]">
           <h1 className="type-page text-white">{title}</h1>
           {description && (
             <p className="mt-4 max-w-[52ch] text-on-teal md:text-[1.0625rem]">{description}</p>

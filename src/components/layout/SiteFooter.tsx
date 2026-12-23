@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { DirectionalLines } from "@/components/illustrations/DirectionalLines";
 import { Logo } from "@/components/layout/Logo";
-import { navigation } from "@/components/layout/navigation";
+import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
 import { getWebsiteSettings, listServices } from "@/data/static-site";
 import { contact } from "@/lib/contact";
@@ -25,6 +26,15 @@ function LinkList({ title, links }: { title: string; links: { label: string; hre
   );
 }
 
+const explore = [
+  { label: "About", href: "/about" },
+  { label: "Ajay Gaurh", href: "/about/ajay-gaurh" },
+  { label: "Learning", href: "/courses" },
+  { label: "Insights", href: "/insights" },
+  { label: "Case studies", href: "/case-studies" },
+  { label: "FAQs", href: "/faq" },
+];
+
 const legal = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms-and-conditions" },
@@ -39,30 +49,24 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer data-tone="stone" className="bg-stone">
-      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-8 lg:grid-cols-12 lg:py-16">
+    <footer data-tone="sand" className="relative overflow-hidden bg-sand">
+      <DirectionalLines className="absolute -bottom-72 -left-56 w-[36rem] text-brass/25 max-lg:hidden" />
+      <Container className="relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-8 lg:grid-cols-12 lg:py-16">
         <div className="col-span-2 md:col-span-8 lg:col-span-4">
-          <Logo className="h-16" />
-          <p className="mt-4 max-w-[34ch] text-sm text-muted">
+          <Logo className="h-20" />
+          <p className="mt-5 max-w-[34ch] text-sm text-muted">
             Vastu Shastra and Astrology consultancy in {settings.city}, guided by{" "}
-            {settings.founder_name} since {settings.journey_start_year}.
+            {settings.founder_name}.
           </p>
         </div>
-        <div className="md:col-span-2">
-          <LinkList
-            title="Explore"
-            links={[
-              ...navigation.slice(1),
-              { label: "Case studies", href: "/case-studies" },
-              { label: "FAQs", href: "/faq" },
-            ]}
-          />
+        <div className="md:col-span-3 lg:col-span-3">
+          <LinkList title="Vastu Services" links={services} />
         </div>
-        <div className="md:col-span-3">
-          <LinkList title="Expertise" links={services} />
+        <div className="md:col-span-2">
+          <LinkList title="Natural Vastu" links={explore} />
         </div>
         <div className="col-span-2 text-sm md:col-span-3">
-          <h2 className="font-semibold">Kanpur office</h2>
+          <h2 className="font-semibold">Contact</h2>
           <address className="mt-3 text-muted not-italic">
             <a
               href={contact.mapHref}
@@ -87,7 +91,17 @@ export function SiteFooter() {
               </li>
             </ul>
           </address>
-          <ul className="mt-3 flex flex-wrap gap-x-5 text-muted">
+          <TextLink href="/book-consultation" className="mt-4">
+            Book a Consultation
+          </TextLink>
+        </div>
+      </Container>
+      <Container className="relative">
+        <div className="type-caption flex flex-col gap-2 border-t border-line py-5 text-muted md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {settings.company_name}. All rights reserved.
+          </p>
+          <ul className="flex flex-wrap gap-x-5">
             {contact.social.map((item) => (
               <li key={item.href}>
                 <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -95,15 +109,6 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
-          </ul>
-        </div>
-      </Container>
-      <Container>
-        <div className="type-caption flex flex-col gap-2 border-t border-line py-5 text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {settings.company_name}. All rights reserved.
-          </p>
-          <ul className="flex flex-wrap gap-x-5">
             {legal.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>

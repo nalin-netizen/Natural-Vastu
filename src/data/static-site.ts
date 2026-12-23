@@ -47,7 +47,7 @@ export const WEBSITE_SETTINGS: WebsiteSettings = {
   hero_credibility_line: "Journey into Astrology and Vastu since 2005.",
   hero_primary_cta_label: "Book a Consultation",
   hero_secondary_cta_label: "Explore Services",
-  hero_image_url: "/images/service-vastu-visit.jpg",
+  hero_image_url: "/images/brass-compass-closeup.jpg",
   founder_photo_url: "/images/founder-ajay-gaurh.jpg",
   founder_photo_approved: true,
   show_case_studies: false,
@@ -95,7 +95,7 @@ export const SERVICES: ServiceRecord[] = [
       "Directional compass verification, floor plan review, room and functional zone evaluation, entrance analysis, and practical layout recommendations.",
     approach_notes:
       "Every visit is tailored to the existing architectural structure and the practical needs of the occupants or business operations.",
-    image_url: "/images/course-vastu-study.jpg",
+    image_url: "/images/vastu-directional-compass.jpg",
     sort_order: 1,
     is_featured: true,
     status: "published",
@@ -124,7 +124,7 @@ export const SERVICES: ServiceRecord[] = [
       "Identification of directional imbalances, functional zoning adjustments, element balancing, and practical non-demolition remedial steps.",
     approach_notes:
       "Recommendations prioritize practical implementation alongside existing interiors and daily routines.",
-    image_url: "/images/insight-remedies.jpg",
+    image_url: "/images/terracotta-lamps.jpg",
     sort_order: 2,
     is_featured: true,
     status: "published",
@@ -153,7 +153,7 @@ export const SERVICES: ServiceRecord[] = [
       "Review of the property layout and directional zones, product selection, and placement guidance.",
     approach_notes:
       "Placement depends on the directional evaluation of each floor plan, so products are not recommended as generic kits.",
-    image_url: "/images/service-products.jpg",
+    image_url: "/images/antique-compass-dial.jpg",
     sort_order: 3,
     is_featured: true,
     status: "published",
@@ -182,7 +182,7 @@ export const SERVICES: ServiceRecord[] = [
       "Space energy assessment, directional flow review, and traditional energy-balancing practices tailored to the property.",
     approach_notes:
       "Conducted in alignment with traditional Vastu principles and practical environmental considerations.",
-    image_url: "/images/about-interior.jpg",
+    image_url: "/images/panch-tatva-water.jpg",
     sort_order: 4,
     is_featured: true,
     status: "published",
@@ -210,7 +210,7 @@ export const SERVICES: ServiceRecord[] = [
       "Direction-wise colour palettes, room-by-room wall and accent recommendations, and harmonious material tone guidance.",
     approach_notes:
       "Balances traditional directional associations with contemporary architectural aesthetics.",
-    image_url: "/images/service-colour-vastu.jpg",
+    image_url: "/images/pigment-bowls.jpg",
     sort_order: 5,
     is_featured: true,
     status: "published",
@@ -238,7 +238,7 @@ export const SERVICES: ServiceRecord[] = [
       "Detailed floor-plan diagnostics, customized remedial planning, and step-by-step implementation guidance.",
     approach_notes:
       "Each solution is prepared individually after reviewing property dimensions, usage patterns, and occupant requirements.",
-    image_url: "/images/service-advanced-remedies.jpg",
+    image_url: "/images/stone-mandala-ceiling.jpg",
     sort_order: 6,
     is_featured: true,
     status: "published",
@@ -266,7 +266,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Residential consultations examine main entrances, living areas, kitchens, bedrooms, study zones, water storage, and natural daylight flow.",
     consultation_scope:
       "Floor plan analysis, directional alignment, room-wise functional recommendations, colour guidance, and non-demolition remedies.",
-    image_url: "/images/space-residential.jpg",
+    image_url: "/images/vastu-directional-compass.jpg",
     sort_order: 1,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -283,7 +283,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Commercial assessments address reception placement, leadership cabins, workstations, accounts areas, client seating, and entrance orientation.",
     consultation_scope:
       "Workspace layout evaluation, direction-based desk and cabin planning, colour selection, and practical non-structural remedies.",
-    image_url: "/images/hero-commercial.jpg",
+    image_url: "/images/vastu-directional-compass.jpg",
     sort_order: 2,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -300,7 +300,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Industrial consultations evaluate site entry and dispatch gates, heavy machinery zones, raw material storage, finished goods bays, and administrative blocks.",
     consultation_scope:
       "Site orientation study, zone allocation for production and utilities, workflow alignment, and customized industrial remedies.",
-    image_url: "/images/hero-industrial.jpg",
+    image_url: "/images/vastu-directional-compass.jpg",
     sort_order: 3,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -317,7 +317,7 @@ export const PROPERTY_SEGMENTS: PropertySegment[] = [
       "Plot evaluations consider road alignment, site shape, slope, surrounding context, and suitability for residential or commercial construction.",
     consultation_scope:
       "On-site inspection, compass orientation measurement, pre-construction layout guidance, and site suitability briefing.",
-    image_url: "/images/space-plot.jpg",
+    image_url: "/images/vastu-directional-compass.jpg",
     sort_order: 4,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -481,7 +481,7 @@ export const COURSES: CourseRecord[] = [
     approved_fee: null,
     show_schedule: false,
     show_fee: false,
-    image_url: "/images/course-vastu-study.jpg",
+    image_url: "/images/jantar-mantar-marble.jpg",
     is_featured: true,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -501,7 +501,7 @@ export const COURSES: CourseRecord[] = [
     approved_fee: null,
     show_schedule: false,
     show_fee: false,
-    image_url: "/images/service-vastu-visit.jpg",
+    image_url: "/images/palm-leaf-manuscripts.jpg",
     is_featured: true,
     status: "published",
     created_at: BASE_TIMESTAMP,
@@ -554,7 +554,7 @@ export const ARTICLES: ArticleRecord[] = [
       "How orientation, natural light, functional zoning, and balanced proportions contribute to a calm and comfortable home.",
     content:
       "Vastu Shastra is a traditional Indian architectural system that studies how a building interacts with cardinal directions, sunlight, airflow, and the natural elements.\n\nWhen planning or evaluating a home, a practical Vastu review begins with accurate directional mapping rather than guesswork. Key areas include the main entrance orientation, natural daylight in living areas, kitchen placement, bedroom zoning, and unobstructed movement pathways.\n\nRather than treating Vastu as a rigid set of rules, Natural Vastu evaluates how each family actually uses their home so that recommendations remain practical, harmonious, and respectful of the existing structure.",
-    cover_image_url: "/images/hero-indian-home.jpg",
+    cover_image_url: "/images/jantar-mantar-dial.jpg",
     author_name: "Ajay Gaurh",
     reading_time_minutes: 4,
     published_at: "2026-01-15T00:00:00.000Z",
@@ -573,7 +573,7 @@ export const ARTICLES: ArticleRecord[] = [
       "Practical ways directional and spatial imbalances can be addressed in completed apartments and commercial spaces without structural changes.",
     content:
       "Many homeowners and business operators move into finished buildings where structural alterations are neither permitted nor practical. Modern Vastu consultancy recognizes this reality and focuses on non-demolition remedies.\n\nDepending on the property layout and directional findings, non-structural solutions may involve thoughtful room re-purposing, direction-aligned colour choices, lighting adjustments, elemental balancing, and carefully selected traditional Vastu products such as directional strips or pyramids.\n\nEvery space has unique constraints, which is why remedies are always customized after reviewing the specific floor plan.",
-    cover_image_url: "/images/service-dosh-nivaran.jpg",
+    cover_image_url: "/images/terracotta-lamps.jpg",
     author_name: "Ajay Gaurh",
     reading_time_minutes: 4,
     published_at: "2026-01-10T00:00:00.000Z",
@@ -592,7 +592,7 @@ export const ARTICLES: ArticleRecord[] = [
       "A step-by-step overview of how Natural Vastu assesses residential, commercial, and industrial properties from initial enquiry to implementation.",
     content:
       "A professional Vastu consultation begins by understanding the property type, current layout, and specific concerns of the homeowner or business team.\n\nDuring the assessment, accurate directional degrees are verified, floor plans are mapped across traditional directional grids, and functional usage of each zone is reviewed. For commercial and industrial sites, workflow, entry points, and operational zoning are studied alongside traditional Vastu principles.\n\nFollowing the analysis, clients receive clear, prioritized recommendations, focusing on practical steps that fit naturally into the property.",
-    cover_image_url: "/images/service-vastu-visit.jpg",
+    cover_image_url: "/images/brass-compass-closeup.jpg",
     author_name: "Ajay Gaurh",
     reading_time_minutes: 5,
     published_at: "2026-01-05T00:00:00.000Z",

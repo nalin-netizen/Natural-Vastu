@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EditorialHero } from "@/components/heroes/EditorialHero";
+import { JyotishChart } from "@/components/illustrations/JyotishChart";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ConsultationCta } from "@/components/shared/ConsultationCta";
 import { ProcessSteps } from "@/components/shared/ProcessSteps";
@@ -17,31 +18,27 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Personal Parashari, Bhrigu Nandi Nadi and Astro-Vastu chart consultations by Ajay Gaurh in Kanpur. Thoughtful manual reading with no automated reports.",
   path: "/astrology",
-  image: "/images/course-vastu-study.jpg",
-  imageAlt: "Astrology and Astro-Vastu study consultation with Ajay Gaurh",
+  image: "/images/jantar-mantar-marble.jpg",
+  imageAlt: "Marble scales of an astronomical instrument at Jantar Mantar, Jaipur",
 });
 
 const branches = [
   {
-    code: "01",
     title: "Parashari Astrology",
     detail:
       "Classical birth-chart reading of planetary placements, houses, Dasha periods and transits.",
   },
   {
-    code: "02",
     title: "Bhrigu Nandi Nadi (BNN)",
     detail:
       "Traditional Nadi framework reading planetary combinations, timing cycles and directional links.",
   },
   {
-    code: "03",
     title: "Nakshatra Nadi",
     detail:
       "Constellation-level interpretation used alongside classical chart evaluation.",
   },
   {
-    code: "04",
     title: "Astro-Vastu",
     detail:
       "Integrates personal chart observations with the spatial orientation and layout of your home or workplace.",
@@ -97,62 +94,67 @@ export default function AstrologyPage() {
       />
       <JsonLd data={faqPageSchema(astrologyFaqs, "/astrology")} />
       <EditorialHero
-        eyebrow="Astrology Consultancy"
         title="Astrology, read personally."
-        description={`Every birth chart is studied individually by ${founder_name}, combining classical Jyotish traditions with practical spatial Vastu where relevant.`}
-        breadcrumbs={[{ label: "Expertise", href: "/services" }, { label: "Astrology" }]}
+        description={`Every birth chart is studied individually by ${founder_name} in the Jyotish tradition, and alongside your floor plan where that helps.`}
+        breadcrumbs={[{ label: "Vastu Services", href: "/services" }, { label: "Astrology" }]}
         image={{
-          src: "/images/course-vastu-study.jpg",
-          alt: "Consultation desk with classical Vastu and Jyotish reference study",
+          src: "/images/jantar-mantar-dial.jpg",
+          alt: "Stone sundial at Jantar Mantar in Jaipur under a clear sky",
+          imageClassName: "object-[50%_45%]",
         }}
-        caption="No automated horoscopes. Personal consultation in person or online."
+        caption="A dial at Jantar Mantar, Jaipur, built to read the sky. Illustrative photograph."
       >
         <LinkButton href={bookHref}>Book an Astrology Consultation</LinkButton>
       </EditorialHero>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-8">
-            <h2 className="type-section">Disciplines we practise</h2>
+        <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-16">
+          <figure className="mx-auto w-full max-w-[440px] md:col-span-5">
+            <JyotishChart className="w-full" />
+            <figcaption className="type-caption mt-3 text-muted">
+              The North Indian birth chart: twelve houses, counted from the lagna. Shown blank.
+            </figcaption>
+          </figure>
+          <div className="md:col-span-7">
+            <h2 className="type-section">Traditions we read from</h2>
             <dl className="mt-6 border-t border-line">
               {branches.map((branch) => (
                 <div
                   key={branch.title}
-                  className="grid gap-x-8 gap-y-1 border-b border-line py-5 md:grid-cols-[2fr_3fr]"
+                  className="grid gap-x-8 gap-y-1 border-b border-line py-5 lg:grid-cols-[2fr_3fr]"
                 >
-                  <dt className="flex items-baseline gap-3 font-semibold text-ink">
-                    <span className="type-caption w-6 text-muted tabular-nums">{branch.code}</span>
-                    {branch.title}
-                  </dt>
-                  <dd className="type-small text-muted">{branch.detail}</dd>
+                  <dt className="font-semibold">{branch.title}</dt>
+                  <dd className="text-muted">{branch.detail}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
               <TextLink href="/about/ajay-gaurh">About {founder_name}</TextLink>
-              <TextLink href="/courses">Explore Astrology & Nadi mentorship</TextLink>
+              <TextLink href="/courses/applied-astrology-and-nadi-mentorship">Study Astrology and Nadi</TextLink>
             </div>
           </div>
+        </div>
+      </Section>
 
-          <aside className="lg:col-span-4">
-            <div className="rounded-base bg-ivory p-6 lg:p-8">
-              <h2 className="type-item">Information to share when booking</h2>
-              <ul className="type-small mt-3 list-disc space-y-2 pl-5 text-muted marker:text-teal">
-                {needed.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="type-caption mt-6 border-t border-line pt-5 text-muted">
-                Astrology is a traditional advisory practice. It does not guarantee life outcomes or
-                replace medical, legal, psychological or financial advice.
-              </p>
-            </div>
-          </aside>
+      <Section tone="sand">
+        <div className="grid gap-8 md:grid-cols-12 lg:gap-16">
+          <h2 className="type-section md:col-span-5">What to have ready</h2>
+          <div className="md:col-span-7">
+            <ul className="list-disc space-y-2 pl-5 text-muted marker:text-brass-deep">
+              {needed.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="type-small mt-6 max-w-[64ch] border-t border-line pt-5 text-muted">
+              Astrology is a traditional advisory practice. It does not guarantee life outcomes or
+              replace medical, legal, psychological or financial advice.
+            </p>
+          </div>
         </div>
       </Section>
 
       <Section tone="ivory">
-        <SectionHeading title="Consultation process" />
+        <SectionHeading title="How a consultation works" />
         <ProcessSteps />
       </Section>
 

@@ -1,38 +1,36 @@
+import { ProcessDrawing } from "@/components/illustrations/ProcessDrawing";
+
 const steps = [
   {
-    title: "Share your requirements",
-    detail: "Your property type, city, main questions and a floor plan if available.",
+    title: "Understanding your requirements",
+    detail: "Your property, city and questions, with a floor plan if you have one.",
   },
   {
-    title: "Consultation and assessment",
-    detail: "Directions, functional zones, daylight and circulation are studied on site or from the plan.",
+    title: "Reviewing the space and directions",
+    detail: "North is established, then rooms, entrances and use are read against the plan.",
   },
   {
-    title: "Tailored recommendations",
-    detail: "Practical layout, colour or non-demolition adjustments suited to how the space is used.",
+    title: "Preparing personalized recommendations",
+    detail: "Practical changes in order of priority, non-structural wherever possible.",
   },
   {
-    title: "Follow-up guidance",
-    detail: "Clarification and support as you put recommendations into practice, where included.",
+    title: "Providing implementation guidance",
+    detail: "Clarification as you put the recommendations into practice.",
   },
 ];
 
-/** Four-step timeline: vertical on phones, horizontal from 768px. */
+/** One plan drawn further at each stage, so the four steps read as a single progression. */
 export function ProcessSteps() {
   return (
-    <ol className="grid md:grid-cols-2 md:gap-y-10 lg:grid-cols-4">
+    <ol className="grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
       {steps.map((step, index) => (
-        <li
-          key={step.title}
-          className="relative border-l border-field/60 pb-8 pl-6 last:pb-0 md:border-t md:border-l-0 md:pt-7 md:pr-6 md:pb-0 md:pl-0"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute top-1.5 -left-[5px] size-[9px] rounded-full bg-teal md:-top-[5px] md:left-0"
-          />
-          <p className="text-sm font-semibold text-teal tabular-nums">0{index + 1}</p>
-          <h3 className="type-item mt-1">{step.title}</h3>
-          <p className="type-small mt-2 max-w-[36ch] text-muted">{step.detail}</p>
+        <li key={step.title} className="max-sm:grid max-sm:grid-cols-[6.5rem_1fr] max-sm:gap-5">
+          <ProcessDrawing stage={index + 1} className="w-full sm:w-32 lg:w-40" />
+          <div className="sm:mt-4">
+            <p className="text-sm font-semibold text-brass-deep tabular-nums">{index + 1}</p>
+            <h3 className="type-item mt-1 max-w-[20ch]">{step.title}</h3>
+            <p className="type-small mt-2 max-w-[36ch] text-muted">{step.detail}</p>
+          </div>
         </li>
       ))}
     </ol>

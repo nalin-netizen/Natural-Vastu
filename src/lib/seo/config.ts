@@ -10,7 +10,7 @@ export const SEO_CONFIG = {
   defaultTitle: "Vastu Consultant in Kanpur | Natural Vastu",
   defaultDescription:
     "Explore personalized residential, commercial and industrial Vastu consultancy with Natural Vastu in Kanpur. Connect with Ajay Gaurh for expert guidance.",
-  defaultOgImage: "/images/service-vastu-visit.jpg",
+  defaultOgImage: "/images/vastu-directional-compass.jpg",
   ids: {
     organization: `${baseUrl}/#organization`,
     website: `${baseUrl}/#website`,

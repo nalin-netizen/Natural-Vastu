@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Read plain-spoken guides by Ajay Gaurh on residential Vastu, non-demolition remedies, directional principles and preparing for a Vastu consultation.",
   path: "/insights",
-  image: "/images/hero-indian-home.jpg",
+  image: "/images/vastu-directional-compass.jpg",
   imageAlt: "Educational guides on residential Vastu and directional principles",
 });
 
@@ -23,8 +23,7 @@ export default function InsightsPage() {
   return (
     <>
       <CompactHero
-        eyebrow="Insights"
-        title="Perspectives on spaces and balanced living."
+        title="Perspectives on directions, elements and spaces."
         description="Plain-spoken writing by Ajay Gaurh on traditional Vastu concepts, non-demolition remedies and preparing for a consultation."
         breadcrumbs={[{ label: "Insights" }]}
       />
@@ -36,7 +35,7 @@ export default function InsightsPage() {
           <div>
             <h2 className="type-sub">Study the eight directions and Panch Tatva</h2>
             <p className="mt-2 max-w-[60ch] text-muted">
-              Try the interactive compass grid and elements overview in the Learning section.
+              Try the interactive compass and the five elements in the Learning section.
             </p>
           </div>
           <TextLink href="/courses#basics" className="shrink-0">
