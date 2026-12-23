@@ -17,3 +17,9 @@ export function sector(centre: number, inner: number, outer: number, degrees: nu
   ];
   return `M${a} A${outer} ${outer} 0 0 1 ${b} L${c} A${inner} ${inner} 0 0 0 ${d}Z`;
 }
+
+/** Next cumulative rotation that reaches `degrees` the short way round, so 315° to 0° turns 45°, not back through 315°. */
+export function turnTo(rotation: number, degrees: number): number {
+  const delta = (((degrees - rotation) % 360) + 360) % 360;
+  return rotation + (delta > 180 ? delta - 360 : delta);
+}

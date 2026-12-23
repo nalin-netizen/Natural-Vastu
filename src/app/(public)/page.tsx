@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DirectionalDiscovery } from "@/components/home/compass/DirectionalDiscovery";
 import { ServiceIndex } from "@/components/home/ServiceIndex";
 import { Testimonials } from "@/components/home/Testimonials";
-import { CompassDial } from "@/components/illustrations/CompassDial";
 import { DirectionalPlan } from "@/components/illustrations/DirectionalPlan";
 import { VastuMandala } from "@/components/illustrations/VastuMandala";
 import { CompassExplorer } from "@/components/learning/CompassExplorer";
@@ -63,37 +63,33 @@ export default function HomePage() {
       <JsonLd data={founderPersonSchema()} />
 
       <section data-tone="ivory" className="overflow-hidden bg-ivory">
-        <Container className="grid items-center gap-x-10 gap-y-10 py-10 md:py-14 lg:grid-cols-12 lg:py-12 xl:py-14">
-          <div className="lg:col-span-6">
-            <p className="eyebrow mb-5 text-teal max-sm:tracking-[0.08em]">{settings.hero_eyebrow}</p>
-            <h1 className="type-hero max-w-[11ch]">Every direction has a meaning.</h1>
-            <p className="mt-5 max-w-[44ch] text-muted md:text-[1.0625rem]">
-              Personalized Vastu guidance for homes, workplaces and industrial spaces, rooted in
-              traditional knowledge.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <LinkButton href="/book-consultation">Book a Consultation</LinkButton>
-              <LinkButton href="/services" variant="secondary">
-                Explore Vastu Services
-              </LinkButton>
-            </div>
+        {/* Signature figure: a real compass at the centre of the eight directions and the 9×9 grid. */}
+        <DirectionalDiscovery
+          photo={
+            <LoadingImage
+              src="/images/brass-compass-closeup.jpg"
+              alt="Brass compass with its needle settling on north"
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 410px, 66vw"
+              className="settle object-cover object-[50%_60%]"
+            />
+          }
+        >
+          <p className="eyebrow mb-5 text-teal max-sm:tracking-[0.08em]">{settings.hero_eyebrow}</p>
+          <h1 className="type-hero max-w-[11ch]">Every direction has a meaning.</h1>
+          <p className="mt-5 max-w-[44ch] text-muted md:text-[1.0625rem]">
+            Personalized Vastu guidance for homes, workplaces and industrial spaces, rooted in
+            traditional knowledge.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href="/book-consultation">Book a Consultation</LinkButton>
+            <LinkButton href="/services" variant="secondary">
+              Explore Vastu Services
+            </LinkButton>
           </div>
-          {/* Signature figure: a real compass at the centre of the eight directions and the 9×9 grid. */}
-          <div className="relative mx-auto aspect-square w-full max-w-[620px] lg:col-span-6">
-            <CompassDial className="absolute inset-0 size-full" />
-            <div className="absolute inset-[19.5%] overflow-hidden rounded-full bg-skeleton">
-              <LoadingImage
-                src="/images/brass-compass-closeup.jpg"
-                alt="Brass compass with its needle settling on north"
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 410px, 66vw"
-                className="settle object-cover object-[50%_60%]"
-              />
-            </div>
-          </div>
-        </Container>
+        </DirectionalDiscovery>
       </section>
 
       <section data-tone="white" aria-label="About the practice" className="border-t border-line bg-white">
