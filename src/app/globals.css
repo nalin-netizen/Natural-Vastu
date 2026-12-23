@@ -195,6 +195,95 @@
   animation: fade 280ms var(--ease-standard);
 }
 
+/* Home compass. The needle gathers speed, then settles; the outer arc follows slightly later. */
+.compass-needle,
+.compass-needle-entrance,
+.direction-arc {
+  transform-origin: 300px 300px;
+}
+
+.compass-needle,
+.direction-arc {
+  transition: transform 620ms cubic-bezier(0.45, 0, 0.12, 1);
+}
+
+.direction-arc {
+  transition-duration: 700ms;
+}
+
+.compass-needle-entrance {
+  animation: needle-settle 700ms 120ms cubic-bezier(0.45, 0, 0.12, 1) backwards;
+}
+
+@keyframes needle-settle {
+  from {
+    transform: rotate(-45deg);
+  }
+}
+
+.compass-direction {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.compass-sector {
+  fill: var(--color-teal);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.compass-label {
+  fill: var(--color-ink);
+  transition:
+    fill 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.compass-sanskrit {
+  fill: var(--color-muted);
+}
+
+.compass-direction[data-active="true"] .compass-sector {
+  opacity: 0.13;
+}
+
+.compass-direction[data-active="true"] .compass-label,
+.compass-direction[data-active="true"] .compass-sanskrit {
+  fill: var(--color-teal);
+}
+
+@media (hover: hover) {
+  .compass-direction[data-active="false"]:hover .compass-sector {
+    opacity: 0.06;
+  }
+
+  .compass-direction:hover .compass-label {
+    fill: var(--color-teal);
+    transform: scale(1.06);
+  }
+}
+
+/* The old note leaves first, then the new one arrives. */
+.direction-note {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 90ms ease-out,
+    transform 0ms 90ms,
+    visibility 0ms 90ms;
+}
+
+.direction-note[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 160ms 80ms ease-out,
+    transform 160ms 80ms ease-out,
+    visibility 0ms 80ms;
+}
+
 /* Navigation progress: a travelling segment while active, then a full bar that fades out. */
 .route-progress {
   position: fixed;

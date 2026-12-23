@@ -156,17 +156,22 @@ const PlanBlock = ({ className }: { className?: string }) => (
 const Home = () => (
   <>
     <section className="overflow-hidden bg-ivory">
-      <Container className="grid items-center gap-x-10 gap-y-10 py-10 md:py-14 lg:grid-cols-12 lg:py-12 xl:py-14">
-        <div className="lg:col-span-6">
+      <Container className="grid items-center gap-x-10 gap-y-10 py-10 md:py-14 lg:grid-cols-12 lg:gap-y-7 lg:py-12 xl:py-14">
+        <div className="lg:col-span-6 lg:self-end">
           <Lines className="eyebrow mb-5 w-56" />
           <Lines count={2} className="type-hero max-w-[11ch]" />
           <Lines count={[3, 2]} className="mt-5 max-w-[44ch] md:text-[1.0625rem]" />
           <Actions className="mt-8" />
         </div>
-        <div className="mx-auto aspect-square w-full max-w-[620px] p-[4.7%] lg:col-span-6">
+        <div className="mx-auto aspect-square w-full max-w-[620px] p-[4.7%] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
           <div className="size-full rounded-full border border-line p-[16.3%]">
             <Block className="size-full rounded-full" />
           </div>
+        </div>
+        <div className="mx-auto w-full max-w-[620px] border-t border-line pt-5 max-lg:-mt-4 lg:col-span-6 lg:mx-0 lg:max-w-[30rem] lg:self-start">
+          <Lines className="type-caption w-48" />
+          <Lines className="type-item mt-4 w-40" />
+          <Lines count={2} className="mt-1" />
         </div>
       </Container>
     </section>
