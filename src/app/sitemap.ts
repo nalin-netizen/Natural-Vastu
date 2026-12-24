@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/about/ajay-gaurh",
     "/services",
+    "/expertise",
     "/astrology",
     "/products",
     "/courses",

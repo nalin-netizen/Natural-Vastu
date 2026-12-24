@@ -168,25 +168,26 @@ export const SERVICE_DEEP_DETAILS: Record<string, ServiceDeepDetail> = {
   "energy-vastu": {
     traditionalConcepts: [
       {
-        title: "Balance and flow",
+        title: "Five-Step Advanced Energy Vastu Technology",
         detail:
-          "Traditional Energy Vastu examines how clutter, stagnant zones, lighting, and directional alignment shape everyday calm inside a building.",
+          "Combines main gate energy scanning, four-category underground negative energy detection with centre-point mapping, structure analysis, cosmic energy connection, and final verification.",
       },
       {
-        title: "Energy and Aroma Vastu",
+        title: "Space Surgery Without Demolition",
         detail:
-          "Incorporates classical Energy Vastu and Aroma Vastu observations alongside natural daylight and ventilation practices.",
+          "Addresses structural and directional irregularities through practical Space Surgery techniques and equipment-assisted balancing without unnecessary demolition.",
       },
       {
-        title: "Land and surroundings",
+        title: "Energy, Aroma and Environmental Harmony",
         detail:
-          "Considers surrounding site influences, entry transitions, and quiet contemplative zones.",
+          "Evaluates residential homes, commercial establishments, industrial plants and plots alongside daylight, airflow and overall premises energy balance.",
       },
     ],
     methodology: [
-      "Review overall layout calm, daylight access, ventilation, and room usage patterns.",
-      "Assess energy balance across residential living areas, clinics, or workplaces.",
-      "Recommend practical spatial decluttering, traditional balancing practices, and tailored adjustments.",
+      "Step 1 (Main Gate Energy Scanning): Assess main entrance direction, position and incoming energy indications.",
+      "Step 2 (Underground Negative Energy Detection): Scan four categories of underground influences and map their centre points.",
+      "Step 3 (Structure Analysis & Space Surgery): Evaluate room, machinery or workstation zones and apply non-demolition remedies.",
+      "Step 4 & 5 (Cosmic Connection & Final Verification): Rebalance the complete building energy environment and demonstrate results transparently.",
     ],
     whatToExpect: [
       "Calm, grounded evaluation of how energy and movement feel across key rooms.",
@@ -284,9 +285,9 @@ export const SERVICE_DEEP_DETAILS: Record<string, ServiceDeepDetail> = {
           "Where helpful and requested, integrates traditional Astrology chart alignment with residential or commercial layout specifics.",
       },
       {
-        title: "Non-structural solutions",
+        title: "Space Surgery & non-structural solutions",
         detail:
-          "Uses customized metal strips, pyramids, spirals, or layout sequencing for properties with immovable structural constraints.",
+          "Applies specialized non-demolition Space Surgery adjustments, customized metal strips, pyramids or layout sequencing for properties with fixed constraints.",
       },
     ],
     methodology: [

@@ -104,12 +104,14 @@ export default function ServicesIndexPage() {
 
         <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <p className="max-w-[72ch] text-balance text-muted">
-            <strong className="font-semibold text-ink">Astrology Consultancy</strong> is available as
-            an independent chart reading or alongside your property Vastu review.
+            <strong className="font-semibold text-ink">Full Expertise Suite (11 Areas):</strong>{" "}
+            Explore Five-Step Advanced Energy Vastu, Body & Gemstone Scanning, Seven Chakras Healing
+            through Aura Scanner, Parashara & Nadi Astrology, and Hastrekha guidance.
           </p>
-          <TextLink href="/astrology" className="shrink-0">
-            Explore Astrology
-          </TextLink>
+          <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+            <TextLink href="/expertise">Explore all 11 expertise areas</TextLink>
+            <TextLink href="/astrology">Astrology Consultancy</TextLink>
+          </div>
         </div>
       </Section>
 
@@ -133,12 +135,14 @@ export default function ServicesIndexPage() {
           ))}
         </div>
 
-        <h3 className="type-sub mt-12 mb-6 lg:mt-16">Consultations by property type</h3>
+        <h3 className="type-sub mt-12 mb-6 lg:mt-16">Four Advanced Energy Vastu property programs</h3>
         <ul className="grid gap-x-12 border-t border-line md:grid-cols-2 lg:gap-x-16">
           {listPropertySegments().map((segment) => (
             <li key={segment.id} className="border-b border-line py-5">
               <Link href={`/spaces/${segment.slug}`} className="group block">
-                <h4 className="type-item transition-colors group-hover:text-teal">{segment.title}</h4>
+                <h4 className="type-item transition-colors group-hover:text-teal">
+                  Advanced {segment.title}
+                </h4>
                 <p className="type-small mt-1 max-w-[56ch] text-muted">{segment.summary}</p>
               </Link>
             </li>

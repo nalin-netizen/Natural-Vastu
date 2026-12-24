@@ -20,7 +20,21 @@ import { consultationCreateSchema } from "@/lib/validation/schemas";
 type Values = z.infer<typeof consultationCreateSchema>;
 
 const PROPERTY_TYPES = consultationCreateSchema.shape.property_type.options;
-const EXTRA_SERVICES = ["Astrology Consultancy", "General Vastu Consultation"];
+const EXTRA_SERVICES = [
+  "Vastu Consultation",
+  "Advanced Energy Vastu",
+  "Advanced Vastu",
+  "Body Scanning",
+  "Gemstone Scanning",
+  "Gemstone Selection by Photo",
+  "Seven Chakras Healing Through Aura Scanner",
+  "Astro Vastu Services",
+  "Astrological Consultation: Parashara System",
+  "Nadi Astrology",
+  "Hastrekha Consultation & Remedies",
+  "Astrology Consultancy",
+  "General Vastu Consultation",
+];
 const MODES = [
   { value: "", label: "No preference" },
   { value: "On-site Visit", label: "On-site visit" },

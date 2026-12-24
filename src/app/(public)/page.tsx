@@ -149,16 +149,21 @@ export default function HomePage() {
 
       <Section>
         <SectionHeading
-          title="Vastu services"
-          action={<TextLink href="/services">View all services</TextLink>}
+          title="Vastu services and specialized expertise"
+          action={
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <TextLink href="/expertise">Explore 11 expertise areas</TextLink>
+              <TextLink href="/services">View all services</TextLink>
+            </div>
+          }
         />
         <ServiceIndex services={listServices()} />
       </Section>
 
       <Section>
         <SectionHeading
-          title="A different reading for every kind of place"
-          description="A home, an office, a factory and an open plot are not studied in the same way."
+          title="Four Advanced Energy Vastu property programs"
+          description="Tailored Five-Step Advanced Energy Vastu, underground energy assessment and Space Surgery for homes, businesses, factories and plots."
         />
         <ul className="grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
           {listPropertySegments().map((segment) => {

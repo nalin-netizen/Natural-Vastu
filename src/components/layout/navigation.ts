@@ -8,7 +8,12 @@ export interface NavItem {
 export const navigation: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Vastu Services", href: "/services", also: ["/spaces", "/astrology"], hasServicesDropdown: true },
+  {
+    label: "Vastu Services",
+    href: "/services",
+    also: ["/spaces", "/astrology", "/expertise"],
+    hasServicesDropdown: true,
+  },
   { label: "Products", href: "/products" },
   { label: "Learning", href: "/courses" },
   { label: "Insights", href: "/insights" },

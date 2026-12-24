@@ -26,22 +26,27 @@ const branches = [
   {
     title: "Parashari Astrology",
     detail:
-      "Classical birth-chart reading of planetary placements, houses, Dasha periods and transits.",
+      "Classical Janma Kundali reading of Lagna, planetary strengths, houses, Mahadasha/Antardasha and Gochar transits.",
   },
   {
-    title: "Bhrigu Nandi Nadi (BNN)",
+    title: "Nadi & Bhrigu Nandi Nadi (BNN)",
     detail:
-      "Traditional Nadi framework reading planetary combinations, timing cycles and directional links.",
-  },
-  {
-    title: "Nakshatra Nadi",
-    detail:
-      "Constellation-level interpretation used alongside classical chart evaluation.",
+      "Traditional Nadi interpretation exploring life patterns, career, marriage, planetary combinations and karmic indications.",
   },
   {
     title: "Astro-Vastu",
     detail:
-      "Integrates personal chart observations with the spatial orientation and layout of your home or workplace.",
+      "Integrates personal horoscope observations with property selection, construction planning and spatial Vastu guidance.",
+  },
+  {
+    title: "Hastrekha Consultation & Remedies",
+    detail:
+      "Traditional palmistry study of major palm lines, mounts and hand shape, offered as guidance alongside traditional remedies.",
+  },
+  {
+    title: "Gemstone Scanning & Selection by Photo",
+    detail:
+      "Scanning-based gemstone evaluation in person or remotely via photograph and personal birth details.",
   },
 ];
 
@@ -129,6 +134,7 @@ export default function AstrologyPage() {
               ))}
             </dl>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <TextLink href="/expertise">Explore all 11 expertise areas</TextLink>
               <TextLink href="/about/ajay-gaurh">About {founder_name}</TextLink>
               <TextLink href="/courses/applied-astrology-and-nadi-mentorship">Study Astrology and Nadi</TextLink>
             </div>

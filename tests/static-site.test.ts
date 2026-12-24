@@ -17,6 +17,12 @@ import {
   listServices,
   listTestimonials,
 } from "@/data/static-site";
+import {
+  EXPERTISE_AREAS,
+  PHOTO_GEMSTONE_STEPS,
+  SEVEN_CHAKRAS,
+  SPACE_ENERGY_VASTU,
+} from "@/data/energy-vastu-expertise";
 import { SERVICE_DEEP_DETAILS } from "@/data/vastu-service-details";
 import {
   buildEnquiryMailto,
@@ -46,7 +52,14 @@ describe("Static Site Content Integrity", () => {
     expect(segments).toHaveLength(4);
     for (const seg of segments) {
       expect(getPropertySegmentBySlug(seg.slug)?.id).toBe(seg.id);
+      const profile = SPACE_ENERGY_VASTU[seg.slug];
+      expect(profile).toBeDefined();
+      expect(profile?.fiveSteps).toHaveLength(5);
     }
+
+    expect(EXPERTISE_AREAS).toHaveLength(11);
+    expect(SEVEN_CHAKRAS).toHaveLength(7);
+    expect(PHOTO_GEMSTONE_STEPS).toHaveLength(5);
 
     expect(listProductCategories()).toHaveLength(6);
     const products = listProducts();

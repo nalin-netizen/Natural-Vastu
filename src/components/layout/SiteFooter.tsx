@@ -45,6 +45,7 @@ export function SiteFooter() {
   const settings = getWebsiteSettings();
   const services = [
     ...listServices().map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+    { label: "Our Expertise (11 Areas)", href: "/expertise" },
     { label: "Astrology Consultancy", href: "/astrology" },
   ];
 

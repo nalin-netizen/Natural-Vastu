@@ -123,6 +123,11 @@ export function SiteHeader() {
                         </ul>
                         <ul className="mt-2 border-t border-line pt-2">
                           <li>
+                            <Link href="/expertise" onClick={closeMenu} className={menuLink}>
+                              Our Expertise (11 Areas)
+                            </Link>
+                          </li>
+                          <li>
                             <Link href="/astrology" onClick={closeMenu} className={menuLink}>
                               Astrology Consultancy
                             </Link>

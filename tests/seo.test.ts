@@ -55,6 +55,7 @@ describe("SEO & GEO Architecture", () => {
 
     const urls = entries.map((e) => e.url);
     expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toContain(`${SEO_CONFIG.siteUrl}/expertise/`);
     for (const entry of entries) {
       expect(entry.url.startsWith(SEO_CONFIG.siteUrl)).toBe(true);
       expect(entry.url.endsWith("/")).toBe(true);
